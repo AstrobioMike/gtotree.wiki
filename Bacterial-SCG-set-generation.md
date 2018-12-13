@@ -6,7 +6,7 @@ This will be formatted and all code added soon, but here is the gist of it for n
 
 3) I then only kept Pfams with only 1 hit in greater than or equal to 90% of all genomes. 
 
-This left 74:
+This left 74, the hmm file can be found [here](https://github.com/AstrobioMike/GToTree/tree/master/hmm_sets).
 
 |Pfam Accession|Pfam Name|
 |:----:|------|
