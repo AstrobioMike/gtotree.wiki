@@ -3,7 +3,7 @@ Example usage coming soon, but there are example files and code in the "test_dat
 ## Input file formats
 
 
-## Standard output updates
+## Standard output reporting
 
 
 ## Output files
