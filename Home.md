@@ -2,6 +2,6 @@ Welcome to the GToTree wiki!
 
 # Under development
 
-* [**GToTree Overview**](gtotree-overview)
+* [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
 * [**Bacterial SCG-set generation**](bacterial-scg-set-generation)
