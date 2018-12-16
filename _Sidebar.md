@@ -1,5 +1,8 @@
 * [**Home**](home)
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
+  * [**Dependencies**](installation#dependencies)
 * [**Example usage**](example-usage)
+  * [**Inputs**](example-usage#inputs)
+  * [**Outputs**](example-usage#outputs)
 * [**Bacterial SCG-set generation**](Bacterial-SCG-set-generation)
