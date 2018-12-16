@@ -95,3 +95,10 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 
  ##############################################################################
 ```
+
+## Installation of dependencies
+
+### Essential dependencies
+
+### Optional dependencies depending on use
+
