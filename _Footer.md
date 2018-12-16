@@ -1,1 +1,1 @@
-[**Home**](home) --- [**What is GToTree?**](what-is-gtotree%3F) --- [**Installation**](installation) --- [**Example usage**](example-usage) --- [**Considerations when running**](considerations-when-running) --- [**Bacterial SCG-set generation**](Bacterial-SCG-set-generation)
+[**Home**](home) -- [**What is GToTree?**](what-is-gtotree%3F) -- [**Installation**](installation) -- [**Example usage**](example-usage) -- [**Considerations when running**](considerations-when-running) -- [**Bacterial SCG-set generation**](Bacterial-SCG-set-generation)
