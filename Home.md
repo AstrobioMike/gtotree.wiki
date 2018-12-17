@@ -1,6 +1,6 @@
-Welcome to the GToTree wiki!
+# Welcome to the GToTree wiki!
 
-# Under development
+## Currently under initial development
 
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
