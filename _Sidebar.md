@@ -7,5 +7,5 @@
   * [**Outputs**](user-guide#outputs)
   * [**All options explained**](user-guide#all-options-explained)
 * [**Considerations when running**](considerations-when-running)
-* [**SCG-set generation**](SCG-set-generation)
-  * [**Code**](SCG-set-generation#code)
+* [**SCG-sets**](SCG-sets)
+  * [**Code**](SCG-sets#code)
