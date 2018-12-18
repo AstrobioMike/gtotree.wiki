@@ -6,6 +6,6 @@
   * [**Inputs**](user-guide#inputs)
   * [**Outputs**](user-guide#outputs)
   * [**All options explained**](user-guide#all-options-explained)
-* [**Considerations when running**](considerations-when-running)
 * [**SCG-sets**](SCG-sets)
   * [**Code**](SCG-sets#code)
+* [**Considerations when running**](considerations-when-running)
