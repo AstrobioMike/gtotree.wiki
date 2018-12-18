@@ -1,1 +1,1 @@
-[**Home**](home) -- [**What is GToTree?**](what-is-gtotree%3F) -- [**Installation**](installation) -- [**User Guide**](user-guide) -- [**Considerations when running**](considerations-when-running) -- [**SCG-sets**](SCG-sets)
+[**Home**](home) -- [**What is GToTree?**](what-is-gtotree%3F) -- [**Installation**](installation) -- [**User Guide**](user-guide) -- [**SCG-sets**](SCG-sets) -- [**Considerations when running**](considerations-when-running)
