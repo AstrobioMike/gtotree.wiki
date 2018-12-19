@@ -158,5 +158,5 @@ write(target_pfam_ids, "Bacterial_SCG_pfam_IDs.txt")
 ### out of R ###
 
 ### then the hmm file was filtered down to these target IDs
-hmmfetch -f Pfam-A_coverage_filtered.hmm Bacterial_SCG_pfam_IDs.txt > Lee_Bacterial_SCGs.hmm
+hmmfetch -f Pfam-A_coverage_filtered.hmm Bacterial_SCG_pfam_IDs.txt > Bacteria.hmm
 ```
