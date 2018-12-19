@@ -134,7 +134,27 @@ grep "^ACC" Pfam-A_coverage_filtered.hmm | tr -s " " "\t" | cut -f2 > coverage_f
 python pfam_counting.py -p coverage_filtered_pfam_ids -g all_genome_accs -H All_bacterial_pfam_hmm_results.tab -o All_bacterial_pfam_hmm_counts.tsv
   ## this output table holds all genomes as rows, all include pfams as columns, and counts in the cells
 
-###### "All_bacterial_pfam_hmm_counts.tsv" read into R for parsing, see "Pfam-HMM-parsing.R" ######
+###### "All_bacterial_pfam_hmm_counts.tsv" read into R for parsing  ######
+### in R ###
+tab <- read.table("All_bacterial_pfam_hmm_counts.tsv", header=T, row.names=1, sep="\t")
+
+head(tab[,1:10])
+dim(tab)
+
+all_genomes <- row.names(tab)
+
+# getting how many genomes have exactly 1 hit for each pfam
+num_genomes_with_1_hit_for_each_pfam <- apply(tab, 2, function(x) sum(x == 1))
+
+# getting percentages of genomes with exactly 1 hit for each pfam
+perc_genomes_with_1_hit_for_each_pfam <- round(num_genomes_with_1_hit_for_each_pfam / length(all_genomes) * 100, 2)
+
+# getting pfam ids for only those where 90% or greater of genomes have exactly 1 hit
+target_pfam_ids <- names(perc_genomes_with_1_hit_for_each_pfam[perc_genomes_with_1_hit_for_each_pfam >= 90])
+
+# writing out
+write(target_pfam_ids, "Bacterial_SCG_pfam_IDs.txt")
+### out of R ###
 
 ### then the hmm file was filtered down to these target IDs
 hmmfetch -f Pfam-A_coverage_filtered.hmm Bacterial_SCG_pfam_IDs.txt > Lee_Bacterial_SCGs.hmm
