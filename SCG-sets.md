@@ -6,25 +6,26 @@ This will be formatted and all code added soon, but here is the gist of it for n
 
 3) I then only kept Pfams with only 1 hit in greater than or equal to 90% of all genomes to make the Bacterial SCG-set, and did the same for all Phyla with greater than 99 genomes, and all Proteobacterial classes with greater than 99 genomes. 
 
-So, for instance, if I am making a tree of all the *Staphylococcus* genomes I can get my hands on, I would use the Firmicutes SCG-set. 
+So, for instance, if I were making a tree of all the *Staphylococcus* genomes I could get my hands on, I would use the Firmicutes SCG-set. 
 
 Here are the currently available HMM-sets:
 
-	   Actinobacteria.hmm                (138 genes)
-	   Alphaproteobacteria.hmm           (117 genes)
-	   Archaea.hmm                        (76 genes)
-	   Bacteria.hmm                       (74 genes)
-	   Bacteroidetes.hmm                  (90 genes)
-	   Betaproteobacteria.hmm            (203 genes)
-	   Chlamydiae.hmm                    (286 genes)
-	   Cyanobacteria.hmm                 (251 genes)
-	   Epsilonproteobacteria.hmm         (260 genes)
-	   Firmicutes.hmm                    (119 genes)
-	   Gammaproteobacteria.hmm           (172 genes)
-	   Proteobacteria.hmm                (119 genes)
-	   Tenericutes.hmm                    (99 genes)
-	   Universal_Hug_et_al.hmm            (15 genes)
-
+|HMM set|Number of gene targets|
+|----|:----:|
+|Actinobacteria|138|
+|Alphaproteobacteria|117|
+|Archaea|76|
+|Bacteria|74|
+|Bacteroidetes|90|
+|Betaproteobacteria|203|
+|Chlamydiae|286|
+|Cyanobacteria|251|
+|Epsilonproteobacteria|260|
+|Firmicutes|119|
+|Gammaproteobacteria|172|
+|Proteobacteria|119|
+|Tenericutes|99|
+|Universal_Hug_et_al|15|
 
 ## Code
 ### Downloading and filtering Pfams
