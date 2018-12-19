@@ -8,8 +8,7 @@ GToTree is a more structured implementation of a workflow I would put together e
 
 ### Identify target genes  
 * GToTree then uses [HMMER3](http://hmmer.org/) to search each genome for the target genes specified the provided HMM file  
-  * 3 of these are provided with the software: one for all 3 domains ([Hug_et_al.hmm](https://www.nature.com/articles/nmicrobiol201648)); one for archaea ([Rinke_et_al.hmm](http://www.nature.com/nature/journal/v499/n7459/full/nature12352.html)); and one for bacteria ([Lee_BSCGs.hmm](https://github.com/AstrobioMike/GToTree/wiki/Bacterial-SCG-set-generation))
-
+  * 13 of these are provided with the software, listed on the [SCG-sets wiki](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets)
 ### Estimate genome completeness/redundancy  
 * using the information from the HMM search, reports estimates of % completeness and redundancy for each genome
 
