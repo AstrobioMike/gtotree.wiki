@@ -41,8 +41,11 @@ source ~/.bash_profile
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
- ##############################################################################
-                     GToTree - still under initial development
+      GToTree v0.1 (still under initial development; December, 2018)
+         This software lives at: github.com/AstrobioMike/GToTree
+
+
+ --------------------------------  HELP INFO  ---------------------------------
 
   This program takes input genomes from various sources and ultimately produces
   a phylogenomic tree. You can find detailed usage information at:
@@ -55,9 +58,15 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
         - [-g <file>] single-column file with the path to each GenBank file
         - [-f <file>] single-column file with the path to each fasta file
 
-      2)  [-H <file>] the uncompressed hmm file being used
+      2)  [-H <file>] location of the uncompressed HMM file being used, or just the
+                      HMM name if you've set the environment variable 'GToTree_HMM_dir'
+                      to the appropriate location (run 'gtt-hmms' by itself to view
+                      the available gene-sets)
 
     Optional arguments include:
+
+        - [-o <str>] default: GToTree
+                  Specify the desired output prefix.
 
         - [-m <file>] specify desired genome IDs of input genomes
                   A two-column tab-delimited file where column 1 holds either the
@@ -87,18 +96,35 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
                   temporary directory. (mostly useful for debugging)
 
         - [-n <int> ] default: 2
-                  The number of cpus you'd like ot use during the HMM search.
+                  The number of cpus you'd like to use during the HMM search.
+
+        - [-j <int> ] default: 1
+                  The number of jobs you'd like to run in parallel during steps
+                  that are parallelizable. (requires GNU parallel)
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Lee_BSCGs.hmm -t
-
- ##############################################################################
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t
 ```
 
 ## Dependencies
 
 ### Essential dependencies
+If you use GToTree, please cite these folks :) 
+
+- **[HMMER3](http://hmmer.org/download.html)** - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)  
+- **[Muscle](https://www.drive5.com/muscle/downloads.htm)** - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
+- **[Trimal](http://trimal.cgenomics.org/downloads)** - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
+- **[FastTree](http://www.microbesonline.org/fasttree/)** - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
 
 ### Optional dependencies depending on use
+If you use GToTree in a manner that uses these tools, please cite these folks :)  
 
+- **[Prodigal](https://github.com/hyattpd/Prodigal)** - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2848648/)  
+  - *if providing input genomes in fasta format, or GenBank format with no CDS annotations, or NCBI accessions to genomes with no gene calls*
+- **[NCBI E-Direct](https://dataguide.nlm.nih.gov/edirect/install.html)** - [citation](https://www.ncbi.nlm.nih.gov/books/NBK179288/)
+  - *if providing input genomes as NCBI assembly accessions*
+- **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** - citation: I'm not sure how to cite them yet
+  - *if changing genome labels based on lineage information for input genomes with associated NCBI taxids*
+- **[GNU Parallel](https://www.gnu.org/software/parallel/)** - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
+  - *if running in parallel (can make a big difference even on a laptop)*
