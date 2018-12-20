@@ -85,10 +85,10 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
                   set of sequences is 100 AAs, those seqs longer than 120 or shorter
                   than 80 will be filtered out before alignment of that gene set
 
-        - [-G <float>] default: 0.75
+        - [-G <float>] default: 0.5
                   A float between 0-1 specifying the minimum fraction of hits a
                   genome must have of the SCG-set. For example, if there are 100
-                  target genes in the HMM profile, and Genome X only has hits to 74
+                  target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis.
 
         - [-d ] default: false
@@ -108,6 +108,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 ```
 
 ## Dependencies
+By **far**, the easiest way to get things up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version. 
 
 ### Essential dependencies
 If you use GToTree, please cite these folks :) 
