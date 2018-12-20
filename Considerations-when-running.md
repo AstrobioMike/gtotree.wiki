@@ -1,3 +1,5 @@
 # Filtering hits by gene-length
+The default setting for this value (set with "-c") is 0.2. This means if the median length of all genes selected as best hits to marker-gene A is 100, genes that were hits to marker-gene A that are greater in length than 120 or shorter in length than 80 will be removed from the analysis. This seems to work well in my experience, but only when there are enough genes in the gene set to give somewhat of a normal distribution. Meaning, at the extreme end, if you only had 3 genes to consider, and their lengths were 100, 100, and 121, the 121 gene would be filtered out, but maybe it shouldn't be. If running GToTree with very few genomes, you might consider increasing this threshold.
 
 # Filtering genomes by fraction of hits to targets
+The default setting for this value (set with "-G") is set to 0.5, meaning that if you are searching for 100 genes, genomes with hits to less than 50 will be dropped from the analysis. This seems to me to be reasonable when creating a tree than spans a lot of diversity, like all 3 domains, but you may want to increase this threshold when working with a more closely related set of organisms.
