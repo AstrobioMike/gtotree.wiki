@@ -104,15 +104,35 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t -j 4
 ```
 
 ## Dependencies
 By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version, and while both should with with GToTree, I'd recommend installing a python3 version. 
 
+I'll link to each dependency's installation page below, but if you have conda (and you should get it if you don't!), these commands will install all dependencies: 
+
+```
+# required no matter what
+conda install -c anaconda biopython
+conda install -c biocore hmmer
+conda install -c bioconda muscle
+conda install -c bioconda trimal
+conda install -c bioconda fasttree
+
+# required depending on usage
+conda install -c bioconda prodigal
+conda install -c bioconda taxonkit
+conda install -c au-eoed gnu-parallel
+```
+
+If all that worked, you should be good to go. Switch into the GToTree/test_data directory and try to run the command in the `example_run_log`. If you get a message saying "Can't locate HTML/Entities.pm...", then there is one more snag we have to try to address. See [below]().
+
+
 ### Essential dependencies
 If you use GToTree, please cite these folks :) 
 
+- **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
 - **[HMMER3](http://hmmer.org/download.html)** - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)  
 - **[Muscle](https://www.drive5.com/muscle/downloads.htm)** - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
 - **[Trimal](http://trimal.cgenomics.org/downloads)** - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
@@ -123,9 +143,10 @@ If you use GToTree in a manner that uses these tools, please cite these folks :)
 
 - **[Prodigal](https://github.com/hyattpd/Prodigal)** - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2848648/)  
   - *if providing input genomes in fasta format, or GenBank format with no CDS annotations, or NCBI accessions to genomes with no gene calls*
-- **[NCBI E-Direct](https://dataguide.nlm.nih.gov/edirect/install.html)** - [citation](https://www.ncbi.nlm.nih.gov/books/NBK179288/)
   - *if providing input genomes as NCBI assembly accessions*
 - **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** - citation: I'm not sure how to cite them yet
   - *if changing genome labels based on lineage information for input genomes with associated NCBI taxids*
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running in parallel (can make a big difference even on a laptop)*
+
+
