@@ -1,4 +1,4 @@
-[[images/GToTree_logo.pdf]]
+<img align="right" src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree_logo.png">
 
 # Welcome to the GToTree wiki!
 
