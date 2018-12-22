@@ -1,4 +1,4 @@
-
+[[images/GToTree_logo.pdf]]
 
 # Welcome to the GToTree wiki!
 
