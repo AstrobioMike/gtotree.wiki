@@ -1,4 +1,4 @@
-![GToTree](https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/master/images/GToTree_logo.pdf)
+
 
 # Welcome to the GToTree wiki!
 
