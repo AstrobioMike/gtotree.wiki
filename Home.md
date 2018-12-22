@@ -1,7 +1,13 @@
+---
 <img align="right" src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree_logo.png">  
-  
+
 <br>  
 <br>  
+<br>
+
+---
+
+
 
 # Welcome to the GToTree wiki!
 
