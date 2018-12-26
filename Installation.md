@@ -108,7 +108,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 ```
 
 ## Dependencies
-By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version, and while both should with with GToTree, I'd recommend installing a python3 version. 
+By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version. And while both should work with GToTree, I'd recommend installing a python3 version. 
 
 I'll link to each dependency's installation page below, but if you have conda (and you should get it if you don't!), these commands will install all dependencies: 
 
