@@ -32,6 +32,8 @@ cd ../hmm_files/ # from where we were above
 echo "export GToTree_HMM_dir=\"${PWD}:\$PATH\"" >> ~/.bash_profile
 ```
 
+You can run `gtt-hmms` to see if this is set up, and what the available HMM files are.
+
 Last thing to do is `source` the ~/.bash_profile we just modified so those changes take effect in our current session:
 
 ```
