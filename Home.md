@@ -13,7 +13,7 @@
 
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
-  * [**Dependencies**](installation#dependencies)
+  * [**Conda Quickstart!**](installation#conda-quickstart)
 * [**Example usage**](example-usage)
   * [**Input file formats**](example-usage#input-file-formats)
   * [**Standard output reporting**](example-usage#standard-output-reporting)
