@@ -1,6 +1,60 @@
 GToTree runs in a unix-like command-line environment. 
 
-## Download
+## Conda quickstart!
+If you don't have the glorious package manager [conda](https://conda.io/docs/) already, you can install miniconda from [here](https://conda.io/miniconda.html). I recommend going with a python 3.X version. 
+
+Clone GToTree wherever you'd like it to live on your system (if you don't have git yet, you can install it with `conda install git`):
+
+```
+git clone https://github.com/AstrobioMike/GToTree
+```
+
+Change into the new GToTree directory and install all dependencies with conda:
+
+```
+cd GToTree/ 
+conda env create -f conda-env.yaml
+```
+
+> See why conda is so glorious??  
+
+<br>
+
+Activate the GToTree conda environment:
+
+```
+source activate gtotree
+```
+
+Add helpful variables to conda environment:
+
+```
+bash conda-var-setup.sh
+```
+
+## DONE!
+
+You can test the install and variables by running:
+
+```
+gtt-hmms
+```
+
+Which should print out where the GToTree default HMMs directory is located, and list the available HMMs there.
+
+And if you enter `GToTree` with no arguments, you should see the help menu.
+
+Now, change into the test_data directory, and run!
+
+```
+cd test_data/
+
+GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4
+```
+
+---
+ 
+## Installation without conda
 
 To install it, first you need to download the repository. So go somewhere you'd like to put it, and then download either through `git clone` like so:
 
@@ -8,14 +62,14 @@ To install it, first you need to download the repository. So go somewhere you'd 
 git clone https://github.com/AstrobioMike/GToTree.git
 ```
 
-Or with `wget` or `curl`, e.g.:
+Or with `wget` or `curl` if you don't have `git`, e.g.:
 
 ```
 curl -O -L https://github.com/AstrobioMike/GToTree/archive/master.zip
 unzip master.zip && mv GToTree-master/ GToTree/
 ```
 
-## Add the bin to your PATH
+### Add the bin to your PATH
 Now we need to add the "bin" directory to our PATH (see [here](https://astrobiomike.github.io/bash/modifying_your_path) if you are unfamiliar with what the PATH is and you'd like to know more). 
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
@@ -24,7 +78,7 @@ cd GToTree/bin # make sure you are in this bin directory
 echo "export PATH=\"${PWD}:\$PATH\"" >> ~/.bash_profile
 ```
 
-## Add path to included HMM files
+### Add path to included HMM files
 If you'd like to more easily be able to use the included single-copy gene HMM profiles, you can also add a variable to your bash profile so that you don't need to provide the full path to them whenever you use them. If you change directories into the "hmm_files" directory, this can be done in a similar way as above:
 
 ```
@@ -32,18 +86,19 @@ cd ../hmm_files/ # from where we were above
 echo "export GToTree_HMM_dir=\"${PWD}:\$PATH\"" >> ~/.bash_profile
 ```
 
-You can run `gtt-hmms` to see if this is set up, and what the available HMM files are.
-
 Last thing to do is `source` the ~/.bash_profile we just modified so those changes take effect in our current session:
 
 ```
 source ~/.bash_profile
 ```
 
+You can run `gtt-hmms` with no arguments to make sure the default HMM directory is set, and what the available HMM files are.
+
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-      GToTree v0.1 (still under initial development; December, 2018)
+
+      GToTree v0.1.1 (still under initial development; December, 2018)
          This software lives at: github.com/AstrobioMike/GToTree
 
 
@@ -106,30 +161,13 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t -j 4
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t
 ```
 
-## Dependencies
-By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version. And while both should work with GToTree, I'd recommend installing a python3 version. 
+## Installing dependencies without conda
+By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system as noted above. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version. And while both should work with GToTree, I'd recommend installing a python3 version. 
 
-I'll link to each dependency's installation page below, but if you have conda (and you should get it if you don't!), these commands will install all dependencies: 
-
-```
-# required no matter what
-conda install -c anaconda biopython
-conda install -c biocore hmmer
-conda install -c bioconda muscle
-conda install -c bioconda trimal
-conda install -c bioconda fasttree
-
-# required depending on usage
-conda install -c bioconda prodigal
-conda install -c bioconda taxonkit
-conda install -c au-eoed gnu-parallel
-```
-
-If all that worked, you should be good to go. Switch into the GToTree/test_data directory and try to run the command in the `example_run_log`. If you get a message saying "Can't locate HTML/Entities.pm...", then there is one more snag we have to try to address. See [below]().
-
+If you don't want to use conda, here are links to installing all the dependencies.
 
 ### Essential dependencies
 If you use GToTree, please cite these folks :) 
