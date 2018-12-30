@@ -6,4 +6,4 @@ Coming soon, but there are example files and code in the "test_data" subdirector
 
 ## All options explained
 
-## ToL Example
+## Tree-of-Life Example
