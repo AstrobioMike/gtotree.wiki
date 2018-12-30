@@ -18,6 +18,6 @@ esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "repre
 # running GToTree:
 time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al.hmm -t -j 4 -o ToL -G 0.4
 ```
-Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
+Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading it into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
