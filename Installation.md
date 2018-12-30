@@ -32,7 +32,7 @@ Add helpful variables to conda environment:
 bash conda-var-setup.sh
 ```
 
-## DONE!
+### DONE!
 
 You can test the install and variables by running:
 
@@ -51,6 +51,8 @@ cd test_data/
 
 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4
 ```
+
+You can exit the conda environment with `source deactivate`. 
 
 ---
  
