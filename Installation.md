@@ -24,9 +24,7 @@ You can test the install and variables by running:
 gtt-hmms
 ```
 
-Which should print out where the GToTree default HMMs directory is located, and list the available HMMs there.
-
-And if you enter `GToTree` with no arguments, you should see the help menu.
+Which should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
 
 Now, change into the test_data directory, and run!
 
