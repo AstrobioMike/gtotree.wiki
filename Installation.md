@@ -9,27 +9,11 @@ Clone GToTree wherever you'd like it to live on your system (if you don't have g
 git clone https://github.com/AstrobioMike/GToTree
 ```
 
-Change into the new GToTree directory and install all dependencies with conda:
+Change into the new GToTree directory and run this shell script to set up our conda environment:
 
 ```
 cd GToTree/ 
-conda env create -f conda-env.yaml
-```
-
-> See why conda is so glorious??  
-
-<br>
-
-Activate the GToTree conda environment:
-
-```
-source activate gtotree
-```
-
-Add helpful variables to conda environment:
-
-```
-. ./conda-var-setup.sh
+. ./conda-setup.sh
 ```
 
 ### DONE!
