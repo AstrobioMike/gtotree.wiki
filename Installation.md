@@ -26,21 +26,21 @@ gtt-hmms
 
 Which should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
 
-Now, change into the test_data directory, and run!
+And you can test a full and look at some example files run by changing into the test_data directory and running the following:
 
 ```
 cd test_data/
 
 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4
 ```
----
 
-**You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.**
+You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.
 
 ---
 
 > Note: `parallel` will keep popping up a notice about a citation until you silence it. To do so, run `parallel --citation` and then enter "will cite" when prompted. 
 
+---
 
 ## Installation without conda
 
