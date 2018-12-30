@@ -40,7 +40,10 @@ GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Univer
 You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree by typing `source activate gtotree`.
 
 ---
- 
+
+> Note: `parallel` will keep popping up a notice about a citation until you silence it. To do so, run `parallel --citation` and then enter "will cite" when prompted. 
+
+
 ## Installation without conda
 
 To install it, first you need to download the repository. So go somewhere you'd like to put it, and then download either through `git clone` like so:
