@@ -75,7 +75,7 @@ One way we can do this is change directories into the bin, and use `pwd` inside 
 
 ```
 cd GToTree/bin # make sure you are in this bin directory
-echo "export PATH=\"${PWD}:\$PATH\"" >> ~/.bash_profile
+echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
 ### Add path to included HMM files
@@ -83,7 +83,7 @@ If you'd like to more easily be able to use the included single-copy gene HMM pr
 
 ```
 cd ../hmm_files/ # from where we were above
-echo "export GToTree_HMM_dir=\"${PWD}:\$PATH\"" >> ~/.bash_profile
+echo "export GToTree_HMM_dir=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
 Last thing to do is `source` the ~/.bash_profile we just modified so those changes take effect in our current session:
