@@ -18,3 +18,6 @@ esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "repre
 # running GToTree:
 time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al.hmm -t -j 4 -o ToL -G 0.4
 ```
+Taking the tre file output from that and loading into the Interactive Tree of Life web-hosted tree viewer/editor gives us:  
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
