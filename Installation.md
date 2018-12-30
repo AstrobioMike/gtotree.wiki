@@ -35,7 +35,7 @@ GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Univer
 ```
 ---
 
-You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree by typing `source activate gtotree`.
+**You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.**
 
 ---
 
