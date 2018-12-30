@@ -29,7 +29,7 @@ source activate gtotree
 Add helpful variables to conda environment:
 
 ```
-bash conda-var-setup.sh
+. ./conda-var-setup.sh
 ```
 
 ### DONE!
