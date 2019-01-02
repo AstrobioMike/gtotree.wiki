@@ -9,7 +9,7 @@ During my PhD I had the privilege of working on a really cool, nitrogen-fixing, 
 
 Here we are going to use GToTree to place this MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.
 
-## Starting inputs
+## Generating inputs
 The inputs will be: 1) the fasta file of our "new" MAG; and 2) a list of accessions of *Alteromonas* accessions from NCBI's RefSeq. 
 
 We can be download the MAG fasta file from NCBI and decompressed like such:
