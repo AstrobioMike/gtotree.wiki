@@ -9,6 +9,8 @@
 
 # Welcome to the GToTree wiki!
 
+GToTree is a user-friendly workflow for phylogenomics intended to give more researchers the capability to create phylogenomic trees.
+
 ## Currently under initial development
 
 * [**What is GToTree?**](what-is-gtotree%3F)
