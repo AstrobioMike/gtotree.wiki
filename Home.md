@@ -17,6 +17,7 @@ GToTree is a user-friendly workflow for phylogenomics intended to give more rese
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
   * [**Installation without Conda**](installation#installation-without-conda)
+* [**Full example**](full-example)
 * [**User Guide**](user-guide)
   * [**Inputs**](user-guide#input-file-formats)
   * [**Outputs**](user-guide#output-files)
