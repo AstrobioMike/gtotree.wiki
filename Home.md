@@ -14,6 +14,7 @@
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
+  * [**Installation without Conda**](installation#installation-without-conda)
 * [**User Guide**](example-usage)
   * [**Inputs**](example-usage#input-file-formats)
   * [**Outputs**](example-usage#output-files)
