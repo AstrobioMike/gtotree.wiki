@@ -3,6 +3,7 @@
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
   * [**Installation without Conda**](installation#installation-without-conda)
+* [**Full example**](full-example)
 * [**User Guide**](user-guide)
   * [**Inputs**](user-guide#inputs)
   * [**Outputs**](user-guide#outputs)
