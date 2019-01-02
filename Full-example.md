@@ -1,6 +1,6 @@
 ---
 
-This page demonstrates a scenario from start-to-finish of where GToTree makes things easier. The data files, run log, and results are packaged with GToTree in the `test_run` sub-directory in addition to being laid out below.
+This page demonstrates a scenario from start-to-finish of where GToTree makes things easier. The data files, run log, and results are packaged with GToTree in the `example_run` sub-directory in addition to being laid out below.
 
 ---
 
@@ -31,7 +31,7 @@ tail -n +2 assembly_result.txt | cut -f3 > alteromonas_refseq_accessions.txt
 If you're unfamiliar with bash and want to get to know it better, a good place to start is [here](https://astrobiomike.github.io/bash/basics) :) 
 
 ---
-> **NOTE**: [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) is a command-line tool for accessing NCBI's databases. It can have a bit of a learning curve, but is definitely worthwhile if you use information from NCBI databases frequently. It is also installable through conda with `conda install -c bioconda entrez-direct`. With Entrez-Direct, (as shown in the "run_log.txt" file in the `test_run` sub-directory), this accessions file could be created at the command line as such: `esearch -query 'Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter] AND (latest[filter] AND all[filter] NOT anomalous[filter])' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > alteromonas_refseq_accessions.txt`.
+> **NOTE**: [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) is a command-line tool for accessing NCBI's databases. It can have a bit of a learning curve, but is definitely worthwhile if you use information from NCBI databases frequently. It is also installable through conda with `conda install -c bioconda entrez-direct`. With Entrez-Direct, (as shown in the "run_log.txt" file in the `example_run` sub-directory), this accessions file could be created at the command line as such: `esearch -query 'Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter] AND (latest[filter] AND all[filter] NOT anomalous[filter])' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > alteromonas_refseq_accessions.txt`.
 
 ---
 
