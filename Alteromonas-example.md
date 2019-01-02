@@ -1,0 +1,79 @@
+---
+
+This page demonstrates a scenario from start-to-finish of where GToTree makes things easier. The data files, run log, and results are packaged with GToTree in the `test_run` sub-directory in addition to being laid out below.
+
+---
+
+## The setup
+During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved target organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work presented in this paper ([https://www.nature.com/articles/ismej201749](https://www.nature.com/articles/ismej201749)). 
+
+Here we are going to use GToTree to place this MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.
+
+## Starting inputs
+The inputs will be: 1) the fasta file of our "new" MAG; and 2) a list of accessions of *Alteromonas* accessions from NCBI's RefSeq. 
+
+We can be download the MAG fasta file from NCBI and decompressed like such:
+
+```
+curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM227186v1/GCA_002271865.1_ASM227186v1_genomic.fna.gz | gunzip - > Alteromonas_MAG.fa
+```
+
+And we can search [NCBI's assembly database](https://www.ncbi.nlm.nih.gov/assembly/) on their website to get the accessions for all RefSeq *Alteromonas* genomes with the following search string: `Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter]` (when this was put together on 1-Jan-2019, this returned 31 hits). You can download a summary file by selecting "Send to:" at the top right, and setting the options as shown here:
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-search.png">
+
+Clicking create file will download these as "assembly_result.txt". And this can be turned into just the accessions with the following:
+
+```
+tail -n +2 assembly_result.txt | cut -f3 > alteromonas_refseq_accessions.txt
+```
+
+If you're unfamiliar with bash and want to get to know it better, a good place to start is [here](https://astrobiomike.github.io/bash/basics) :) 
+
+---
+> **NOTE**: [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) is a command-line tool for accessing NCBI's databases. It can have a bit of a learning curve, but is definitely worthwhile if you use information from NCBI databases frequently. It is also installable through conda with `conda install -c bioconda entrez-direct`. With Entrez-Direct, (as shown in the "run_log.txt" file in the `test_run` sub-directory), this accessions file could be created at the command line as such: `esearch -query 'Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter] AND (latest[filter] AND all[filter] NOT anomalous[filter])' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > alteromonas_refseq_accessions.txt`.
+
+---
+
+And to have an outgroup to root the tree with, and to incorporate a GenBank file which GToTree can handle as inputs as well, we'll take an alphaproteobacterium:
+
+```
+curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gbff.gz | gunzip - > GCF_000011365.1-alpha_outgroup.gbff
+```
+
+## Running GToTree
+The accessions file can be provided as-is, to specify the fasta file and genbank file, we need to put their names (or paths) into files:
+
+```
+ls *.fa > fasta_files.txt
+ls *.gbff > genbank_files.txt
+```
+
+Now we are set to run GToTree:
+
+```
+GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -j 4 -o Alteromonas
+```
+
+---
+> Breakdown:
+>  * **-a** – the file with the list of accessions  
+>  * **-g** – the file holding the genbank paths  
+>  * **-f** – the file holding the fasta paths  
+>  * **-H** – the desired HMM profiles to use (can view all default available with `gtt-hmms`)  
+>  * **-t** – specifies to use TaxonKit to add labels with lineage information to the tree  
+>  * **-j** – the number of jobs to run in parallel when possible  
+>  * **-o** – the output prefix for primary output files  
+
+---
+
+## Viewing tree
+The output tree file "Alteromonas_aligned_SCGs_mod_names.tre" is in newick format and can be viewed with any general tree viewing program. A good one I have installed on my laptop and use regularly is [Dendroscope](http://dendroscope.org/). And a good web-based one is the [Interactive Tree of Life](https://itol.embl.de/). If we go to their [upload](https://itol.embl.de/upload.cgi) page, we can upload the tree file we just created. After rooting at our alpha outgroup and coloring our "new" MAG blue, we can see it's among the *Alteromonas macleodii* references:
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-full-tree.png">
+
+And taking a closer look, based on these 172 gammaproteobacterial SCGs it is most closely related to reference strain Te101:
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-pruned-tree.png">
+
+
