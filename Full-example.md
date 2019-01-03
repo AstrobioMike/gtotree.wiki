@@ -67,7 +67,7 @@ ls *.gbff > genbank_files.txt
 Now we are set to run GToTree:
 
 ```
-GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -L Genus,Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
+GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -L Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
 ```
 
 > **Code Breakdown:**
@@ -76,7 +76,7 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files
 >  * **-f** – the file holding the fasta paths  
 >  * **-H** – the desired HMM profiles to use (can view all default available with `gtt-hmms`)  
 >  * **-t** – specifies to use TaxonKit to add labels with lineage information to the tree  
->  * **-L** – specifies the ranks to add when adding lineage information to the tree, since here we are working with all Alteromonas, we don't really need more than the Genus, Species, and Strain (if available)  
+>  * **-L** – specifies the ranks to add when adding lineage information to the tree, since here we are working with all Alteromonas, we don't really need more than the Species (or "specific name", which in NCBI includes the Genus) and Strain (if available)  
 >  * **-m** – the mapping file specifying specific labels for specific input genomes  
 >  * **-j** – the number of jobs to run in parallel when possible  
 >  * **-o** – the output prefix for primary output files  
