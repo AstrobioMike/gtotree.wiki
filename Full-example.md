@@ -72,7 +72,7 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files
 ```
 
 ---
-> Breakdown:
+> **Code Breakdown:**
 >  * **-a** – the file with the list of accessions  
 >  * **-g** – the file holding the genbank paths  
 >  * **-f** – the file holding the fasta paths  
