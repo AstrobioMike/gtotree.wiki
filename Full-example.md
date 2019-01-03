@@ -10,12 +10,13 @@ During my PhD I had the privilege of working on a really cool, nitrogen-fixing, 
 Here we are going to use GToTree to place this MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.
 
 ## Generating inputs
+### Genomes
 The inputs will be: 1) the fasta file of our "new" MAG; and 2) a list of accessions of *Alteromonas* accessions from NCBI's RefSeq. 
 
 We can be download the MAG fasta file from NCBI and decompressed like such:
 
 ```
-curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM227186v1/GCA_002271865.1_ASM227186v1_genomic.fna.gz | gunzip - > Alteromonas_MAG.fa
+curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM227186v1/GCA_002271865.1_ASM227186v1_genomic.fna.gz | gunzip - > GCA_002271865.1.fa
 ```
 
 And we can search [NCBI's assembly database](https://www.ncbi.nlm.nih.gov/assembly/) on their website to get the accessions for all RefSeq *Alteromonas* genomes with the following search string: `Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter]` (when this was put together on 1-Jan-2019, this returned 31 hits). You can download a summary file by selecting "Send to:" at the top right, and setting the options as shown here:
@@ -38,8 +39,23 @@ If you're unfamiliar with bash and want to get to know it better, a good place t
 And to have an outgroup to root the tree with, and to incorporate a GenBank file which GToTree can handle as inputs as well, we'll take an alphaproteobacterium:
 
 ```
-curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gbff.gz | gunzip - > GCF_000011365.1-alpha_outgroup.gbff
+curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gbff.gz | gunzip - > GCF_000011365.1.gbff
 ```
+### Mapping file for labeling specific genomes
+Often it is helpful to have specific labels for specific genomes in a tree. In this case we may want to have our "new" MAG labeled as "Our_Alteromonas_MAG", instead of just "GCA_002271865.1", and we may want to label our root as "Alpha_root" instead of "GCF_000011365.1". GToTree by default uses [TaxonKit](https://bioinf.shenwei.me/taxonkit/) to add lineage information to any genomes that have it (whether provided as NCBI accessions or GenBank files), but we can also swap labels of specific genomes we know we care about and want to be able to find more easily.
+
+To do that we just need to provide a 2-column, tab-delimited file that has the initial genome ID in the first column (this will be either the NCBI accession or the file name (depending on how the genome was provided). Here's how ours looks in this case:
+
+```
+cat genome_to_id_map.tsv
+
+# GCA_002271865.1.fa	Our_Alteromonas_MAG
+# GCF_000011365.1.gbff	GCF_000011365.1_Alpha_Outgroup
+```
+---
+> **NOTE:** User-provided labels given to genomes listed in this mapping file (passed to the program with the `-m` flag) will always take precedence over any automated lineage swapping.
+
+---
 
 ## Running GToTree
 The accessions file can be provided as-is, to specify the fasta file and genbank file, we need to put their names (or paths) into files:
@@ -52,7 +68,7 @@ ls *.gbff > genbank_files.txt
 Now we are set to run GToTree:
 
 ```
-GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -j 4 -o Alteromonas
+GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -L Genus,Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
 ```
 
 ---
@@ -62,9 +78,10 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files
 >  * **-f** – the file holding the fasta paths  
 >  * **-H** – the desired HMM profiles to use (can view all default available with `gtt-hmms`)  
 >  * **-t** – specifies to use TaxonKit to add labels with lineage information to the tree  
+>  * **-L** – specifies the ranks to add when adding lineage information to the tree, since here we are working with all Alteromonas, we don't really need more than the Genus, Species, and Strain (if available)  
+>  * **-m** – the mapping file specifying specific labels for specific input genomes  
 >  * **-j** – the number of jobs to run in parallel when possible  
 >  * **-o** – the output prefix for primary output files  
-
 ---
 
 ## Viewing tree
