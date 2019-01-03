@@ -70,7 +70,6 @@ Now we are set to run GToTree:
 GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -L Genus,Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
 ```
 
----
 > **Code Breakdown:**
 >  * **-a** – the file with the list of accessions  
 >  * **-g** – the file holding the genbank paths  
@@ -81,10 +80,11 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files
 >  * **-m** – the mapping file specifying specific labels for specific input genomes  
 >  * **-j** – the number of jobs to run in parallel when possible  
 >  * **-o** – the output prefix for primary output files  
----
 
-## Viewing tree
-The output tree file "Alteromonas_aligned_SCGs_mod_names.tre" is in newick format and can be viewed with any general tree viewing program. A good one I have installed on my laptop and use regularly is [Dendroscope](http://dendroscope.org/). And a good web-based one is the [Interactive Tree of Life](https://itol.embl.de/). If we go to their [upload](https://itol.embl.de/upload.cgi) page, we can upload the tree file we just created. After rooting at our alpha outgroup and coloring our "new" MAG blue, we can see it's among the *Alteromonas macleodii* references:
+## Viewing/Editing the tree
+The output tree file "Alteromonas_aligned_SCGs_mod_names.tre" is in newick format and can be viewed/edited with any general tree program. A good one for large trees that I have installed on my laptop and use regularly is [Dendroscope](http://dendroscope.org/). And a good web-based one is the [Interactive Tree of Life](https://itol.embl.de/). 
+
+If we go to the [Interactive Tree of Life upload page](https://itol.embl.de/upload.cgi), we can upload the tree file we just created. After rooting at our alpha outgroup and coloring our "new" MAG blue, we can see it's among the *Alteromonas macleodii* references:
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-full-tree.png">
 
