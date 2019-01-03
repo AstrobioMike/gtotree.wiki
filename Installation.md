@@ -155,7 +155,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 ## Installing dependencies without conda
 By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) - a stellar package and environment management system as noted above. You can find the well-documented installation instructions for conda [here](https://conda.io/docs/user-guide/install/index.html). When you go to the installation-instructions page for your system, feel free to choose the more lightweight miniconda version. And while both should work with GToTree, I'd recommend installing a python3 version. 
 
-If you don't want to use conda, here are links to installing all the dependencies.
+If you don't want to use conda, here are links to installing all the dependencies (be sure to install Easel along with HMMER3 as well if you are doing things the non-conda way).
 
 ### Essential dependencies
 If you use GToTree, please cite these folks :) 
