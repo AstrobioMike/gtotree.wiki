@@ -1,6 +1,6 @@
 ---
 
-This page demonstrates two examples from start-to-finish of where GToTree makes things easier. The data files, run log, and results for all examples are packaged with GToTree in the noted sub-directories. 
+This page demonstrates two examples from start-to-finish. The data files, run log, and results for all examples are packaged with GToTree in the noted sub-directories. 
 
 ---
 
