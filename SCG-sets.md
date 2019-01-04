@@ -8,6 +8,10 @@ This will be formatted and all code added soon, but here is the gist of it for n
 
 So, for instance, if I were making a tree of all the *Staphylococcus* genomes I could get my hands on, I would use the Firmicutes SCG-set. 
 
+The same was done for Archaea (320 genomes as accessed 15-DEC-2018).
+
+To make the "Universal" set in order to have an HMM set for treeing across all 3 domains, pfams were retained for each domain if they were detected in 1 copy in greater than 50% of the total genomes for that domain. Then the intersection of those pfams from all 3 domains were combined. This left 19 HMMs, and is useful for treeing, but not useful for estimating completeness/redundancy.
+
 Here are the currently available HMM-sets:
 
 |HMM set|Number of gene targets|
@@ -25,9 +29,10 @@ Here are the currently available HMM-sets:
 |Gammaproteobacteria|172|
 |Proteobacteria|119|
 |Tenericutes|99|
-|Universal_Hug_et_al|15|
+|Universal|19|
 
 ## Code
+**Here are presented all of the steps taken to generate the bacterial gene-set.**
 ### Downloading and filtering Pfams
 ```
 ###### This log holds the command-line steps take to generate the Pfam list that was used to search all genomes. ######
