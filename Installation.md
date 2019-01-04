@@ -1,40 +1,77 @@
 GToTree runs in a unix-like command-line environment. 
 
 ## Conda quickstart!
-If you don't have the glorious package manager [conda](https://conda.io/docs/) already, you can install miniconda from [here](https://conda.io/miniconda.html). I recommend going with a python 3.X version. 
+If you don't already have the glorious package manager [conda](https://conda.io/docs/), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. Once conda is installed (be sure to open a new terminal window), you can proceed from here. (If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below).
 
-Clone GToTree wherever you'd like it to live on your system (if you don't have git yet, you can install it with `conda install git`):
-
-```
-git clone https://github.com/AstrobioMike/GToTree
-```
-
-Change into the new GToTree directory and run this shell script to set up our conda environment:
+Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-cd GToTree/ 
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.tar.gz -o GToTree-v1.0.tar.gz
+tar -xzvf GToTree-v1.0.tar.gz
+```
+
+Change into the new GToTree directory and run this shell script to set up the conda environment:
+
+```
+cd GToTree-1.0/
 . ./conda-setup.sh
 ```
 
 ### DONE!
 
-You can test the install and variables by running:
+Now if you run:
 
 ```
 gtt-hmms
 ```
 
-Which should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
+It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
 
-And you can test a full run and look at some example files by changing into the test_data directory and running the following:
+GToTree comes packaged with example datafiles and outputs in the `example_run` and the `ToL_example` subdirectories as presented [here](example-usage), and you can run a quick test by changing into the test_data directory and running the following:
 
 ```
 cd test_data/
 
-GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4
+GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
 ```
 
-Or you can look at a full example treeing out a newly recovered *Alteromonas* genome with reference genomes [here](full-example).
+For which the end of the standard output should look like this:
+
+```
+#################################################################################
+####                                 Done!!                                  ####
+#################################################################################
+
+  Overall, 7 input genomes of the input 9 were retained (see notes below).
+
+    Full alignment written to file:
+        GToTree_test/Aligned_SCGs.faa
+
+    Alignment with altered headers written to file:
+        GToTree_test/Aligned_SCGs_mod_names.faa
+
+    Tree written to file:
+        GToTree_test/Aligned_SCGs_mod_names.tre
+
+    Summary file with comp./redund. estimates written to file:
+        GToTree_test/All_genomes_summary_info.tsv
+
+
+  Notes:
+
+    1 accession(s) not successfully found at NCBI.
+        Reported in "GToTree_test/NCBI_accessions_not_found.txt".
+
+    1 genome(s) removed due to having too few hits to the targeted SCGs.
+        Reported in "GToTree_test/Genomes_removed_for_too_few_hits.tsv".
+
+    1 genbank file(s) had no indentified coding sequences.
+        Reported in "GToTree_test/Genbank_files_with_no_CDSs.txt",
+        but processed as though submitted as flat fasta files.
+
+
+                                         Total process runtime: 0 hours and 1 minutes.
+```
 
 ---
 
@@ -42,23 +79,13 @@ You can exit the conda environment with `source deactivate`. And you can re-ente
 
 ---
 
-> Note: `parallel` will keep popping up a notice about a citation until you silence it. To do so, run `parallel --citation` and then enter "will cite" when prompted. 
-
----
-
 ## Installation without conda
 
-To install it, first you need to download the repository. So go somewhere you'd like to put it, and then download either through `git clone` like so:
+Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-git clone https://github.com/AstrobioMike/GToTree.git
-```
-
-Or with `wget` or `curl` if you don't have `git`, e.g.:
-
-```
-curl -O -L https://github.com/AstrobioMike/GToTree/archive/master.zip
-unzip master.zip && mv GToTree-master/ GToTree/
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.tar.gz -o GToTree-v1.0.tar.gz
+tar -xzvf GToTree-v1.0.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -89,9 +116,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-
-      GToTree v0.1.1 (still under initial development; December, 2018)
-         This software lives at: github.com/AstrobioMike/GToTree
+                 GToTree v1.0 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -114,19 +139,26 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 
     Optional arguments include:
 
-        - [-o <str>] default: GToTree
-                  Specify the desired output prefix.
+        - [-o <str>] default: GToTree_output
+                  Specify the desired output directory.
 
-        - [-m <file>] specify desired genome IDs of input genomes
-                  A two-column tab-delimited file where column 1 holds either the
-                  file name or the NCBI accession of the genome to name (depending
-                  on the input source), and column 2 holds the desired new genome ID.
-                  (does not need to specify all input genomes)
+        - [-m <file>] specify desired genome labels
+                  A two- or three-column tab-delimited file where column 1 holds either
+                  the file name or NCBI accession of the genome to name (depending
+                  on the input source), column 2 holds the desired new genome label,
+                  and column 3 holds something to be appended to either initial or
+                  modified labels (e.g. useful for "tagging" genomes in the tree based
+                  on some characteristic). Columns 2 or 3 can be empty, and the file does
+                  not need to include all input genomes.
 
         - [-t ] default: false
                   Provide this flag with no arguments if you'd like to add lineage
                   info to the sequence headers for any genomes with NCBI taxids.
-                  (requires Taxonkit)
+
+        - [-L <str>] default: Domain,Phylum,Class,Species,Strain
+                  A comma-separated list of the taxonomic ranks you'd like added to
+                  the labels if using TaxonKit (-t flag specified). E.g., all would be
+                  "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
 
         - [-c <float>] default: 0.2
                   A float between 0-1 specifying the range about the median of
@@ -153,7 +185,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t -j 4
 ```
 
 ## Installing dependencies without conda
@@ -180,5 +212,4 @@ If you use GToTree in a manner that uses these tools, please cite these folks :)
   - *if changing genome labels based on lineage information for input genomes with associated NCBI taxids*
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running in parallel (can make a big difference even on a laptop)*
-
 
