@@ -1,8 +1,11 @@
 ---
 
-This page demonstrates a scenario from start-to-finish of where GToTree makes things easier. The data files, run log, and results are packaged with GToTree in the `example_run` sub-directory in addition to being laid out below.
+This page demonstrates two examples from start-to-finish of where GToTree makes things easier. The data files, run log, and results for all examples are packaged with GToTree in the noted sub-directories. 
 
 ---
+
+# Alteromonas example
+The code and files for this example are in the `GToTree/example_run/` sub-directory.
 
 ## The setup
 During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved target organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work presented in this paper ([https://www.nature.com/articles/ismej201749](https://www.nature.com/articles/ismej201749)). 
@@ -92,4 +95,19 @@ And taking a closer look, based on these 172 gammaproteobacterial SCGs it is mos
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-pruned-tree.png">
 
+# ToL Example
+The code and files for this example are in the `GToTree/ToL_example/` sub-directory.
+
+Run log:
+
+```
+# getting accessions for all refseq, complete, representative genomes (search originally performed on 20-Dec-2018)
+esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
+
+# running GToTree:
+time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al.hmm -t -j 4 -o ToL -G 0.4
+```
+Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading it into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
 
