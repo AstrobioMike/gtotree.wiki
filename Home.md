@@ -21,7 +21,7 @@
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
   * [**Installation without Conda**](installation#installation-without-conda)
-* [**Full example**](full-example)
+* [**Example usage**](example-usage)
 * [**User Guide**](user-guide)
   * [**Inputs**](user-guide#input-file-formats)
   * [**Outputs**](user-guide#output-files)
