@@ -27,7 +27,7 @@ gtt-hmms
 
 It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
 
-GToTree comes packaged with example datafiles and outputs in the `example_run` and the `ToL_example` subdirectories as presented [here](example-usage), and you can run a quick test by changing into the test_data directory and running the following:
+GToTree comes packaged with example datafiles and outputs in the `example_run/` and the `ToL_example/` subdirectories as presented [here](example-usage), and you can run a quick test by changing into the test_data directory and running the following:
 
 ```
 cd test_data/
