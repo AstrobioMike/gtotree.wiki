@@ -26,3 +26,7 @@
 * [**Single-copy gene-sets**](scg-sets)
   * [**Code**](scg-sets#code)
 * [**Considerations when running**](considerations-when-running)
+
+<p align="center">
+<a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-center.png"></a>
+</p>
