@@ -10,7 +10,6 @@
   * [**Inputs**](user-guide#inputs)
   * [**Outputs**](user-guide#outputs)
   * [**All options explained**](user-guide#all-options-explained)
-  * [**Tree-of-Life example**](user-guide#tree-of-life-example)
 * [**SCG-sets**](SCG-sets)
   * [**Code**](SCG-sets#code)
 * [**Considerations when running**](considerations-when-running)
