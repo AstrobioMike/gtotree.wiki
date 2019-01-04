@@ -4,6 +4,8 @@
   * [**Conda Quickstart!**](installation#conda-quickstart)
   * [**Installation without Conda**](installation#installation-without-conda)
 * [**Example usage**](example-usage)
+  * [**Alteromonas example**](example-usage#alteromonas-example)
+  * [**Tree-of-Life example**](example-usage#tol-example)
 * [**User Guide**](user-guide)
   * [**Inputs**](user-guide#inputs)
   * [**Outputs**](user-guide#outputs)
