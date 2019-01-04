@@ -34,6 +34,10 @@ cd test_data/
 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4
 ```
 
+Or you can look at a full example treeing out a newly recovered *Alteromonas* genome with reference genomes [here](full-example).
+
+---
+
 You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.
 
 ---
