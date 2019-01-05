@@ -75,6 +75,13 @@ For which the end of the standard output should look like this:
                                          Total process runtime: 0 hours and 1 minutes.
 ```
 
+You can clean out the results from the test run by running:
+
+```
+gtt-clean-after-test.sh
+
+```
+
 ---
 
 You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.
