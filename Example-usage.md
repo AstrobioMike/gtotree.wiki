@@ -14,7 +14,7 @@ Here we are going to use GToTree to place this MAG into a phylogenomic tree of a
 
 ## Generating inputs
 ### Genomes
-The inputs will be: 1) the fasta file of our "new" MAG; 2) a list of accessions of *Alteromonas* genomes from NCBI's RefSeq, and 3) an Alphaproteobacteria to serve as a root. 
+The inputs will be: 1) the fasta file of our "new" MAG; 2) a list of accessions of *Alteromonas* genomes from NCBI's RefSeq; and 3) an Alphaproteobacteria to serve as a root. 
 
 **1)** We can download the MAG fasta file from NCBI and decompress it like such:
 
@@ -39,13 +39,13 @@ If you're unfamiliar with bash and want to get to know it better, a good place t
 
 ---
 
-**3)** And to have an outgroup to root the tree with, and to incorporate a GenBank file which GToTree can handle as inputs as well, we'll take an alphaproteobacterium:
+**3)** And to have an outgroup to root the tree with, and to incorporate a GenBank file which GToTree can handle as input as well, we'll take an alphaproteobacterium:
 
 ```
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gbff.gz | gunzip - > GCF_000011365.1.gbff
 ```
 ### Mapping file for labeling specific genomes
-Often it is helpful to have specific labels for specific genomes in a tree. In this case we may want to have our "new" MAG labeled as "Our_Alteromonas_MAG", instead of just "GCA_002271865.1", and we may want to label our root as "Alpha_root" instead of "GCF_000011365.1". GToTree by default uses [TaxonKit](https://bioinf.shenwei.me/taxonkit/) to add lineage information to any genomes that have it (whether provided as NCBI accessions or GenBank files), but we can also swap labels of specific genomes we know we care about and want to be able to find more easily.
+Often it is helpful to have specific labels for specific genomes in a tree. In this case we may want to have our "new" MAG labeled as "Our_Alteromonas_MAG", instead of just "GCA_002271865.1", and we may want to label our root as "Alpha_root" instead of "GCF_000011365.1". GToTree uses [TaxonKit](https://bioinf.shenwei.me/taxonkit/) to add lineage information to any genomes that have such information associated with them (whether provided as NCBI accessions or GenBank files), but we can also swap labels of specific genomes we know we care about and want to be able to find more easily.
 
 To do that we just need to provide a 2-column, tab-delimited file that has the initial genome ID in the first column (this will be either the NCBI accession or the file name (depending on how the genome was provided). Here's how ours looks in this case:
 
@@ -60,7 +60,7 @@ cat genome_to_id_map.tsv
 ---
 
 ## Running GToTree
-The accessions file can be provided as-is, to specify the fasta file and genbank file, we need to put their names (or paths) into files:
+The accessions file can be provided as-is, but to tell GToTree which fasta and genbank files to work on, we need to put their names (or paths – a file name by itself is actually a [relative path](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) into files. In the case here, this will get the job done:
 
 ```
 ls *.fa > fasta_files.txt
