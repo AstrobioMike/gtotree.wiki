@@ -60,7 +60,7 @@ cat genome_to_id_map.tsv
 ---
 
 ## Running GToTree
-The accessions file can be provided as-is, but to tell GToTree which fasta and genbank files to work on, we need to put their names (or paths – a file name by itself is actually a [relative path](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) into files. In the case here, this will get the job done:
+The accessions file can be provided as-is, but to tell GToTree which fasta and genbank files to work on, we need to put their names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) into files. In the case here, this will get the job done:
 
 ```
 ls *.fa > fasta_files.txt
