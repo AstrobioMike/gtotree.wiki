@@ -3,6 +3,8 @@ GToTree runs in a unix-like command-line environment.
 ## Conda quickstart!
 If you don't already have the glorious package manager [conda](https://conda.io/docs/), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. Once conda is installed (be sure to open a new terminal window), you can proceed from here. (If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below).
 
+**If you had conda already, be sure it is up to date before moving forward by running `conda update conda`.** 
+
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
@@ -27,7 +29,7 @@ gtt-hmms
 
 It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
 
-GToTree comes packaged with example datafiles and outputs in the `example_run/` and the `ToL_example/` subdirectories as presented [here](example-usage), and you can run a quick test by changing into the test_data directory and running the following:
+GToTree comes packaged with full example datafiles and outputs in the `example_run/` and the `ToL_example/` subdirectories as presented [here](example-usage), and you can run a quick test by changing into the test_data directory and running the following:
 
 ```
 cd test_data/
