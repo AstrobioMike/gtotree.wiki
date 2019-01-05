@@ -83,7 +83,7 @@ gtt-clean-after-test.sh
 
 ---
 
-> **NOTE:** You can exit the conda environment with `source deactivate`. And you can re-enter it whenever you want to use GToTree with `source activate gtotree`.
+> **NOTE:** You can exit the conda environment with **`source deactivate`**. And you can re-enter it whenever you want to use GToTree with **`source activate gtotree`**.
 
 ---
 
