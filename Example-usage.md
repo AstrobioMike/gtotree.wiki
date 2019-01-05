@@ -14,7 +14,7 @@ Here we are going to use GToTree to place this MAG into a phylogenomic tree of a
 
 ## Generating inputs
 ### Genomes
-The inputs will be: 1) the fasta file of our "new" MAG; and 2) a list of accessions of *Alteromonas* accessions from NCBI's RefSeq, and 3) an Alphaproteobacteria to serve as a root. 
+The inputs will be: 1) the fasta file of our "new" MAG; 2) a list of accessions of *Alteromonas* genomes from NCBI's RefSeq, and 3) an Alphaproteobacteria to serve as a root. 
 
 **1)** We can download the MAG fasta file from NCBI and decompress it like such:
 
