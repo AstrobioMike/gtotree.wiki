@@ -1,4 +1,4 @@
-In progress, but there are examples files and code packaged with GToTree and presented [here](example-usage).
+Page in progress – but there are example files and code packaged with GToTree as presented [on this page](example-usage).
 
 ```
                  GToTree v1.0 (github.com/AstrobioMike/GToTree)
