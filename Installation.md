@@ -79,7 +79,6 @@ You can clean out the results from the test run by running:
 
 ```
 gtt-clean-after-test.sh
-
 ```
 
 ---
