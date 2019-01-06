@@ -8,14 +8,14 @@ If you don't already have the glorious package manager [conda](https://conda.io/
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.tar.gz -o GToTree-v1.0.tar.gz
-tar -xzvf GToTree-v1.0.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.1.tar.gz -o GToTree-v1.0.1.tar.gz
+tar -xzvf GToTree-v1.0.1.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.0/
+cd GToTree-1.0.1/
 . ./conda-setup.sh
 ```
 
