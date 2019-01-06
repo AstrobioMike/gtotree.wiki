@@ -124,7 +124,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-                 GToTree v1.0 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.1 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
