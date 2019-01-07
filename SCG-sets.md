@@ -1,16 +1,16 @@
-This will be formatted and all code added soon, but here is the gist of it for now.
+There are 14 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 13 of these are newly created as described below that span multiple major taxonomic ranks, and one set that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
 
-1) I took all 17,929 Pfams from the current release and filtered out those that didn’t cover more than 50% (on average) of the underlying protein sequences that went into building that Pfams HMM (this ensure there will be no two Pfams from the same source protein included). This left 8,924 Pfams.
+Here is the general gist of how the new sets were generated, with exact code to generate the bacterial set presented below.
 
-2) I then downloaded all “complete” bacterial genomes currently available from NCBI (11,405 as accessed 09-DEC-2018) and ran the HMM search counting how many hits were reported for each pfam, for each genome.
+1) All 17,929 Pfams from release 32.0 were downloaded. Those that didn’t cover more than 50% (on average) of the underlying protein sequences that went into building that Pfam's HMM were filtered out (this ensures there would be no two Pfams from the same source protein included). This left 8,924 Pfams.
 
-3) I then only kept Pfams with only 1 hit in greater than or equal to 90% of all genomes to make the Bacterial SCG-set, and did the same for all Phyla with greater than 99 genomes, and all Proteobacterial classes with greater than 99 genomes. 
+2) All available “complete” bacterial (11,405 as accessed on 09-DEC-2018) and archaeal (309 as accessed on 15-DEC-2018) assembly genes were downloaded from NCBI. and ran the HMM search counting how many hits were reported for each pfam, for each genome.
 
-So, for instance, if I were making a tree of all the *Staphylococcus* genomes I could get my hands on, I would use the Firmicutes SCG-set. 
+3) The 8,924 filtered-Pfams were searched against all coding sequences with `hmmsearch` (default settings except for specifying the `--cut_ga` flag to utilize the gathering thresholds stored in the curated Pfam models, and the number of hits to each Pfam were recorded for each genome.
 
-The same was done for Archaea (309 genomes as accessed 15-DEC-2018).
+4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. 
 
-To make the "Universal" set in order to have an HMM set for treeing across all 3 domains, pfams were retained for each domain if they were detected in exactly 1 copy in greater than 50% of the total genomes for that domain. Then the intersection of those pfams from all 3 domains were combined. This left 19 HMMs, and is useful for treeing, but not useful for estimating completeness/redundancy.
+If you followed the [conda quick-start installation instructions](../installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](../installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself.
 
 Here are the currently available HMM-sets:
 
@@ -29,10 +29,12 @@ Here are the currently available HMM-sets:
 |Gammaproteobacteria|172|
 |Proteobacteria|119|
 |Tenericutes|99|
-|Universal|19|
+|Universal_Hug_et_al|15|
+
+More information on each is provided in the "hmm_sources_and_info.tsv" file found in the GToTree sub-directory: `GToTree/hmm_sets/`.
 
 ## Code
-**Here are presented all of the steps taken to generate the bacterial gene-set.**
+**Here are presented all of the steps taken to filter the Pfams of release 32.0 and generate the bacterial gene-set.**
 ### Downloading and filtering Pfams
 ```
 ###### This log holds the command-line steps take to generate the Pfam list that was used to search all genomes. ######
