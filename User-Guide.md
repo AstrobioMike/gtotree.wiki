@@ -43,10 +43,12 @@ Fasta files are provided similarly to the GenBank files, but passed to the **`-f
 ## Specifying which single-copy gene-set to use
 GToTree also needs to know which SCG-set to use – passed with the **`-H`** flag. There are 14 provided with the program that are stored in the `hmm_sets` sub-directory (discussed in some more detail [here](../scg-sets)). If you followed the [conda quick-start installation instructions](../installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](../installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself (and you don't need to specify the full path to the HMM file, just the name as printed by `gtt-hmms`, e.g. `-H Bacterial.hmm`).
 
-## Outputs
-Each GToTree run creates an output directory to hold all of the outputs. This defaults to "GToTree_output", but can be specified with the **`-o`** argument.
+# Outputs
+Each GToTree run creates an output directory to hold all of the output files. This defaults to "GToTree_output", but can be specified with the **`-o`** argument, and the names of the files below that include "GToTree_output" would be changed accordingly.
 
 ### Primary output files
+**Tree**
+* GToTree_output.tre
 
 ### Report output files
 ## Optional arguments and parameters
