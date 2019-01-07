@@ -10,11 +10,14 @@ See the [conda quickstart](https://github.com/AstrobioMike/GToTree/wiki/installa
 
 ---
 
+## Overview
+Presented below is an overview of the processing GToTree does. For a general explanation of what GToTree is, see the wiki page [What is GToTree?](../what-is-gtotree%3F). To see practical ways GToTree can be helpful, see the [Example usage page](../example-usage). And for detailed information on using GToTree, see the [User guide](../user-guide).
+
 <p align="center">
 <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
 </p>
 
-## Overview
+
 ### Input files - any combination of fasta files, GenBank files, and/or NCBI assembly accessions
 * fasta files - will identify coding sequences (CDSs) with [prodigal](https://github.com/hyattpd/Prodigal)
 * GenBank files - will extract CDSs if they are annotated in the GenBank file, if not will identify them with [prodigal](https://github.com/hyattpd/Prodigal)
