@@ -1,11 +1,11 @@
 GToTree runs in a unix-like command-line environment. 
 
 ## Conda quickstart!
-If you don't already have the glorious package manager [conda](https://conda.io/docs/), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. Once conda is installed (be sure to open a new terminal window), you can proceed from here. (If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below).
+If you don't already have the glorious package manager [conda](https://conda.io/docs/), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
 
 **If you had conda already, be sure it is up to date before moving forward by running `conda update conda`.** 
 
-Download and unpack/decompress GToTree wherever you'd like it to live on your system:
+Once conda is installed (be sure to open a new terminal window), download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
 curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.2.tar.gz -o GToTree-v1.0.2.tar.gz
