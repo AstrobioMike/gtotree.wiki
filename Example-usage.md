@@ -27,13 +27,15 @@ curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM2
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-search.png">
 
-Clicking create file will download these as "assembly_result.txt". And this can be turned into just the accessions with the following:
+Clicking create file will download these as "assembly_result.txt". Here we are using the RefSeq assembly accessions (those that start with "GCF_...", but GToTree also handles GenBank assembly accessions (those that start with "GCA_"). For us here we are going to take the RefSeq accessions from the 3rd column, but if you are following this and want to work with genomes available in GenBank but not in RefSeq, you would want to take the first column.  
+
+In our case here, we can take just the RefSeq accessions with the following:
 
 ```
 tail -n +2 assembly_result.txt | cut -f3 > alteromonas_refseq_accessions.txt
 ```
 
-If you're unfamiliar with bash and want to get to know it better, a good place to start is [here](https://astrobiomike.github.io/bash/basics) :) 
+If you're unfamiliar with this line of code, and want to get to know working at the command line better, a good place to start is [here](https://astrobiomike.github.io/bash/basics) :) 
 
 ---
 > **NOTE**: [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) is a command-line tool for accessing NCBI's databases. It can have a bit of a learning curve, but is definitely worthwhile if you use information from NCBI databases frequently. It is also installable through conda with `conda install -c bioconda entrez-direct`. With Entrez-Direct, (as shown in the "run_log.txt" file in the `example_run` sub-directory), this accessions file could be created at the command line as such: `esearch -query 'Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter] AND (latest[filter] AND all[filter] NOT anomalous[filter])' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > alteromonas_refseq_accessions.txt`.
