@@ -1,14 +1,4 @@
-There are 14 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 13 of these are newly created as described below that span multiple major taxonomic ranks, and one set that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
-
-Here is the general gist of how the new sets were generated, with exact code to generate the bacterial set presented below.
-
-1) All 17,929 Pfams from release 32.0 were downloaded. Those that didn’t cover more than 50% (on average) of the underlying protein sequences that went into building that Pfam's HMM were filtered out (this ensures there would be no two Pfams from the same source protein included). This left 8,924 Pfams.
-
-2) All available “complete” bacterial (11,405 as accessed on 09-DEC-2018) and archaeal (309 as accessed on 15-DEC-2018) assembly genes were downloaded from NCBI. and ran the HMM search counting how many hits were reported for each pfam, for each genome.
-
-3) The 8,924 filtered-Pfams were searched against all coding sequences with `hmmsearch` (default settings except for specifying the `--cut_ga` flag to utilize the gathering thresholds stored in the curated Pfam models, and the number of hits to each Pfam were recorded for each genome.
-
-4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. 
+There are 14 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 13 of these are newly created as described below that span multiple major taxonomic ranks, and one set is included that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
 
 If you followed the [conda quick-start installation instructions](../installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](../installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself.
 
@@ -32,6 +22,16 @@ Here are the currently available HMM-sets:
 |Universal_Hug_et_al|15|
 
 More information on each is provided in the "hmm_sources_and_info.tsv" file found in the GToTree sub-directory: `GToTree/hmm_sets/`.
+
+Here is the general gist of how the new sets were generated, with exact code to generate the bacterial set presented below.
+
+1) All 17,929 Pfams from release 32.0 were downloaded. Those that didn’t cover more than 50% (on average) of the underlying protein sequences that went into building that Pfam's HMM were filtered out (this ensures there would be no two Pfams from the same source protein included). This left 8,924 Pfams.
+
+2) All available “complete” bacterial (11,405 as accessed on 09-DEC-2018) and archaeal (309 as accessed on 15-DEC-2018) assembly genes were downloaded from NCBI. and ran the HMM search counting how many hits were reported for each pfam, for each genome.
+
+3) The 8,924 filtered-Pfams were searched against all coding sequences with `hmmsearch` (default settings except for specifying the `--cut_ga` flag to utilize the gathering thresholds stored in the curated Pfam models, and the number of hits to each Pfam were recorded for each genome.
+
+4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. 
 
 ## Code
 **Here are presented all of the steps taken to filter the Pfams of release 32.0 and generate the bacterial gene-set.**
