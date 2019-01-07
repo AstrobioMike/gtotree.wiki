@@ -1,4 +1,4 @@
-GToTree runs in a unix-like command-line environment. 
+[GToTree](https://github.com/AstrobioMike/GToTree/wiki) runs in a unix-like command-line environment. 
 
 ## Conda quickstart!
 If you don't already have the glorious package manager [conda](https://conda.io/docs/), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
