@@ -21,8 +21,8 @@ The inputs will be: 1) the fasta file of our "new" MAG; 2) a list of accessions 
 ```
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM227186v1/GCA_002271865.1_ASM227186v1_genomic.fna.gz | gunzip - > GCA_002271865.1.fa
 ```
-
 <a id="accessions"></a>
+
 **2)** We can search [NCBI's assembly database](https://www.ncbi.nlm.nih.gov/assembly/) on their website to get the accessions for all RefSeq *Alteromonas* genomes with the following search string: `Alteromonas[ORGN] AND "latest refseq"[filter] AND "complete genome"[filter]` (when this was put together on 1-Jan-2019, this returned 31 hits). You can download a summary file by selecting "Send to:" at the top right, and setting the options as shown here:
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-search.png">
