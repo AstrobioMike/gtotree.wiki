@@ -72,7 +72,7 @@ Each GToTree run creates an output directory to hold all of the output files. Th
 
 #### SCG-hit counts per genome
 * **All_genomes_SCG_hit_counts.tsv**
-  * A tab-delimited file where the first column holds the genome ID, the rest of the columns hold counts for how many hits there were to each target gene. 
+  * A tab-delimited file where the first column holds each genome ID, and the rest of the columns hold counts for how many hits there were to each target gene for each genome. 
 
 ### Report output files
 Report files will only be written if they are needed. For instance if a genome is dropped from analysis due to having too few hits to the target genes, the file "Genomes_removed_for_too_few_hits.tsv" will be created. But if no genomes were removed for this reason, the file will not be generated. So you should not expect to find all of these files after any particular run. 
@@ -86,8 +86,8 @@ Report files will only be written if they are needed. For instance if a genome i
 **NCBI_accessions_not_downloaded.txt**
   * If any NCBI accessions were found at NCBI but neither their genes nor genome could be downloaded, they will be reported here. 
 
-**Genomes_removed_for_too_few_hits**
-  * If any genomes were removed from analysis due to having too few hits to the target genes (set with `-G` argument), they will be listed here.
+**Genomes_removed_for_too_few_hits.tsv**
+  * If any genomes were removed from analysis due to having too few hits to the target genes (set with `-G` argument), they will be listed here along with how many hits they had.
 
 **Genbank_files_with_no_CDSs.txt**
   * If any GenBank files were provided that didn't have genes annotated, their genes would be called with [Prodigal](https://github.com/hyattpd/Prodigal) and the genomes retained in the analysis, but they would be reported here just in case this is a cause for a red flag for you (like if you intended to be using only fully annotated GenBank files).
