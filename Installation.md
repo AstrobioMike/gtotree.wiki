@@ -124,7 +124,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-               GToTree v1.0.1 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.2 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -180,20 +180,20 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
                   target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis.
 
-        - [-d ] default: false
-                  Provide this flag with no arguments if you'd like to keep the
-                  temporary directory. (mostly useful for debugging)
-
         - [-n <int> ] default: 2
                   The number of cpus you'd like to use during the HMM search.
 
         - [-j <int> ] default: 1
                   The number of jobs you'd like to run in parallel during steps
-                  that are parallelizable. (requires GNU parallel)
+                  that are parallelizable.
+
+        - [-d ] default: false
+                  Provide this flag with no arguments if you'd like to keep the
+                  temporary directory. (mostly useful for debugging)
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t -j 4
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -t -j 4
 ```
 
 ## Installing dependencies without conda
