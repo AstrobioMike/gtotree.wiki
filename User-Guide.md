@@ -2,7 +2,7 @@ This page serves as the general user guide for GToTree. For jumping right into p
 
 --- 
 
-# Contents of this page
+# User-Guide Contents
 
 * [**Required inputs**](user-guide#required-inputs)
   * [**Input genomes**](user-guide#input-genomes)
