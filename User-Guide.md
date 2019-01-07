@@ -11,7 +11,6 @@ This page serves as the general user guide for GToTree. For jumping right into p
   * [**Primary output files**](user-guide#primary-output-files)
   * [**Report output files**](user-guide#report-output-files)
 * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
-  * [**Input genomes**](user-guide#input-genomes)
 
 ---
 
