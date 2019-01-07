@@ -11,7 +11,7 @@ See the [conda quickstart](https://github.com/AstrobioMike/GToTree/wiki/installa
 ---
 
 ## Overview
-Presented below is an overview of the processing GToTree does. For a general explanation of what GToTree is, see the wiki page [What is GToTree?](../what-is-gtotree%3F). To see practical ways GToTree can be helpful, see the [Example usage page](../example-usage). And for detailed information on using GToTree, see the [User guide](../user-guide).
+Presented below is an overview of the processing GToTree does. For practical ways GToTree can be helpful, check out the [Example usage page](../example-usage). And for detailed information on using GToTree, see the [User guide](../user-guide).
 
 <p align="center">
 <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
