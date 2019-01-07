@@ -1,4 +1,4 @@
-This page describes the inputs and outputs, their formats, and the standard-out reporting as the program runs. For jumping right into practical ways GToTree can be helpful, it may be more useful to start with the [examples page](example-usage) :) 
+This page serves as the general user guide for GToTree. For jumping right into practical ways GToTree can be helpful, it may be more useful to start with the [Example-usage page](../example-usage) :) 
 
 --- 
 
@@ -6,38 +6,50 @@ This page describes the inputs and outputs, their formats, and the standard-out 
 
 * [**Required inputs**](user-guide#required-inputs)
   * [**Input genomes**](user-guide#input-genomes)
-  * [**Specifying single-copy gene-set**](user-guide#specifying-single-copy-gene-set)
+  * [**Specifying which single-copy gene-set to use**](user-guide#specifying-which-single-copy-gene-set-to-use)
 * [**Outputs**](user-guide#outputs)
+  * [**Primary output files**](user-guide#primary-output-files)
+  * [**Report output files**](user-guide#report-output-files)
 * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
+  * [**Input genomes**](user-guide#input-genomes)
 
 ---
 
+> **NOTE:** Running `GToTree` with no arguments will provide the help menu.
+
+---
 
 # Required Inputs
-The minimum required inputs to GToTree are specifying the genomes you want to tree (provided via any combination of NCBI Accessions, GenBank files, and/or fasta files) and specifying which single-copy gene-set to use. 
+The minimum required inputs to GToTree are specifying the genomes you want to incorporate (provided via any combination of NCBI Accessions, GenBank files, and/or fasta files) and specifying which single-copy gene-set to use. 
 
 ## Input Genomes
 Input genomes can be specified as any combination of NCBI assembly accessions, GenBank files, and/or fasta files.
 
-### NCBI Accessions (provided with `-a`)  
-You can specify which NCBI-archived genomes you'd like to incorporate by providing a single-column file holding NCBI assembly accessions to the `-a` argument. This file can be created "manually" by searching NCBI's website and downloading a results table, or it can be generated at the command line by using [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) – examples of doing both are presented on the [examples page here](https://github.com/AstrobioMike/GToTree/wiki/Example-usage#accessions). 
-
-* An example input accessions file can be found in the GToTree sub-directory here: `GToTree/test_data/ncbi_accessions.txt`. 
+### NCBI Accessions
+You can specify which NCBI-archived genomes you'd like to incorporate by providing a single-column file holding NCBI assembly accessions to the **`-a`** argument. This file can be created "manually" by searching NCBI's website and downloading a results table, or it can be generated at the command line by using [Entrez-Direct](https://dataguide.nlm.nih.gov/edirect/install.html) – examples of doing both are presented on the [examples page here](../example-usage#accessions). 
+ 
 * Those provided can have version numbers (what comes after the "." in the accession, e.g. GCF_000153765.1), or they can be version-less (e.g. GCF_000153765). In the case where no version is provided, GToTree will automatically take the newest released version of that accession. 
 * If any of the provided accessions cannot be found at NCBI, they will be printed to the screen at the start of the run and will be reported in the output directory in the file "NCBI_accessions_not_found.txt". 
+* An example input accessions file can be found in the GToTree sub-directory here: `GToTree/test_data/ncbi_accessions.txt`.
 
-**GenBank files** (provided with `-g`)
-To specify which GenBank files to include, you need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) to each of the GenBank files you'd like incorporated. 
+### GenBank files
+To specify which GenBank files to include, you need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) to each of the GenBank files you'd like incorporated. This is passed to the **`-g`** argument. 
+* An example file can be found in the GToTree sub-directory here: `GToTree/test_data/genbank_files.txt`.
 
-|Source|Argument|File Format|Example File|
-|:---:|:----:|:----:|:----:|
-|NCBI Accessions|`-a`|a single-column file holding the desired NCBI accessions|[ncbi_accessions.txt]()|
-|GenBank files|`-g`|a single-column file containing the 
+### Fasta files
+Fasta files are provided similarly to the GenBank files, but passed to the **`-f`** argument. You need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) to each of the fasta files you'd like incorporated. 
+* An example file can be found in the GToTree sub-directory here: `GToTree/test_data/fasta_files.txt`.
 
+## Specifying which single-copy gene-set to use
+GToTree also needs to know which SCG-set to use – passed with the **`-H`** flag. There are 14 provided with the program that are stored in the `hmm_sets` sub-directory (discussed in some more detail [here](../scg-sets)). If you followed the [conda quick-start installation instructions](../installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](../installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself (and you don't need to specify the full path to the HMM file, just the name as printed by `gtt-hmms`, e.g. `-H Bacterial.hmm`).
 
 ## Outputs
+Each GToTree run creates an output directory to hold all of the outputs. This defaults to "GToTree_output", but can be specified with the **`-o`** argument.
 
-## Optional arguments
+### Primary output files
+
+### Report output files
+## Optional arguments and parameters
 
 
 
