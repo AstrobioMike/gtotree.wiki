@@ -96,10 +96,14 @@ Report files will only be written if they are needed. For instance if a genome i
 ## Optional arguments and parameters
 The GToTree help menu can be viewed by running `GToTree` with no arguments. 
 
+---
+
 ### Output directory
 * **[-o \<str\>] default: GToTree_output**
 
 GToTree writes all output files to an output directory. By default this is set to "GToTree_output", but you can specify it by passing an argument to the **`-o`** flag. (E.g.: `-o Alteromonas_output`)
+
+---
 
 ### Specify desired genome labels
 * **[-m <file>] specify desired genome labels**
@@ -110,35 +114,49 @@ Either or both of these can be done by providing a mapping file to the **`-m`** 
 
 >**NOTE:** Not all input genomes need to be provided in the file being passed to `-m`.
 
+---
+
 ### Specify to add lineage info to genome labels
 * **[-t ] default: false**
 
 By setting the **`-t`** flag, GToTree will: get strain information if it is available for those provided by NCBI accession; get the NCBI taxids for any genomes that possess them (either from the NCBI accessions provided or if they are present in any GenBank files provided) and use TaxonKit to convert them into lineage information; and add this information to the genome labels – making the output tree much more useful than just a collection of odd identifiers. Which specific taxonomic ranks get added can be specified with the **`-L`** argument.
+
+---
 
 ### Specify which taxonomic ranks to add to genome labels
 * **[-L <str>] default: Domain,Phylum,Class,Species,Strain**
 
 Provide the **`-t`** flag with no arguments in order to add lineage info to the genome labels. By default this will add Domain, Phylum, Class, Species, and strain info, where available. This may be suitable when making a tree across multiple domains, but may be unnecessarily cumbersome when just making a tree of one genus, for instance like shown here in the [Alteromonas example](../example-usage#running-gtotree). You can specify which ranks you'd like added to the labels with the **`-L`** argument as a comma-separated list. For instance, to add all would look like this: `-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain`.
 
+---
+
 ### Filtering gene-hits by length
 * **[-c <float>] default: 0.2**
 
 When scanning many genomes for many genes, it becomes harder or completely impractical to visually inspect alignments of everything. One way to try to filter out potential spurious gene hits is to filter by some expected length. The **`-c`** parameter uses the median length of each particular gene-set to calculate an upper- and lower-length threshold to filter out potentially spurious genes. It takes float between 0-1 specifying the range about the median of sequences to be retained. The default is 0.2. For example, under the default setting, if the median length of a set of sequences is 100 AAs, those genes with sequences longer than 120 or shorter than 80 will be filtered out before alignment of that gene set. The reliability of this approach can depend on how closely related or not your input genomes are, and becomes less useful when using very few genomes (see [note here](../considerations-when-running#filtering-hits-by-gene-length)). By default, this is set to 0.2.
+
+---
 
 ### Filtering genomes based on hits to target genes
 * **[-G <float>] default: 0.5**
 
 The **`-G`** parameter allows you to filter out genomes that have too few hits to the target genes. It takes a float between 0-1 specifying the minimum fraction of hits a genome must have of the SCG-set. The default is 0.5. For example, under the default setting, if there are 100 target genes in the HMM profile, and genome X only has hits to 49 of them, it will be removed from analysis. How you want this set may depend on the breadth of diversity of the tree you are making (see [note here](../considerations-when-running#filtering-genomes-by-fraction-of-hits-to-targets).
 
+---
+
 ### Number of cpus to use during HMM searches
 * **[-n <int> ] default: 2**
 
 The number of cpus you'd like to use during the HMM searches.
 
+---
+
 ### Number of jobs to run in parallel where possible
 * **[-j <int> ] default: 1**
 
 This determines how many jobs to run in parallel during steps that are parallelizable – such as the processing/searching of each individual genome, the filtering of genes and genomes, and alignment of each individual gene-set. 
+
+---
 
 ### Keep temporary directory
 * **[-d ] default: false**
