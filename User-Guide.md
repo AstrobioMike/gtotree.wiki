@@ -94,7 +94,7 @@ Report files will only be written if they are needed. For instance if a genome i
   * If any GenBank files were provided that didn't have genes annotated, their genes would be called with [Prodigal](https://github.com/hyattpd/Prodigal) and the genomes retained in the analysis, but they would be reported here just in case this is a cause for a red flag for you (like if you intended to be using only fully annotated GenBank files).
 
 ## Optional arguments and parameters
-The GToTree help menu can be view by running `GToTree` with no arguments. 
+The GToTree help menu can be viewed by running `GToTree` with no arguments. 
 
 ### Output directory
 * **[-o \<str\>] default: GToTree_output**
