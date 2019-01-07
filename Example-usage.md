@@ -10,7 +10,7 @@ The code and files for this example are in the `GToTree/example_run/` sub-direct
 ## The setup
 During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work on this is presented in this paper ([https://www.nature.com/articles/ismej201749](https://www.nature.com/articles/ismej201749)). 
 
-Here we are going to use GToTree to place this MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.
+**Here we are going to use GToTree to place this "new" *Alteromonas* MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.**
 
 ## Generating inputs
 ### Genomes
