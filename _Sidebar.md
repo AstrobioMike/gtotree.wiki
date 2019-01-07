@@ -7,7 +7,7 @@
   * [**Alteromonas example**](example-usage#alteromonas-example)
   * [**Tree-of-Life example**](example-usage#tol-example)
 * [**User Guide**](user-guide)
-  * [**Inputs**](user-guide#inputs)
+  * [**Required inputs**](user-guide#required-inputs)
   * [**Outputs**](user-guide#outputs)
   * [**All options explained**](user-guide#optional-arguments-and-parameters)
 * [**SCG-sets**](SCG-sets)
