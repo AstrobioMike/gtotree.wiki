@@ -47,19 +47,110 @@ GToTree also needs to know which SCG-set to use – passed with the **`-H`** fla
 Each GToTree run creates an output directory to hold all of the output files. This defaults to "GToTree_output", but can be specified with the **`-o`** argument, and the names of the files below that include "GToTree_output" would be changed accordingly.
 
 ### Primary output files
-**Tree**
-* GToTree_output.tre
+
+#### Tree
+* **Aligned_SCGs.tre**
+  * The final tree file in newick format.
+
+#### Alignment files
+* **Aligned_SCGs.faa**
+  * Alignment file in fasta format.
+* **Aligned_SCGs_mod_names.faa** (if [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was used to add lineage info to labels – specified with the `-t` flag)
+
+#### Genomes summary info
+* **All_genomes_summary_info.tsv**
+  * A tab-delimited table of summary information for each genome including the following columns:  
+
+|Column|Name|Contents|
+|:-----:|:---:|---|
+| 1 | assembly_id | the input assembly ID (either the accession or base file name depending on input source) |
+| 2 | label | the label assigned to the genome in the output tree file |
+| 3 | taxid | the NCBI taxid if genome was provided by NCBI accession or GenBank with taxid information |
+| 4 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
+| 5 | perc_comp | estimated percent completion based on the target HMMs |
+| 6 | perc_redund | estimated percent redundancy based on the target HMMs |
+| 7-13 | lineage info | domain, phylum, class, order, family, genus, specific_name (if taxid info available and [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was specified) 
+
+#### SCG-hit counts per genome
+* **All_genomes_SCG_hit_counts.tsv**
+  * A tab-delimited file where the first column holds the genome ID, the rest of the columns hold counts for how many hits there were to each target gene. 
 
 ### Report output files
+Report files will only be written if they are needed. For instance if a genome is dropped from analysis due to having too few hits to the target genes, the file "Genomes_removed_for_too_few_hits.tsv" will be created. But if no genomes were removed for this reason, the file will not be generated. So you should not expect to find all of these files after any particular run. 
+
+**Redundant_input_accessions.txt**
+  * If there were duplicate accessions in the input NCBI accessions file, they will be reported here. 
+
+**NCBI_accessions_not_found.txt**
+  * If any of the provided NCBI accessions were not found at NCBI, they will be reported here.
+
+**NCBI_accessions_not_downloaded.txt**
+  * If any NCBI accessions were found at NCBI but neither their genes nor genome could be downloaded, they will be reported here. 
+
+**Genomes_removed_for_too_few_hits**
+  * If any genomes were removed from analysis due to having too few hits to the target genes (set with `-G` argument), they will be listed here.
+
+**Genbank_files_with_no_CDSs.txt**
+  * If any GenBank files were provided that didn't have genes annotated, their genes would be called with [Prodigal](https://github.com/hyattpd/Prodigal) and the genomes retained in the analysis, but they would be reported here just in case this is a cause for a red flag for you (like if you intended to be using only fully annotated GenBank files).
+
 ## Optional arguments and parameters
+The GToTree help menu can be view by running `GToTree` with no arguments. 
 
+### Output directory
+* **[-o \<str\>] default: GToTree_output**
 
+GToTree writes all output files to an output directory. By default this is set to "GToTree_output", but you can specify it by passing an argument to the **`-o`** flag. (E.g.: `-o Alteromonas_output`)
 
+### Specify desired genome labels
+* **[-m <file>] specify desired genome labels**
+
+Often it is helpful to have specific labels for specific genomes in a tree (as exemplified in the [Alteromonas example](../example-usage#mapping-file-for-labeling-specific-genomes). GToTree uses TaxonKit to add lineage information to any genomes that have such information associated with them (whether provided as NCBI accessions or GenBank files), but we can also swap labels of specific genomes we know we care about and want to be able to find more easily. We also may want to just append certain information to the label. For example, maybe we want the lineage information added from TaxonKit, but we may also know something about specific genomes that we want marked on the tree also (like they all possess a certain gene cluster we are interested in for some reason and we want to be able to quickly search and highlight them on the tree). 
+
+Either or both of these can be done by providing a mapping file to the **`-m`** argument. It should be a 2- or 3-column tab-delimited file that has the initial genome ID in the first column (this will be either the NCBI accession or the file name (depending on how the input genome was provided). The second column may or may not be empty. If you want to specify the complete label yourself for that genome, then put that new label in column 2. If you don't want to specify the complete label, leave column 2 empty. Column 3 may or may not be empty. If you'd like to append something to the label (whether that's the initial label, the modified lineage label, or the label you may have specified in column 2), then add that text to column 3. If there is nothing you want to append, leave column 3 empty. 
+
+>**NOTE:** Not all input genomes need to be provided in the file being passed to `-m`.
+
+### Specify to add lineage info to genome labels
+* **[-t ] default: false**
+
+By setting the **`-t`** flag, GToTree will: get strain information if it is available for those provided by NCBI accession; get the NCBI taxids for any genomes that possess them (either from the NCBI accessions provided or if they are present in any GenBank files provided) and use TaxonKit to convert them into lineage information; and add this information to the genome labels – making the output tree much more useful than just a collection of odd identifiers. Which specific taxonomic ranks get added can be specified with the **`-L`** argument.
+
+### Specify which taxonomic ranks to add to genome labels
+* **[-L <str>] default: Domain,Phylum,Class,Species,Strain**
+
+Provide the **`-t`** flag with no arguments in order to add lineage info to the genome labels. By default this will add Domain, Phylum, Class, Species, and strain info, where available. This may be suitable when making a tree across multiple domains, but may be unnecessarily cumbersome when just making a tree of one genus, for instance like shown here in the [Alteromonas example](../example-usage#running-gtotree). You can specify which ranks you'd like added to the labels with the **`-L`** argument as a comma-separated list. For instance, to add all would look like this: `-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain`.
+
+### Filtering gene-hits by length
+* **[-c <float>] default: 0.2**
+
+When scanning many genomes for many genes, it becomes harder or completely impractical to visually inspect alignments of everything. One way to try to filter out potential spurious gene hits is to filter by some expected length. The **`-c`** parameter uses the median length of each particular gene-set to calculate an upper- and lower-length threshold to filter out potentially spurious genes. It takes float between 0-1 specifying the range about the median of sequences to be retained. The default is 0.2. For example, under the default setting, if the median length of a set of sequences is 100 AAs, those genes with sequences longer than 120 or shorter than 80 will be filtered out before alignment of that gene set. The reliability of this approach can depend on how closely related or not your input genomes are, and becomes less useful when using very few genomes (see [note here](../considerations-when-running#filtering-hits-by-gene-length)). By default, this is set to 0.2.
+
+### Filtering genomes based on hits to target genes
+* **[-G <float>] default: 0.5**
+
+The **`-G`** parameter allows you to filter out genomes that have too few hits to the target genes. It takes a float between 0-1 specifying the minimum fraction of hits a genome must have of the SCG-set. The default is 0.5. For example, under the default setting, if there are 100 target genes in the HMM profile, and genome X only has hits to 49 of them, it will be removed from analysis. How you want this set may depend on the breadth of diversity of the tree you are making (see [note here](../considerations-when-running#filtering-genomes-by-fraction-of-hits-to-targets).
+
+### Number of cpus to use during HMM searches
+* **[-n <int> ] default: 2**
+
+The number of cpus you'd like to use during the HMM searches.
+
+### Number of jobs to run in parallel where possible
+* **[-j <int> ] default: 1**
+
+This determines how many jobs to run in parallel during steps that are parallelizable – such as the processing/searching of each individual genome, the filtering of genes and genomes, and alignment of each individual gene-set. 
+
+### Keep temporary directory
+* **[-d ] default: false**
+
+Provide the **`-d`** flag with no arguments if you'd like to keep the temporary directory that is used during the run. This is mostly useful for debugging purposes. 
+
+---
 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.0.1 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.2 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -115,18 +206,18 @@ If you run `GToTree` with no arguments you can see the help menu:
                   target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis.
 
-        - [-d ] default: false
-                  Provide this flag with no arguments if you'd like to keep the
-                  temporary directory. (mostly useful for debugging)
-
         - [-n <int> ] default: 2
                   The number of cpus you'd like to use during the HMM search.
 
         - [-j <int> ] default: 1
                   The number of jobs you'd like to run in parallel during steps
-                  that are parallelizable. (requires GNU parallel)
+                  that are parallelizable.
+
+        - [-d ] default: false
+                  Provide this flag with no arguments if you'd like to keep the
+                  temporary directory. (mostly useful for debugging)
 
     Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria.hmm -t -j 4
+	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -t -j 4
 ```
