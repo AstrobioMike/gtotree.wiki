@@ -7,6 +7,8 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 
 **If you had conda already, be sure it is up to date before moving forward by running `conda update conda`.** 
 
+---
+
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
