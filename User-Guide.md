@@ -1,4 +1,4 @@
-This page serves as the general user guide for GToTree, which may be helpful if you're looking for something specific. To jump right into practical ways GToTree can be helpful it may be more useful to start with the [Example-usage page](../example-usage) :) 
+This page serves as the general user guide for GToTree, which may be helpful if you're looking for something specific. To jump right into practical ways GToTree can be helpful it may be more useful to start with the [Example-usage page](https://github.com/AstrobioMike/GToTree/wiki/example-usage) :) 
 
 --- 
 
