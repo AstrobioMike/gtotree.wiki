@@ -62,6 +62,9 @@ For which the end of the standard output should look like this:
     Summary file with comp./redund. estimates written to file:
         GToTree_test/All_genomes_summary_info.tsv
 
+    Summary table with hits per target gene per genome written to file:
+        GToTree_test/All_genomes_SCG_hit_counts.tsv
+
 
   Notes:
 
