@@ -51,7 +51,7 @@ Presented below is an overview of the processing GToTree does. For practical way
 
 ### Outputs  
 Primary outputs include: 
-* the tree file; an alignment file
-* a genome summary table with all modified labels, any added taxonomy information, estimates of completion/redundancy
+* the tree file and alignment file
+* a genome summary table mapping all modified labels to original genome IDs, estimates of completion/redundancy, and any available taxonomy information
 * a table showing number of hits per target-gene per genome
-* and reports on what, if anything, was filtered out at which steps
+* reports on what, if anything, was filtered out at which steps
