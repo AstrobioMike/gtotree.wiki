@@ -1,6 +1,6 @@
 [GToTree](https://github.com/AstrobioMike/GToTree/wiki) is a more structured implementation of a workflow I would put together everytime I wanted to make a large-scale phylogenomic tree. What do I mean by large-scale? Anything from a full-blown Tree of Life with all 3 domains, down to, for example, all available genomes of *Staphylococcus*. At its heart it just takes in genomes and outputs an alignment and phylogenomic tree based on the specified [HMM profiles](https://en.wikipedia.org/wiki/HMMER#Profile_HMMs). But I think its value comes from: 1) its flexibility with regard to input format (taking fasta files, GenBank files, and/or NCBI accessions); 2) its automation of required between-tool tasks such as filtering hits by gene-length, filtering out genomes with too few hits to the target genes, and swapping genome labels for something more useful and/or appending identifiers of characteristics you care about; and 3) its scalability – GToTree can turn 1,700 input genomes into a tree in ~60 minutes on a standard laptop. 
 
-GToTree also comes packaged with [13 newly generated single-copy gene sets](../SCG-sets) suitable for phylogenomic analysis of different major taxa.
+GToTree also comes packaged with [13 newly generated single-copy gene sets](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) suitable for phylogenomic analysis of different major taxa.
 
 The preprint is available [here](https://www.biorxiv.org/content/early/2019/01/06/512491).
 
