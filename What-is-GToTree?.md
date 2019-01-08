@@ -50,4 +50,8 @@ Presented below is an overview of the processing GToTree does. For practical way
 * tree with [FastTree](http://www.microbesonline.org/fasttree/)
 
 ### Outputs  
-* Primary outputs include: the tree file; an alignment file; a genome summary table with all modified labels, any added taxonomy information, estimates of completion/redundancy; a table showing number of hits per target-gene per genome; and reports on what, if anything, was filtered out at which steps.
+* Primary outputs include: 
+  * the tree file; an alignment file
+  * a genome summary table with all modified labels, any added taxonomy information, estimates of completion/redundancy
+  * a table showing number of hits per target-gene per genome
+  * and reports on what, if anything, was filtered out at which steps
