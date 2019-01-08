@@ -54,8 +54,8 @@ To do that we just need to provide a 2-column, tab-delimited file that has the i
 
 ```
 cat genome_to_id_map.tsv
-# GCA_002271865.1.fa	Our_Alteromonas_MAG
-# GCF_000011365.1.gbff	GCF_000011365.1_Alpha_Outgroup
+GCA_002271865.1.fa	Our_Alteromonas_MAG
+GCF_000011365.1.gbff	GCF_000011365.1_Alpha_Outgroup
 ```
 ---
 > **NOTE:** User-provided labels given to genomes listed in this mapping file (passed to the program with the `-m` flag) will always take precedence over any automated lineage swapping.
