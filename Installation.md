@@ -1,7 +1,9 @@
 [GToTree](https://github.com/AstrobioMike/GToTree/wiki) runs in a unix-like command-line environment. 
 
 ## Conda quickstart!
-If you don't already have the glorious package manager [conda](https://conda.io/docs/), I **highly** recommend you get it. This really isn't the venue to go into why it's helpful, so if you just trust me (😊), you can follow the instructions to install miniconda for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it shouldn't matter for GToTree. If you don't want to just trust me on this (🙁), you can read [this article about it](https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c). 
+If you don't already have the glorious package manager [conda](https://conda.io/docs/), I **highly** recommend you get it. This really isn't the venue to go into why it's helpful, plus [this article](https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c) covers things pretty nicely if you want to read up on it. 
+
+To get conda up and running (which is very quick), you can follow the instructions to install miniconda (a light-weight version) for your appropriate system starting from [here](https://conda.io/docs/user-guide/install/index.html#regular-installation). I recommend going with a python 3.X version, though it won't matter for GToTree if you want a 2.X python. And more than likely you want a 64-bit version.
 
 If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
 
