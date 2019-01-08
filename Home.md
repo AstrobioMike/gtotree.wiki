@@ -19,6 +19,8 @@ For an overview of what this is all about, see the ["What is GToTree?" page](wha
 
 ---
 
+# Wiki contents
+
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
