@@ -21,7 +21,7 @@ Presented below is an overview of the processing GToTree does. For practical way
 ### Input files - any combination of fasta files, GenBank files, and/or NCBI assembly accessions
 * fasta files - will identify coding sequences (CDSs) with [prodigal](https://github.com/hyattpd/Prodigal)
 * GenBank files - will extract CDSs if they are annotated in the GenBank file, if not will identify them with [prodigal](https://github.com/hyattpd/Prodigal)
-* NCBI assembly accessions - downloads NCBI assembly summary files, builds ftp links to download the appropriate assembly, attempts to download just the amino acid (AA) sequences of CDSs if annotations exist for it, if not will download the assembly in fasta format and identify CDSs with [prodigal](https://github.com/hyattpd/Prodigal)
+* NCBI assembly accessions - downloads NCBI assembly summary files, builds ftp links to download the appropriate assembly, attempts to download just the amino acid (AA) sequences of CDSs if annotations exist for it, if not will download the assembly in fasta format and identify CDSs with [prodigal](https://github.com/hyattpd/Prodigal) – examples of generating this accessions file from both the NCBI website and from the command line are shown in the [examples page](../example-usage#genomes)
 
 ### Identify target genes  
 * GToTree then uses [HMMER3](http://hmmer.org/) to search each genome for the target genes specified the provided HMM file  
