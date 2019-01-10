@@ -101,8 +101,8 @@ gtt-clean-after-test.sh
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.tar.gz -o GToTree-v1.0.tar.gz
-tar -xzvf GToTree-v1.0.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.4.tar.gz -o GToTree-v1.0.4.tar.gz
+tar -xzvf GToTree-v1.0.4.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -133,7 +133,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-               GToTree v1.0.2 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.4 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
