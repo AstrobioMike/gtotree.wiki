@@ -34,7 +34,7 @@ For an overview of what this is all about, see the ["What is GToTree?" page](wha
   * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
 * [**Single-copy gene-sets**](scg-sets)
   * [**Code**](scg-sets#code)
-* [**Considerations when running**](considerations-when-running)
+* [**Things to consider**](things-to-consider)
 
 ---
 
