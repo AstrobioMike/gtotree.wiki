@@ -14,14 +14,14 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.5.tar.gz -o GToTree-v1.0.5.tar.gz
-tar -xzvf GToTree-v1.0.5.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.6.tar.gz -o GToTree-v1.0.6.tar.gz
+tar -xzvf GToTree-v1.0.6.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.0.5/
+cd GToTree-1.0.6/
 . ./conda-setup.sh
 ```
 
@@ -76,9 +76,12 @@ For which the end of the standard output should look like this:
     1 genome(s) removed due to having too few hits to the targeted SCGs.
         Reported in "GToTree_test/Genomes_removed_for_too_few_hits.tsv".
 
-    1 genbank file(s) had no indentified coding sequences.
+    1 genbank file(s) had no identified coding sequences.
         Reported in "GToTree_test/Genbank_files_with_no_CDSs.txt",
         but processed as though submitted as flat fasta files.
+
+    1 gene(s) had no hits in any genome.
+        Reported in "GToTree_test/Genes_with_no_hits_to_any_genomes.txt".
 
 
                                          Total process runtime: 0 hours and 1 minutes.
@@ -101,8 +104,8 @@ gtt-clean-after-test.sh
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.5.tar.gz -o GToTree-v1.0.5.tar.gz
-tar -xzvf GToTree-v1.0.5.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.6.tar.gz -o GToTree-v1.0.6.tar.gz
+tar -xzvf GToTree-v1.0.6.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -110,7 +113,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree/bin # make sure you are in this bin directory
+cd GToTree-1.0.6/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -133,7 +136,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-               GToTree v1.0.5 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.6 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
