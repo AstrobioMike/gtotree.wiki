@@ -12,4 +12,4 @@
   * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
 * [**SCG-sets**](SCG-sets)
   * [**Code**](SCG-sets#code)
-* [**Considerations when running**](considerations-when-running)
+* [**Things to consider**](things-to-consider)
