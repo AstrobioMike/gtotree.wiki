@@ -110,7 +110,7 @@ esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "repre
 # running GToTree:
 time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al.hmm -t -j 4 -o ToL -G 0.4
 ```
-This took about 60 minutes on my late 2013 MacBook Pro.
+> **NOTE:** This took about 60 minutes on my late 2013 MacBook Pro.
 
 Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading it into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
 
