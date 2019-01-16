@@ -24,6 +24,7 @@ For an overview of what this is all about, see the ["What is GToTree?" page](wha
 * [**What is GToTree?**](what-is-gtotree%3F)
 * [**Installation**](installation)
   * [**Conda Quickstart!**](installation#conda-quickstart)
+  * [**Updating to a newer version**](installation#updating-to-a-newer-version)
   * [**Installation without Conda**](installation#installation-without-conda)
 * [**Example usage**](example-usage)
   * [**Alteromonas example**](example-usage#alteromonas-example)
