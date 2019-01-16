@@ -99,6 +99,7 @@ gtt-clean-after-test.sh
 
 ---
 
+## Updating to a newer version
 If you installed an earlier version of GToTree following the above conda steps, and would like to update, run the following:
 
 ```
