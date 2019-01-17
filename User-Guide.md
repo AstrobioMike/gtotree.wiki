@@ -165,8 +165,6 @@ This determines how many jobs to run in parallel during steps that are paralleli
 
 Provide the **`-C`** flag with no arguments if you'd like to run GToTree in "conservative" mode. This means if an HMM profile has more than one hit in a given genome, instead of taking the best hit (the default behavior), that gene won't be contributed by that genome. See [here](https://github.com/AstrobioMike/GToTree/wiki/Things-to-consider#conservative-mode) for more discussion on this.
 
-Provide the **`-d`** flag with no arguments if you'd like to keep the temporary directory that is used during the run. This is mostly useful for debugging purposes. 
-
 ---
 
 ### Keep temporary directory
