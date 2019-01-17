@@ -89,6 +89,9 @@ Report files will only be written if they are needed. For instance if a genome i
 **Genomes_removed_for_too_few_hits.tsv**
   * If any genomes were removed from analysis due to having too few hits to the target genes (set with `-G` argument), they will be listed here along with how many hits they had.
 
+**Genes_with_no_hits_to_any_genomes.txt**
+  * If any genes didn't have hits in any of the input genomes, they will be reported here.
+
 **Genbank_files_with_no_CDSs.txt**
   * If any GenBank files were provided that didn't have genes annotated, their genes would be called with [Prodigal](https://github.com/hyattpd/Prodigal) and the genomes retained in the analysis, but they would be reported here just in case this is a cause for a red flag for you (like if you intended to be using only fully annotated GenBank files).
 
@@ -157,6 +160,15 @@ This determines how many jobs to run in parallel during steps that are paralleli
 
 ---
 
+### Conservative mode
+* **[-C ] default: false**
+
+Provide the **`-C`** flag with no arguments if you'd like to run GToTree in "conservative" mode. This means if an HMM profile has more than one hit in a given genome, instead of taking the best hit (the default behavior), that gene won't be contributed by that genome. See [here](github.com/AstrobioMike/GToTree/wiki/things-to-consider) for more discussion on this.
+
+Provide the **`-d`** flag with no arguments if you'd like to keep the temporary directory that is used during the run. This is mostly useful for debugging purposes. 
+
+---
+
 ### Keep temporary directory
 * **[-d ] default: false**
 
@@ -167,7 +179,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.0.4 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.8 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -229,6 +241,13 @@ If you run `GToTree` with no arguments you can see the help menu:
         - [-j <int> ] default: 1
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable.
+
+        - [-C ] default: false
+                  Provide this flag with no arguments if you'd like to run GToTree
+                  in conservative mode. This means if an HMM profile has more than
+                  one hit in a genome, instead of taking the best hit, that gene won't
+                  be contributed by that genome. See here for more discussion:
+                  github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
         - [-d ] default: false
                   Provide this flag with no arguments if you'd like to keep the
