@@ -14,14 +14,14 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.7.tar.gz -o GToTree-v1.0.7.tar.gz
-tar -xzvf GToTree-v1.0.7.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.7.tar.gz -o GToTree-v1.0.8.tar.gz
+tar -xzvf GToTree-v1.0.8.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.0.7/
+cd GToTree-1.0.8/
 . ./conda-setup.sh
 ```
 
@@ -40,7 +40,7 @@ GToTree comes packaged with full example datafiles and outputs in the `example_r
 ```
 cd test_data/
 
-GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Universal_Hug_et_al.hmm -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
+GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
 ```
 
 For which the end of the standard output should look like this:
@@ -78,13 +78,10 @@ For which the end of the standard output should look like this:
 
     1 genbank file(s) had no identified coding sequences.
         Reported in "GToTree_test/Genbank_files_with_no_CDSs.txt",
-        but processed as though submitted as flat fasta files.
-
-    1 gene(s) had no hits in any genome.
-        Reported in "GToTree_test/Genes_with_no_hits_to_any_genomes.txt".
+        but processed as though submitted in fasta format.
 
 
-                                         Total process runtime: 0 hours and 1 minutes.
+                                         Total process runtime: 0 hours and 2 minutes.
 ```
 
 You can clean out the results from the test run by running:
@@ -113,8 +110,8 @@ Then you can follow the above instructions again, downloading the latest version
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.7.tar.gz -o GToTree-v1.0.7.tar.gz
-tar -xzvf GToTree-v1.0.7.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.8.tar.gz -o GToTree-v1.0.8.tar.gz
+tar -xzvf GToTree-v1.0.8.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -122,7 +119,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.0.6/bin # make sure you are in this bin directory
+cd GToTree-1.0.8/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -145,7 +142,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-               GToTree v1.0.7 (github.com/AstrobioMike/GToTree)
+               GToTree v1.0.8 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -207,6 +204,13 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
         - [-j <int> ] default: 1
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable.
+
+        - [-C ] default: false
+                  Provide this flag with no arguments if you'd like to run GToTree
+                  in conservative mode. This means if an HMM profile has more than
+                  one hit in a genome, instead of taking the best hit, that gene won't
+                  be contributed by that genome. See here for more discussion:
+                  github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
         - [-d ] default: false
                   Provide this flag with no arguments if you'd like to keep the
