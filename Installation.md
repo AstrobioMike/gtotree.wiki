@@ -100,10 +100,10 @@ gtt-clean-after-test.sh
 If you installed an earlier version of GToTree following the above conda steps, and would like to update, run the following:
 
 ```
-conda env remove --name gtotree
+conda env remove --name gtotree --yes
 ```
 
-Then you can follow the above instructions again, downloading the latest version of GToTree.
+Then remove the directory holding your current version of GToTree, then follow the above instructions again, starting with downloading the latest version.
 
 ## Installation without conda
 
