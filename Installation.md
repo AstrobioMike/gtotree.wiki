@@ -21,7 +21,7 @@ tar -xzvf GToTree-v1.0.9.tar.gz
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.0.8/
+cd GToTree-1.0.9/
 . ./conda-setup.sh
 ```
 
