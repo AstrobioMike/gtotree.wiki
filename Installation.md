@@ -14,7 +14,7 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.7.tar.gz -o GToTree-v1.0.8.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.8.tar.gz -o GToTree-v1.0.8.tar.gz
 tar -xzvf GToTree-v1.0.8.tar.gz
 ```
 
