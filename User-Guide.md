@@ -68,7 +68,9 @@ Each GToTree run creates an output directory to hold all of the output files. Th
 | 4 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
 | 5 | perc_comp | estimated percent completion based on the target HMMs |
 | 6 | perc_redund | estimated percent redundancy based on the target HMMs |
-| 7-13 | lineage info | domain, phylum, class, order, family, genus, specific_name (if taxid info available and [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was specified) 
+| 7 | in_final_tree | Yes or No, did this genome end up in the final tree |
+| 8 | num_genes_contributed_to_alignmend | the total number of genes from this genome that contributed to the final alignment |
+| 9-15 | lineage info | domain, phylum, class, order, family, genus, specific_name (if taxid info available and [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was specified) 
 
 #### SCG-hit counts per genome
 * **All_genomes_SCG_hit_counts.tsv**
@@ -160,10 +162,10 @@ This determines how many jobs to run in parallel during steps that are paralleli
 
 ---
 
-### Conservative mode
-* **[-C ] default: false**
+### Best-hit mode
+* **[-B ] default: false**
 
-Provide the **`-C`** flag with no arguments if you'd like to run GToTree in "conservative" mode. This means if an HMM profile has more than one hit in a given genome, instead of taking the best hit (the default behavior), that gene won't be contributed by that genome. See [here](https://github.com/AstrobioMike/GToTree/wiki/Things-to-consider#conservative-mode) for more discussion on this.
+Provide the **`-B`** flag with no arguments if you'd like to run GToTree in "best-hit" mode. By default, if a target gene has more than one hit in a given genome, GToTree won't include a sequence for that target gene from that genome in the final alignment. With this flag provided, GToTree will take the best hit and incorporate it into the alignment, even if that genome has more than one hit to the target gene. See [here](https://github.com/AstrobioMike/GToTree/wiki/Things-to-consider#best-hit-mode) for more discussion on this. 
 
 ---
 
@@ -177,7 +179,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.0.9 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.0 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -240,11 +242,12 @@ If you run `GToTree` with no arguments you can see the help menu:
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable.
 
-        - [-C ] default: false
+        - [-B ] default: false
                   Provide this flag with no arguments if you'd like to run GToTree
-                  in conservative mode. This means if an HMM profile has more than
-                  one hit in a genome, instead of taking the best hit, that gene won't
-                  be contributed by that genome. See here for more discussion:
+                  in "best-hit" mode. By default, if a SCG has more than one hit
+                  in a given genome, GToTree won't include a sequence for that target
+                  from that genome in the final alignment. With this flag provided,
+                  GToTree will use the best hit. See here for more discussion:
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
         - [-d ] default: false
