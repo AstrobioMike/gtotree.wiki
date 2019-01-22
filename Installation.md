@@ -14,14 +14,14 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.9.tar.gz -o GToTree-v1.0.9.tar.gz
-tar -xzvf GToTree-v1.0.9.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.0.tar.gz -o GToTree-v1.1.0.tar.gz
+tar -xzvf GToTree-v1.1.0.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.0.9/
+cd GToTree-1.1.0/
 . ./conda-setup.sh
 ```
 
@@ -110,8 +110,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.0.9.tar.gz -o GToTree-v1.0.9.tar.gz
-tar -xzvf GToTree-v1.0.9.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.0.tar.gz -o GToTree-v1.1.0.tar.gz
+tar -xzvf GToTree-v1.1.0.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -142,7 +142,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu:
 
 ```
-               GToTree v1.0.9 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.0 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -205,11 +205,12 @@ And now if you type `GToTree` with no arguments, you should see the help menu:
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable.
 
-        - [-C ] default: false
+        - [-B ] default: false
                   Provide this flag with no arguments if you'd like to run GToTree
-                  in conservative mode. This means if an HMM profile has more than
-                  one hit in a genome, instead of taking the best hit, that gene won't
-                  be contributed by that genome. See here for more discussion:
+                  in "best-hit" mode. By default, if a SCG has more than one hit
+                  in a given genome, GToTree won't include a sequence for that target
+                  from that genome in the final alignment. With this flag provided,
+                  GToTree will use the best hit. See here for more discussion:
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
         - [-d ] default: false
