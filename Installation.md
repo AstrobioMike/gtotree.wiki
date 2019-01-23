@@ -124,11 +124,11 @@ echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
 ### Add path to included HMM files
-If you'd like to more easily be able to use the included single-copy gene HMM profiles, you can also add a variable to your bash profile so that you don't need to provide the full path to them whenever you use them. If you change directories into the "hmm_files" directory, this can be done in a similar way as above:
+If you'd like to more easily be able to use the included single-copy gene HMM profiles, you can also add a variable to your bash profile so that you don't need to provide the full path to them whenever you use them. If you change directories into the "hmm_sets" directory, this can be done in a similar way as above:
 
 ```
-cd ../hmm_files/ # from where we were above
-echo "export GToTree_HMM_dir=\"$(pwd):\$PATH\"" >> ~/.bash_profile
+cd ../hmm_sets/ # from where we were above
+echo "export GToTree_HMM_dir=\"$(pwd)/\"" >> ~/.bash_profile
 ```
 
 Last thing to do is `source` the ~/.bash_profile we just modified so those changes take effect in our current session:
