@@ -139,7 +139,7 @@ source ~/.bash_profile
 
 You can run `gtt-hmms` with no arguments to make sure the default HMM directory is set, and what the available HMM files are.
 
-And now if you type `GToTree` with no arguments, you should see the help menu:
+And now if you type `GToTree` with no arguments, you should see the help menu (but note that you still need to take care of the dependencies presented below before you're ready to rock):
 
 ```
                GToTree v1.1.1 (github.com/AstrobioMike/GToTree)
