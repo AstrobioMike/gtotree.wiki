@@ -21,7 +21,7 @@ tar -xzvf GToTree-v1.1.3.tar.gz
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.1.2/
+cd GToTree-1.1.3/
 . ./conda-setup.sh
 ```
 
@@ -119,7 +119,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.1.2/bin # make sure you are in this bin directory
+cd GToTree-1.1.3/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
