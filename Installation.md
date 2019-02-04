@@ -14,8 +14,8 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.2.tar.gz -o GToTree-v1.1.2.tar.gz
-tar -xzvf GToTree-v1.1.2.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.3.tar.gz -o GToTree-v1.1.3.tar.gz
+tar -xzvf GToTree-v1.1.3.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
@@ -110,8 +110,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.2.tar.gz -o GToTree-v1.1.2.tar.gz
-tar -xzvf GToTree-v1.1.2.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.3.tar.gz -o GToTree-v1.1.3.tar.gz
+tar -xzvf GToTree-v1.1.3.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -142,7 +142,7 @@ You can run `gtt-hmms` with no arguments to make sure the default HMM directory 
 And now if you type `GToTree` with no arguments, you should see the help menu (but note that you still need to take care of the dependencies presented below before you're ready to rock):
 
 ```
-               GToTree v1.1.2 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.3 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
