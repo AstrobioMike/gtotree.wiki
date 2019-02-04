@@ -13,7 +13,7 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 
 ---
 
-Once conda is installed (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
+Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
 curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.3.tar.gz -o GToTree-v1.1.3.tar.gz
