@@ -7,7 +7,9 @@ To get conda up and running (which is very quick), you can follow the instructio
 
 If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
 
->**If you had conda already, be sure the version is at least `4.5.10`. Things may fail if it is earlier than that. You can check which version of conda you have with `conda --version`, and if you need to update it you can do so with `conda update conda`.** 
+---
+>**NOTE:**
+If you had conda already, be sure the version is at least **`4.5.10`**. Things may fail if it is earlier than that. You can check which version of conda you have with **`conda --version`**, and if you need to update it you can do so with **`conda update conda`**. 
 
 ---
 
