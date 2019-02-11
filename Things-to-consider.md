@@ -13,3 +13,7 @@ The default setting for this value (set with **`-G`**) is set to 0.5, meaning th
 
 # Best-hit mode
 By default, if a given genome has more than one hit to a specific HMM profile (target gene), GToTree **won't** include a sequence for that target gene from that genome in the final concatenated alignment (it will insert a gap-sequence just as would be the case if that genome had 0 hits to the target). This is a conservative way to go, because if there are multiple copies of a target SCG present within a genome, the copies may not all be under the same evolutionary pressures, and which one we choose may impact the alignment and tree in ways we do not want it to. So I figure in general, being conservative is better for default settings. But if you'd like, you can specify the **`-B`** flag with no arguments to tell GToTree to run in "best-hit" mode. In this case, when a given genome has more than one hit to a specific target gene, GToTree will take the best hit and add it to the alignment.
+
+# Are eukaryotic genomes appropriate for use with GToTree?
+If only using highly conserved ribosomal proteins, (like those in the Tree of Life example using the Hug et al. 2016 SCG-set), and/or if all genes are already identified (e.g. the input source is an NCBI accession with gene calls or a GenBank file with gene calls), then GToTree is suitable for working with Eukaryotes in addition to Bacteria and Archaea. If no gene-calls are available, then GToTree is likely not suitable for eukaryotic genomes as the only gene-caller currently implemented is prodigal.
+
