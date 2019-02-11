@@ -139,9 +139,10 @@ Last thing to do is `source` the ~/.bash_profile we just modified so those chang
 source ~/.bash_profile
 ```
 
-You can run `gtt-hmms` with no arguments to make sure the default HMM directory is set, and what the available HMM files are.
+You can run `gtt-hmms` with no arguments to make sure the default HMM directory is set, and see what taxa the currently available HMM files can more specifically target.
 
 And now if you type `GToTree` with no arguments, you should see the help menu (but note that you still need to take care of the dependencies presented below before you're ready to rock):
+
 
 ```
                GToTree v1.1.5 (github.com/AstrobioMike/GToTree)
@@ -254,3 +255,6 @@ If you use GToTree in a manner that uses these tools, please cite these folks :)
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running in parallel (can make a big difference even on a laptop)*
 
+---
+>**NOTE:** You may need to also temporarily change your terminal's localization settings (particularly if you're not in the United States or Australia), as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
+---
