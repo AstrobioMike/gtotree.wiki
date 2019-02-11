@@ -47,7 +47,7 @@ Presented below is an overview of the processing GToTree does. For practical way
   * a two- or three-column tab-delimited mapping file can be provided with either the NCBI accession or input file name in column 1 (depending on input source), and the desired genome label in column 2, and/or text to append to the label in column 3 (not all input genomes need to be provided)
 
 ### Tree  
-* tree with [FastTree](http://www.microbesonline.org/fasttree/)
+* tree with [FastTree](http://www.microbesonline.org/fasttree/) or [IQ-TREE](http://www.iqtree.org/)
 
 ### Outputs  
 Primary outputs include: 
