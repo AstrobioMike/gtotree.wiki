@@ -51,6 +51,8 @@ Each GToTree run creates an output directory to hold all of the output files. Th
 #### Tree
 * **Aligned_SCGs.tre**
   * The final tree file in newick format.
+  * FastTree reports "local support values" that appear as labels on internal nodes to estimate the reliability of each split in the tree. You can find more information about this at their user page [here](http://www.microbesonline.org/fasttree/#Support).
+  * IQ-TREE reports ultrafast bootstrap (UFBoot) support values. Their [help pages](http://www.iqtree.org/doc/Frequently-Asked-Questions) state that values of 95% indicate a 95% probability that clade is true.
 
 #### Alignment files
 * **Aligned_SCGs.faa**
