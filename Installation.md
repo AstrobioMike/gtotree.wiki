@@ -239,21 +239,22 @@ By **far**, the easiest way to get all the dependencies up and running is with [
 If you use GToTree, please cite these folks :) 
 
 - **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
-- **[HMMER3](http://hmmer.org/download.html)** v3.2.1+ - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)  
-- **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v3.8.1551+ - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
-- **[Trimal](http://trimal.cgenomics.org/downloads)** v1.4.rev15+ - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
-- **[FastTree](http://www.microbesonline.org/fasttree/)** v2.1.10+ - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
+- **[HMMER3](http://hmmer.org/download.html)** v3.2.1 - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)  
+- **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v3.8.1551 - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
+- **[Trimal](http://trimal.cgenomics.org/downloads)** v1.4.rev15 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
+- **[FastTree](http://www.microbesonline.org/fasttree/)** v2.1.10 - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
 
 ### Optional dependencies depending on use
 If you use GToTree in a manner that uses these tools, please cite these folks :)  
 
-- **[Prodigal](https://github.com/hyattpd/Prodigal)** v2.6.3+ - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2848648/)  
+- **[Prodigal](https://github.com/hyattpd/Prodigal)** v2.6.3 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2848648/)  
   - *if providing input genomes in fasta format, or GenBank format with no CDS annotations, or NCBI accessions to genomes with no gene calls*
   - *if providing input genomes as NCBI assembly accessions*
-- **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** v0.3.0+ - citation: I'm not sure how to cite them yet
+- **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** v0.3.0 - citation: I'm not sure how to cite them yet
   - *if changing genome labels based on lineage information for input genomes with associated NCBI taxids*
-- **[GNU Parallel](https://www.gnu.org/software/parallel/)** v20161122+ - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
+- **[GNU Parallel](https://www.gnu.org/software/parallel/)** v20161122 - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running in parallel (can make a big difference even on a laptop)*
+- **[IQ-TREE](http://www.iqtree.org/)** v1.6.9 - [citation](https://academic.oup.com/mbe/article/32/1/268/2925592)
 
 ---
 >**NOTE:** If doing a non-conda installation, you may need to also temporarily change your terminal's localization settings (particularly if you're not in the United States or Australia), as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
