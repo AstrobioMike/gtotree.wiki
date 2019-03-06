@@ -11,6 +11,7 @@ This page serves as the general user guide for GToTree, which may be helpful if 
   * [**Primary output files**](user-guide#primary-output-files)
   * [**Report output files**](user-guide#report-output-files)
 * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
+* [**Options set for programs run**](user-guide#options-set-for-programs-run)
 
 ---
 
@@ -265,3 +266,22 @@ If you run `GToTree` with no arguments you can see the help menu:
 
 	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -t -j 4
 ```
+
+# Options set for programs run
+## prodigal v2.6.3
+[Prodigal](https://github.com/hyattpd/Prodigal) is run with default settings other than setting the `-c` flag, which means only include complete genes.
+
+## hmmsearch v3.2.1
+[Hmmsearch](http://hmmer.org/download.html) is run with default settings other than setting the `--cut_ga` flag, which uses the gathering score stored in the HMM profile being used for cutoff values.
+
+## muscle v3.8.1551
+[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags` flag, which is faster when aligning similar sequences.
+
+## trimal v1.4.rev15
+[Trimal](http://trimal.cgenomics.org/downloads) is run with default settings other than setting the `-automated1` flag, which performs "a heuristic selection of the automatic method based on similarity statistics. (Optimized for Maximum Likelihood phylogenetic tree reconstruction)." 
+
+## FastTree v2.1.10
+[FastTree](http://www.microbesonline.org/fasttree/) is run with default settings.
+
+## iq-tree v1.6.9
+[IQ-TREE](http://www.iqtree.org/) is currently run with default settings other than `-nt` and `-mset WAG,LG`.
