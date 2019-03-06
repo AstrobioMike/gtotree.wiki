@@ -286,4 +286,4 @@ If you run `GToTree` with no arguments you can see the help menu:
 [FastTree](http://www.microbesonline.org/fasttree/) is run with default settings.
 
 ## iq-tree v1.6.9
-[IQ-TREE](http://www.iqtree.org/) is currently run with default settings other than `-nt` and `-mset WAG,LG`.
+[IQ-TREE](http://www.iqtree.org/) is currently run with default settings other than `-nt`, `-bb 1000`, and `-mset WAG,LG`.
