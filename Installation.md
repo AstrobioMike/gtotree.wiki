@@ -16,14 +16,14 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.7.tar.gz -o GToTree-v1.1.7.tar.gz
-tar -xzvf GToTree-v1.1.7.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.8.tar.gz -o GToTree-v1.1.8.tar.gz
+tar -xzvf GToTree-v1.1.8.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.1.7/
+cd GToTree-1.1.8/
 . ./conda-setup.sh
 ```
 
@@ -112,8 +112,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.7.tar.gz -o GToTree-v1.1.7.tar.gz
-tar -xzvf GToTree-v1.1.7.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.8.tar.gz -o GToTree-v1.1.8.tar.gz
+tar -xzvf GToTree-v1.1.8.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -121,7 +121,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.1.7/bin # make sure you are in this bin directory
+cd GToTree-1.1.8/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -145,7 +145,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-               GToTree v1.1.7 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.8 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
