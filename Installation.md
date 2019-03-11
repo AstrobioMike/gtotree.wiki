@@ -84,6 +84,9 @@ For which the end of the standard output should look like this:
 
 
                                          Total process runtime: 0 hours and 2 minutes.
+
+    Log file written to:
+        GToTree_test/gtotree-runlog.txt
 ```
 
 You can clean out the results from the test run by running:
