@@ -91,7 +91,7 @@ ________________________________________________________________________________
 ```
 And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it into a tree viewer, such as uploading it to the Interactive Tree of Life site, it would look something like this:
 
-<img align="right" width="400" src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
 Not a particularly pretty or interesting test tree... You can clean out the results from the test run by running:
 
