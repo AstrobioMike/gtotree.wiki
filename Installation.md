@@ -16,14 +16,14 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.8.tar.gz -o GToTree-v1.1.8.tar.gz
-tar -xzvf GToTree-v1.1.8.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.9.tar.gz -o GToTree-v1.1.9.tar.gz
+tar -xzvf GToTree-v1.1.9.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.1.8/
+cd GToTree-1.1.9/
 . ./conda-setup.sh
 ```
 
@@ -115,8 +115,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.8.tar.gz -o GToTree-v1.1.8.tar.gz
-tar -xzvf GToTree-v1.1.8.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.9.tar.gz -o GToTree-v1.1.9.tar.gz
+tar -xzvf GToTree-v1.1.9.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -124,7 +124,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.1.8/bin # make sure you are in this bin directory
+cd GToTree-1.1.9/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -148,7 +148,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-               GToTree v1.1.8 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.9 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -244,7 +244,7 @@ If you use GToTree, please cite these folks :)
 - **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
 - **[HMMER3](http://hmmer.org/download.html)** v3.2.1 - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195)  
 - **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v3.8.1551 - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
-- **[Trimal](http://trimal.cgenomics.org/downloads)** v1.4.rev15 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
+- **[Trimal](http://trimal.cgenomics.org/downloads)** v1.4.1 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
 - **[FastTree](http://www.microbesonline.org/fasttree/)** v2.1.10 - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
 
 ### Optional dependencies depending on use
