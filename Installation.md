@@ -42,7 +42,7 @@ GToTree comes packaged with full example datafiles and outputs in the `example_r
 ```
 cd test_data/
 
-GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
+GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -A amino_acid_files.txt -H Bacteria -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
 ```
 
 For which the end of the standard output should look like this:
@@ -52,7 +52,7 @@ For which the end of the standard output should look like this:
 ####                                 Done!!                                  ####
 #################################################################################
 
-  Overall, 7 input genomes of the input 9 were retained (see notes below).
+  Overall, 9 genomes of the input 11 were retained (see notes below).
 
     Full alignment written to file:
         GToTree_test/Aligned_SCGs.faa
@@ -82,14 +82,18 @@ For which the end of the standard output should look like this:
         Reported in "GToTree_test/Genbank_files_with_no_CDSs.txt",
         but processed as though submitted in fasta format.
 
-
-                                         Total process runtime: 0 hours and 2 minutes.
+________________________________________________________________________________
 
     Log file written to:
         GToTree_test/gtotree-runlog.txt
-```
 
-You can clean out the results from the test run by running:
+                                         Total process runtime: 0 hours and 2 minutes.
+```
+And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it into a tree viewer, such as uploading it to the Interactive Tree of Life site, it would look something like this:
+
+<img align="right" width="400" src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
+
+Not a particularly pretty or interesting test tree... You can clean out the results from the test run by running:
 
 ```
 gtt-clean-after-test.sh
