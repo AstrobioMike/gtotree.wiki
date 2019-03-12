@@ -16,14 +16,14 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.9.tar.gz -o GToTree-v1.1.9.tar.gz
-tar -xzvf GToTree-v1.1.9.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.10.tar.gz -o GToTree-v1.1.10.tar.gz
+tar -xzvf GToTree-v1.1.10.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.1.9/
+cd GToTree-1.1.10/
 . ./conda-setup.sh
 ```
 
@@ -119,8 +119,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.9.tar.gz -o GToTree-v1.1.9.tar.gz
-tar -xzvf GToTree-v1.1.9.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.10.tar.gz -o GToTree-v1.1.10.tar.gz
+tar -xzvf GToTree-v1.1.10.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -128,7 +128,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.1.9/bin # make sure you are in this bin directory
+cd GToTree-1.1.10/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -152,7 +152,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-               GToTree v1.1.9 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.10 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -165,8 +165,11 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
       1) Input genomes in one or any combination of the following formats:
         - [-a <file>] single-column file of NCBI assembly accessions
-        - [-g <file>] single-column file with the path to each GenBank file
-        - [-f <file>] single-column file with the path to each fasta file
+        - [-g <file>] single-column file with the paths to each GenBank file
+        - [-f <file>] single-column file with the paths to each fasta file
+
+        - [-A <file>] single-column file with the paths to each amino acid file,
+                      each file should hold the coding sequences for just one genome
 
       2)  [-H <file>] location of the uncompressed HMM file being used, or just the
                       HMM name if you've set the environment variable 'GToTree_HMM_dir'
