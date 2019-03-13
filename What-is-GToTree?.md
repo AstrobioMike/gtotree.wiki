@@ -2,7 +2,7 @@
 
 GToTree also comes packaged with [13 newly generated single-copy gene sets](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) suitable for phylogenomic analysis of different major taxa.
 
-The Bioinformatics publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).
+The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).
 
 ---
 
