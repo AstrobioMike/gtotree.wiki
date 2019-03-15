@@ -76,13 +76,15 @@ hmmfetch -f Pfam-A.hmm coverage-filtered-pfam-IDs > Pfam-A_coverage_filtered.hmm
 ```
 
 ### Scanning all complete bacterial genomes from NCBI
-The two helper scripts in here can be downloaded with the following:
+The two helper scripts used below can be downloaded with the following:
 
 ```
 curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/master/misc/random_scripts/unzip_rename_cat_genes.sh
 
 curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/master/misc/random_scripts/pfam_counting.py
 ```
+Note that one also needs a script that's available from [this toolset](https://github.com/AstrobioMike/bioinf_tools).
+
 
 ```
 ## downloading bacterial genome info with E-Direct (this returned 11,405 with this search on 09-DEC-2018) ##
