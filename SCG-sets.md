@@ -83,8 +83,7 @@ curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/ma
 
 curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/master/misc/random_scripts/pfam_counting.py
 ```
-Note that one also needs a script that's available from [this toolset](https://github.com/AstrobioMike/bioinf_tools).
-
+Note that one of those also needs a script that's available from [my toolset here](https://github.com/AstrobioMike/bioinf_tools). Sorry :( this is just here for reproducibility's sake, not for mass use (I don't have something up for that yet). 
 
 ```
 ## downloading bacterial genome info with E-Direct (this returned 11,405 with this search on 09-DEC-2018) ##
