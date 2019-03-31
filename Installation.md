@@ -93,7 +93,7 @@ And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it 
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
-Not a particularly pretty or interesting test tree... ¯\_(ツ)_/¯  
+Not a particularly pretty or interesting test tree ¯\\_(ツ)_/¯  
 You can clean out the results from the test run by running:
 
 ```
