@@ -89,7 +89,7 @@ ________________________________________________________________________________
 
                                          Total process runtime: 0 hours and 2 minutes.
 ```
-And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it into a tree viewer, such as uploading it to the Interactive Tree of Life site, it would look something like this:
+And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), it would look something like this:
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
