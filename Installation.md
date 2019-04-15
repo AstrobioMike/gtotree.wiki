@@ -12,7 +12,7 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 If you had conda already, be sure the version is at least **`4.5.10`**. Things may fail if it is earlier than that. You can check which version of conda you have with **`conda --version`**, and if you need to update it you can do so with **`conda update conda`**. 
 
 ---
-
+<a id="download"></a>
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
@@ -113,7 +113,7 @@ If you installed an earlier version of GToTree following the above conda steps, 
 conda env remove --name gtotree --yes
 ```
 
-Then remove the directory holding your current version of GToTree, then follow the above instructions again, starting with downloading the latest version.
+Then remove the directory holding your current version of GToTree, then follow the above instructions again, starting with [downloading](https://github.com/AstrobioMike/GToTree/wiki/Installation#download) the latest version.
 
 ## Installation without conda
 
