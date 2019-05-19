@@ -10,6 +10,7 @@ Here are the currently available HMM-sets:
 |Alphaproteobacteria|117|
 |Archaea|76|
 |Bacteria|74|
+|Bacteria_and_Archaea|25|
 |Bacteroidetes|90|
 |Betaproteobacteria|203|
 |Chlamydiae|286|
