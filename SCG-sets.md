@@ -1,4 +1,4 @@
-There are 14 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 13 of these are newly created as described below that span multiple major taxonomic ranks, and one set is included that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
+There are 15 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 14 of these are newly created as described below that span multiple major taxonomic ranks, and one set is included that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
 
 If you followed the [conda quick-start installation instructions](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](https://github.com/AstrobioMike/GToTree/wiki/installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself.
 
@@ -32,7 +32,7 @@ Here is the general gist of how the new sets were generated, with exact code to 
 
 3) The 8,924 filtered-Pfams were searched against all coding sequences with `hmmsearch` (default settings except for specifying the `--cut_ga` flag to utilize the gathering thresholds stored in the curated Pfam models, and the number of hits to each Pfam were recorded for each genome.
 
-4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. 
+4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. The Bacterial_and_Archaeal SCG-set includes the PFams that were present in both of their individual sets.
 
 ## Code
 **Here are presented all of the steps taken to filter the Pfams of release 32.0 and generate the bacterial gene-set.**
