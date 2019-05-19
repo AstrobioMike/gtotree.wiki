@@ -182,7 +182,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.1.8 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.11 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -195,8 +195,10 @@ If you run `GToTree` with no arguments you can see the help menu:
 
       1) Input genomes in one or any combination of the following formats:
         - [-a <file>] single-column file of NCBI assembly accessions
-        - [-g <file>] single-column file with the path to each GenBank file
-        - [-f <file>] single-column file with the path to each fasta file
+        - [-g <file>] single-column file with the paths to each GenBank file
+        - [-f <file>] single-column file with the paths to each fasta file
+        - [-A <file>] single-column file with the paths to each amino acid file,
+                      each file should hold the coding sequences for just one genome
 
       2)  [-H <file>] location of the uncompressed HMM file being used, or just the
                       HMM name if you've set the environment variable 'GToTree_HMM_dir'
