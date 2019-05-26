@@ -16,8 +16,8 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.12.tar.gz -o GToTree-v1.1.12.tar.gz
-tar -xzvf GToTree-v1.1.12.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.13.tar.gz -o GToTree-v1.1.13.tar.gz
+tar -xzvf GToTree-v1.1.13.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
@@ -120,8 +120,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.12.tar.gz -o GToTree-v1.1.12.tar.gz
-tar -xzvf GToTree-v1.1.12.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.1.13.tar.gz -o GToTree-v1.1.13.tar.gz
+tar -xzvf GToTree-v1.1.13.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -153,7 +153,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-               GToTree v1.1.12 (github.com/AstrobioMike/GToTree)
+               GToTree v1.1.13 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
