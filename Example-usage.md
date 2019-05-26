@@ -4,7 +4,7 @@ This page demonstrates two examples from start-to-finish. The data files, run lo
 
 ---
 
-# Alteromonas example
+# *Alteromonas* example
 The code and files for this example are in the `GToTree/example_run/` sub-directory.
 
 ## The setup
@@ -84,7 +84,7 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files
 >  * **-f** – the file holding the fasta paths  
 >  * **-H** – the desired HMM profiles to use (can view all default available with `gtt-hmms`)  
 >  * **-t** – specifies to use TaxonKit to add labels with lineage information to the tree  
->  * **-L** – specifies the ranks to add when adding lineage information to the tree, since here we are working with all Alteromonas, we don't really need more than the Species (or "specific name", which in NCBI includes the Genus) and Strain (if available)  
+>  * **-L** – specifies the ranks to add when adding lineage information to the tree, since here we are working with all *Alteromonas*, we don't really need more than the Species (or "specific name", which in NCBI includes the Genus) and Strain (if available)  
 >  * **-m** – the mapping file specifying specific labels for specific input genomes  
 >  * **-j** – the number of jobs to run in parallel when possible  
 >  * **-o** – the output prefix for primary output files  
@@ -110,7 +110,7 @@ Run log:
 esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
 
 # running GToTree:
-time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al.hmm -t -j 4 -o ToL -G 0.4
+time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al -t -j 4 -o ToL -G 0.4
 ```
 > **NOTE:** This took about 60 minutes on my late 2013 MacBook Pro.
 
@@ -121,4 +121,19 @@ Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loadi
 The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
 
 # Using the alignment and partitions file with another program
-Some treeing programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by setting the `-N` flag before running), and then take the alignment and partitions file into a program like [iqtree](http://www.iqtree.org/), which discusses this a bit [here](http://www.iqtree.org/doc/Advanced-Tutorial).
+Some treeing programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by setting the `-N` flag before running), and then take the alignment and partitions file into a program like [iqtree](http://www.iqtree.org/), which discusses this a bit [here](http://www.iqtree.org/doc/Advanced-Tutorial). 
+
+If starting from the [running GToTree part](https://github.com/AstrobioMike/GToTree/wiki/Example-usage#running-gtotree) of the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example), the partitions file can be used with [iqtree](http://www.iqtree.org/) like so:
+
+```
+iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa -spp Alteromonas_example/Partitions.txt -m MFP -bb 1000 -pre iqtree_out
+```
+
+> **Code Breakdown:**
+>  * **-s** – the alignment file we got from GToTree  
+>  * **-spp** – the partitions file we got from GToTree  
+>  * **-m** – telling iqtree which model-finder settings to use  
+>  * **-bb** – number of ["ultrafast" bootstraps](http://www.iqtree.org/doc/Tutorial#assessing-branch-supports-with-ultrafast-bootstrap-approximation) we want  
+>  * **-pre** – the prefix of the output files generated  
+
+There is a ton of functionality in [iqtree](http://www.iqtree.org/), and they have [excellent documentation here](http://www.iqtree.org/doc/Home#documentation). If you're looking specifically for their information on mixed-model analysis, a good place to start is their [advanced documentation here](http://www.iqtree.org/doc/Advanced-Tutorial#partitioned-analysis-for-multi-gene-alignments).
