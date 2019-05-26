@@ -70,10 +70,12 @@ ls *.fa > fasta_files.txt
 ls *.gbff > genbank_files.txt
 ```
 
-Now we are set to run GToTree:
+Now we are set to run GToTree :)
+
+We can check which [single-copy gene HMM profiles](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) are available by running `gtt-hmms`, and since *Alteromonas* is within the Gammaproteobacteria, we will use that one:
 
 ```
-GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria.hmm -t -L Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
+GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
 ```
 
 > **Code Breakdown:**
