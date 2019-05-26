@@ -120,4 +120,5 @@ Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loadi
 
 The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
 
-
+# Using the alignment and partitions file with another program
+Some treeing programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by setting the `-N` flag before running), and then take the alignment and partitions file into a program like [iqtree](http://www.iqtree.org/), which discusses this a bit [here](http://www.iqtree.org/doc/Advanced-Tutorial).
