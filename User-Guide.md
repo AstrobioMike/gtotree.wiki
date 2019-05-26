@@ -53,11 +53,16 @@ Each GToTree run creates an output directory to hold all of the output files. Th
   * The final tree file in newick format.
   * FastTree reports "local support values" that appear as labels on internal nodes to estimate the reliability of each split in the tree. You can find more information about this at their user page [here](http://www.microbesonline.org/fasttree/#Support).
   * IQ-TREE reports ultrafast bootstrap (UFBoot) support values. Their [help pages](http://www.iqtree.org/doc/Frequently-Asked-Questions) state that values of 95% indicate a 95% probability that clade is true.
+  * If run with the `-N` option, no tree will be produced, and only the alignment will be generated.
 
 #### Alignment files
 * **Aligned_SCGs.faa**
   * Alignment file in fasta format.
 * **Aligned_SCGs_mod_names.faa** (if [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was used to add lineage info to labels – specified with the `-t` flag)
+
+#### Partitions file
+* **Partitions.txt**
+  * A partitions file compatible with treeing programs capable of using different models for each gene. See, for example, [iqtree's info here](http://www.iqtree.org/doc/Advanced-Tutorial).
 
 #### Genomes summary info
 * **All_genomes_summary_info.tsv**
