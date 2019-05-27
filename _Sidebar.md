@@ -7,6 +7,7 @@
 * [**Example usage**](example-usage)
   * [**Alteromonas example**](example-usage#alteromonas-example)
   * [**Tree-of-Life example**](example-usage#tol-example)
+  * [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program)
 * [**User Guide**](user-guide)
   * [**Required inputs**](user-guide#required-inputs)
   * [**Outputs**](user-guide#outputs)
