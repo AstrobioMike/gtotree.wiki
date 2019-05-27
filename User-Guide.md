@@ -187,7 +187,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.1.12 (github.com/AstrobioMike/GToTree)
+                GToTree v1.2.1 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -232,6 +232,9 @@ If you run `GToTree` with no arguments you can see the help menu:
                   A comma-separated list of the taxonomic ranks you'd like added to
                   the labels if using TaxonKit (-t flag specified). E.g., all would be
                   "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
+
+        - [-N] default: false
+                  No tree. Generate alignment only.
 
         - [-T <str>] default: FastTree
                   Which program to use for tree generation. Currently supported are
