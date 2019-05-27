@@ -33,6 +33,7 @@
   * [**Required inputs**](user-guide#required-inputs)
   * [**Outputs**](user-guide#outputs)
   * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
+  * [**Options set for programs run**](user-guide#options-set-for-programs-run)
 * [**Single-copy gene-sets**](scg-sets)
   * [**Code**](scg-sets#code)
 * [**Things to consider**](things-to-consider)
