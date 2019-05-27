@@ -126,7 +126,7 @@ Some treeing programs allow for the incorporation of mixed models – meaning th
 Here is an example of one way you might do this with [iqtree](http://www.iqtree.org/) using the alignment and partitions outputs from the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example):
 
 ```
-iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa -spp Alteromonas_example/Partitions.txt -m MFP -bb 1000 -pre iqtree_out
+iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa -spp Alteromonas_example/Partitions.txt -m MFP -bb 1000 -nt 4 -pre iqtree_out
 ```
 
 > **Code Breakdown:**
@@ -134,6 +134,7 @@ iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa -spp Alteromonas_exampl
 >  * **-spp** – the partitions file we got from GToTree  
 >  * **-m** – telling iqtree which model-finder settings to use  
 >  * **-bb** – number of ["ultrafast" bootstraps](http://www.iqtree.org/doc/Tutorial#assessing-branch-supports-with-ultrafast-bootstrap-approximation) we want  
+>  * **-nt** – number of threads we want to use  
 >  * **-pre** – the prefix of the output files generated  
 
 While [iqtree](http://www.iqtree.org/) is installed with GToTree by default, running it within GToTree is doing things in a very standard, generic way. As discussed on the [Things to Consider page](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics), you have to sacrifice some level of control as you broaden out to an entire workflow. But GToTree gives you the alignment and partitions file so if you'd like, you can take them into something like [iqtree](http://www.iqtree.org/) and take advantage of all their functionality – they have [excellent documentation here](http://www.iqtree.org/doc/Home#documentation). If you're looking specifically for their information on mixed-model analysis, a good place to start is their [advanced documentation here](http://www.iqtree.org/doc/Advanced-Tutorial#partitioned-analysis-for-multi-gene-alignments).
