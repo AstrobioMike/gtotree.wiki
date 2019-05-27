@@ -75,8 +75,16 @@ Now we are set to run GToTree :)
 We can check which [single-copy gene HMM profiles](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) are available by running `gtt-hmms`, and since *Alteromonas* is within the Gammaproteobacteria, we will use that one:
 
 ```
-GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Gammaproteobacteria -t -L Species,Strain -m genome_to_id_map.tsv -j 4 -o Alteromonas_example
+GToTree -a alteromonas_refseq_accessions.txt \
+        -g genbank_files.txt \
+        -f fasta_files.txt \
+        -H Gammaproteobacteria \
+        -t -L Species,Strain \
+        -m genome_to_id_map.tsv -j 4 \
+        -o Alteromonas_example
 ```
+
+> **Note:** If you're not familiar with seeing things like this, you can ignore the backslashes (`\`) in here, they are only there to ["escape"](https://en.wikipedia.org/wiki/Backslash) the return characters so this can all be seen at once, and so it can be copy-and-pasted if wanted. 
 
 > **Code Breakdown:**
 >  * **-a** – the file with the list of accessions  
@@ -126,7 +134,9 @@ Some treeing programs allow for the incorporation of mixed models – meaning th
 Here is an example of one way you might do this with [iqtree](http://www.iqtree.org/) using the alignment and partitions outputs from the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example):
 
 ```
-iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa -spp Alteromonas_example/Partitions.txt -m MFP -bb 1000 -nt 4 -pre iqtree_out
+iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa \
+       -spp Alteromonas_example/Partitions.txt \
+       -m MFP -bb 1000 -nt 4 -pre iqtree_out
 ```
 
 > **Code Breakdown:**
