@@ -131,7 +131,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 # Using the alignment and partitions file with another program
 Some treeing programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by setting the `-N` flag before running), and then take the alignment and partitions file into a program like [iqtree](http://www.iqtree.org/), which discusses this a bit [here](http://www.iqtree.org/doc/Advanced-Tutorial). 
 
-Here is an example of one way you might do this with [iqtree](http://www.iqtree.org/) using the alignment and partitions outputs from the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example):
+Here is an example of one way you might do this with [iqtree](http://www.iqtree.org/) using the alignment and partitions outputs from the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example). 
 
 ```
 iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa \
