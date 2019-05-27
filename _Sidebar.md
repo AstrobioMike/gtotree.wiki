@@ -16,3 +16,8 @@
 * [**SCG-sets**](SCG-sets)
   * [**Code**](SCG-sets#code)
 * [**Things to consider**](things-to-consider)
+  * [**An important caveat on the idea of a workflow for phylogenomics**](things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics)
+  * [**When to use GToTree and when not**](things-to-consider#when-to-use-gtotree-and-when-not)
+  * [**Filtering genes by length**](things-to-consider#filtering-hits-by-gene-length)
+  * [**Filtering genomes by hits to targets**](things-to-consider#filtering-genomes-by-fraction-of-hits-to-targets)
+  * [**Eukaryotes with GToTree?**](things-to-consider#are-eukaryotic-genomes-appropriate-for-use-with-gtotree)
