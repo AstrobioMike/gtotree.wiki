@@ -77,12 +77,9 @@ We can check which [single-copy gene HMM profiles](https://github.com/AstrobioMi
 > **Note:** If you're not familiar with seeing things like this, you can ignore the backslashes (`\`) in here, they are only there to ["escape"](https://en.wikipedia.org/wiki/Backslash) the return characters so this can all be seen at once, and so it can be copy-and-pasted if wanted. 
 
 ```
-GToTree -a alteromonas_refseq_accessions.txt \
-        -g genbank_files.txt \
-        -f fasta_files.txt \
-        -H Gammaproteobacteria \
-        -t -L Species,Strain \
-        -m genome_to_id_map.tsv -j 4 \
+GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt \
+        -f fasta_files.txt -H Gammaproteobacteria \
+        -t -L Species,Strain -m genome_to_id_map.tsv -j 4 \
         -o Alteromonas_example
 ```
 
