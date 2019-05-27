@@ -74,7 +74,7 @@ Now we are set to run GToTree :)
 
 We can check which [single-copy gene HMM profiles](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) are available by running `gtt-hmms`, and since *Alteromonas* is within the Gammaproteobacteria, we will use that one:
 
-> **Note:** If you're not familiar with seeing things like this, you can ignore the backslashes (`\`) in here, they are only there to ["escape"](https://en.wikipedia.org/wiki/Backslash) the return characters so this can all be seen at once, and so it can be copy-and-pasted if wanted. 
+> **Note:** If you're not familiar with seeing things like the codeblock just below, you can ignore the backslashes (`\`) in here. They are only there to ["escape"](https://en.wikipedia.org/wiki/Backslash) the return characters so this can all be seen at once (instead of one long line you'd have to scroll), and so it can be copy-and-pasted if wanted 😊
 
 ```
 GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt \
