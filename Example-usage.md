@@ -238,7 +238,7 @@ And that's how we end up with this:
   <br>
 </p>
 
-Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
+Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately (and there are ways to do this with the [Interactive Tree of Life](https://itol.embl.de/) website that I'll add soon). And although I've added the `GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
 
 ---
 ---
