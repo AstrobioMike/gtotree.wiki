@@ -127,9 +127,12 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 
 # Visualization of gene presence/absence across the bacterial domain
 
-<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png" align="middle">
+
 <br>
+
 <center><b>Distribution of flagellar protein FliT across the bacterial domain.</b></center>
+
 <br>
 
 >Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the full process I use to visualize the distribution of things across a domain. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example of the `GToTree-pfam-search` program, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there.
