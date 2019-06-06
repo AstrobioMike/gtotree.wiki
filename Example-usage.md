@@ -128,7 +128,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 # Visualization of gene presence/absence across the bacterial domain
 
 <p align="center">
-  <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
+  <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf"></a>
   <br>
   <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
   <br>
