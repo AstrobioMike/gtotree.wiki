@@ -129,6 +129,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 
 <p align="center">
   <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+  <br>
   <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
 </p>
 
