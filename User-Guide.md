@@ -187,7 +187,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-                GToTree v1.2.1 (github.com/AstrobioMike/GToTree)
+                 GToTree v1.3.1 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -239,7 +239,7 @@ If you run `GToTree` with no arguments you can see the help menu:
         - [-T <str>] default: FastTree
                   Which program to use for tree generation. Currently supported are
                   "FastTree" and "IQ-TREE". As of now, these run with default settings
-                  only (and QT-TREE includes "-mset WAG,LG". To run either with more
+                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
                   specific options (and there is a lot of room for variation here), you
                   can use the output alignment file from GToTree as input.
 
