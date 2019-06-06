@@ -131,6 +131,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
   <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
   <br>
   <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
+  <br>
 </p>
 
 >Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the full process I use to visualize the distribution of things across a domain. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example of the `GToTree-pfam-search` program, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there.
@@ -215,10 +216,12 @@ Then I exported the tree from Dendroscope and added the lines grouping major tax
 
 And that's how we end up with this:
 
-<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
-<br>
-<center><b>Distribution of flagellar protein FliT across the bacterial domain.</b></center>
-<br>
+<p align="center">
+  <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+  <br>
+  <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
+  <br>
+</p>
 
 Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
 
