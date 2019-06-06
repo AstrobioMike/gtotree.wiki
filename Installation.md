@@ -16,14 +16,14 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.2.1.tar.gz -o GToTree-v1.2.1.tar.gz
-tar -xzvf GToTree-v1.2.1.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.3.1.tar.gz -o GToTree-v1.3.1.tar.gz
+tar -xzvf GToTree-v1.3.1.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.2.1/
+cd GToTree-1.3.1/
 . ./conda-setup.sh
 ```
 
@@ -120,8 +120,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.2.1.tar.gz -o GToTree-v1.2.1.tar.gz
-tar -xzvf GToTree-v1.2.1.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.3.1.tar.gz -o GToTree-v1.3.1.tar.gz
+tar -xzvf GToTree-v1.3.1.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -129,7 +129,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.2.1/bin # make sure you are in this bin directory
+cd GToTree-1.3.1/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
@@ -153,7 +153,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-                 GToTree v1.2.1 (github.com/AstrobioMike/GToTree)
+                 GToTree v1.3.1 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -205,7 +205,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
         - [-T <str>] default: FastTree
                   Which program to use for tree generation. Currently supported are
                   "FastTree" and "IQ-TREE". As of now, these run with default settings
-                  only (and QT-TREE includes "-mset WAG,LG". To run either with more
+                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
                   specific options (and there is a lot of room for variation here), you
                   can use the output alignment file from GToTree as input.
 
