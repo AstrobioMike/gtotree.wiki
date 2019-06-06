@@ -7,6 +7,7 @@
 * [**Example usage**](example-usage)
   * [**Alteromonas example**](example-usage#alteromonas-example)
   * [**Tree-of-Life example**](example-usage#tol-example)
+  * [**Visualization of gene-presence/absence across Bacteria**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain)
   * [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program)
 * [**User Guide**](user-guide)
   * [**Required inputs**](user-guide#required-inputs)
