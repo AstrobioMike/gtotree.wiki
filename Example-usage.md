@@ -128,7 +128,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 # Visualization of gene presence/absence across the bacterial domain
 
 <p align="center">
-  <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+  <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
   <br>
   <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
   <br>
@@ -217,7 +217,7 @@ Then I exported the tree from Dendroscope and added the lines grouping major tax
 And that's how we end up with this:
 
 <p align="center">
-  <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+  <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
   <br>
   <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
   <br>
