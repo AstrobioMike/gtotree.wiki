@@ -54,19 +54,22 @@ For which the end of the standard output should look like this:
 
   Overall, 9 genomes of the input 11 were retained (see notes below).
 
-    Full alignment written to file:
-        GToTree_test/Aligned_SCGs.faa
-
-    Alignment with altered headers written to file:
-        GToTree_test/Aligned_SCGs_mod_names.faa
-
-    Tree written to file:
+    Tree written to:
         GToTree_test/Aligned_SCGs_mod_names.tre
 
-    Summary file with comp./redund. estimates written to file:
+    Full alignment written to:
+        GToTree_test/Aligned_SCGs.faa
+
+    Alignment with altered headers written to:
+        GToTree_test/Aligned_SCGs_mod_names.faa
+
+    Partitions (for downstream use with mixed-model treeing) written to:
+        GToTree_test/Partitions.txt
+
+    Summary file with comp./redund. estimates written to:
         GToTree_test/All_genomes_summary_info.tsv
 
-    Summary table with hits per target gene per genome written to file:
+    Summary table with hits per target gene per genome written to:
         GToTree_test/All_genomes_SCG_hit_counts.tsv
 
 
@@ -86,6 +89,9 @@ ________________________________________________________________________________
 
     Log file written to:
         GToTree_test/gtotree-runlog.txt
+
+    Programs used and their citations have been written to:
+        GToTree_test/citations.txt
 
                                          Total process runtime: 0 hours and 2 minutes.
 ```
