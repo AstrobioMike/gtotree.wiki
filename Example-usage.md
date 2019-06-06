@@ -218,14 +218,14 @@ Great, now we have our tree. The way I got it to look like the picture above inv
 
 Here I'll lay out the exact steps I took in Dendroscope (v.3.5.10) to color all the appropriate branches blue and remove all labels: 
 
-1. clicked the "draw tree or network as radial phylogram" in the top toolbar
-2. clicked the binoculars icon in the same toolbar to open the "Find" window
-3. typed in "FilT" (the label we appended for those with hits to it) and clicked "All" to select all of them
-4. pulled down the "Select" menu, then in the "Advanced Selection" side-menu I chose "Select Induced Network" - which selects all the branches connecting our genomes that hold our gene of interest
-5. then pulled down the "Edit" menu and selected "Format" at the bottom
-6. with the "Line color" box already selected at the right, I chose a blue color in the middle, then exited that formatting window
-7. selected all by pulling down the "Select" menu and choosing "Select All" (or shortcut keys `cmd + a` or `ctrl + a`)
-8. re-opened the "Format" window from the "Edit menu, unchecked "Show labels" to remove all labels, then de-select all from the "Select" menu, or with shortcut keys `cmd + shift + a` or ` ctrl + shift + a`
+**1.** clicked the "draw tree or network as radial phylogram" in the top toolbar
+**2.** clicked the binoculars icon in the same toolbar to open the "Find" window
+**3.** typed in "FilT" (the label we appended for those with hits to it) and clicked "All" to select all of them
+**4.** pulled down the "Select" menu, then in the "Advanced Selection" side-menu I chose "Select Induced Network" - which selects all the branches connecting our genomes that hold our gene of interest
+**5.** then pulled down the "Edit" menu and selected "Format" at the bottom
+**6.** with the "Line color" box already selected at the right, I chose a blue color in the middle, then exited that formatting window
+**7.** selected all by pulling down the "Select" menu and choosing "Select All" (or shortcut keys `cmd + a` or `ctrl + a`)
+**8.** re-opened the "Format" window from the "Edit menu, unchecked "Show labels" to remove all labels, then de-select all from the "Select" menu, or with shortcut keys `cmd + shift + a` or ` ctrl + shift + a`
 
 Then I exported the tree from Dendroscope and added the lines grouping major taxa and their names in a figure-editing program :) – I use [Affinity Designer](https://affinity.serif.com/en-us/designer/), which has a one-time purchase fee of $50, but [Inkscape](https://inkscape.org/) is a free and open-source alternative.  
 
