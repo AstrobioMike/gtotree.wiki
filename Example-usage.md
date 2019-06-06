@@ -127,8 +127,8 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 
 # Visualization of gene presence/absence across the bacterial domain
 
-<FIGURE HERE>
-Distribution of flagellar protein FliT across the bacterial domain.  
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+**Distribution of flagellar protein FliT across the bacterial domain.**  
 
 >Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the full process I use to visualize the distribution of things across a domain. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example of the `GToTree-pfam-search` program, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there.
 
@@ -136,7 +136,7 @@ Distribution of flagellar protein FliT across the bacterial domain.
 Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, etc. GToTree includes a program for another way to do this using hidden Markov Model (HMM) searches performed with [HMMER3](http://hmmer.org/) and HMM profiles available from [Pfam](https://pfam.xfam.org/). It's in a program called `GToTree-pfam-search`. Here we will use that to search for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in all complete bacterial genomes available from NCBI’s RefSeq. After identifying the presence or absence of the gene(s) we care about, then the only required inputs for GToTree are: 1) a list of the NCBI accessions searched; and 2) a tab-separated mapping file that allows us to append something to the label of each genome in which the gene of interest was identified (this makes them easily searchable and colorable on the final tree).
 
 ## Getting accessions
-The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND "complete genome"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example. When performed on 3-June-2019, this returned 1,648 genomes.  
+The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND "complete genome"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example. When performed on 5-June-2019, this returned 1,648 genomes.  
 
 ## Searching for genes of interest
 For this example I just picked the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). 
@@ -211,8 +211,11 @@ Here I'll lay out the exact steps I took in Dendroscope (v.3.5.10) to color all 
 Then I exported the tree from Dendroscope and added the lines grouping major taxa and their names in a figure-editing program :) – I use [Affinity Designer](https://affinity.serif.com/en-us/designer/), which has a one-time purchase fee of $50, but [Inkscape](https://inkscape.org/) is a free and open-source alternative.  
 
 And that's how we end up with this:
-<FIGURE>
-Again, here we just used some flagellar protein for as example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png">
+**Distribution of flagellar protein FliT across the bacterial domain.**  
+
+Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
 
 # Using the alignment and partitions file with another program
 Some tree-building programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by adding the `-N` flag when running), and then take the alignment and partitions file into a stellar program like [iqtree](http://www.iqtree.org/) – which has [excellent documentation here](http://www.iqtree.org/doc/Home#documentation). While [iqtree](http://www.iqtree.org/) is installed with GToTree by default, running it within GToTree is doing things in a very standard, generic way. As discussed on the [Things to Consider page](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics), you have to sacrifice some level of control as you broaden out to an entire workflow. So GToTree gives you the alignment and partitions file so if you'd like you can take them into something like [iqtree](http://www.iqtree.org/) and take advantage of all their functionality. If you're looking specifically for their information on mixed-model analysis, a good place to start is their [advanced documentation here](http://www.iqtree.org/doc/Advanced-Tutorial#partitioned-analysis-for-multi-gene-alignments).
