@@ -105,6 +105,9 @@ And taking a closer look, based on these 172 gammaproteobacterial SCGs it is mos
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-pruned-tree.png">
 
+---
+---
+
 # ToL Example
 The code and files for this example are in the `GToTree/ToL_example/` sub-directory.
 
@@ -124,6 +127,9 @@ Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loadi
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
 
 The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
+
+---
+---
 
 # Visualization of gene presence/absence across the bacterial domain
 
@@ -224,6 +230,9 @@ And that's how we end up with this:
 </p>
 
 Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
+
+---
+---
 
 # Using the alignment and partitions file with another program
 Some tree-building programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by adding the `-N` flag when running), and then take the alignment and partitions file into a stellar program like [iqtree](http://www.iqtree.org/) – which has [excellent documentation here](http://www.iqtree.org/doc/Home#documentation). While [iqtree](http://www.iqtree.org/) is installed with GToTree by default, running it within GToTree is doing things in a very standard, generic way. As discussed on the [Things to Consider page](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics), you have to sacrifice some level of control as you broaden out to an entire workflow. So GToTree gives you the alignment and partitions file so if you'd like you can take them into something like [iqtree](http://www.iqtree.org/) and take advantage of all their functionality. If you're looking specifically for their information on mixed-model analysis, a good place to start is their [advanced documentation here](http://www.iqtree.org/doc/Advanced-Tutorial#partitioned-analysis-for-multi-gene-alignments).
