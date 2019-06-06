@@ -125,6 +125,95 @@ Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loadi
 
 The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
 
+# Visualization of gene presence/absence across the bacterial domain
+
+<FIGURE HERE>
+Distribution of flagellar protein FliT across the bacterial domain.  
+
+>Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the full process I use to visualize the distribution of things across a domain. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example of the `GToTree-pfam-search` program, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there.
+
+## The setup
+Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, etc. GToTree includes a program for another way to do this using hidden Markov Model (HMM) searches performed with [HMMER3](http://hmmer.org/) and HMM profiles available from [Pfam](https://pfam.xfam.org/). It's in a program called `GToTree-pfam-search`. Here we will use that to search for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in all complete bacterial genomes available from NCBI’s RefSeq. After identifying the presence or absence of the gene(s) we care about, then the only required inputs for GToTree are: 1) a list of the NCBI accessions searched; and 2) a tab-separated mapping file that allows us to append something to the label of each genome in which the gene of interest was identified (this makes them easily searchable and colorable on the final tree).
+
+## Getting accessions
+The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND "complete genome"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example. When performed on 3-June-2019, this returned 1,648 genomes.  
+
+## Searching for genes of interest
+For this example I just picked the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). 
+
+Now are target PFam accessions are stored in a file, here called "targets.txt", e.g.:
+
+```
+head targets.txt
+```
+
+```
+PF00238.19
+PF05400.13
+```
+
+And our assembly accessions stored in "accessions.txt", e.g.:
+
+```
+head accessions.txt
+```
+
+```
+GCF_002075285.3
+GCF_000974685.2
+GCF_001687475.2
+GCF_000008865.2
+GCF_001704615.2
+GCF_002209165.2
+GCF_002209185.2
+GCF_002208825.2
+GCF_002208805.2
+GCF_001735765.2
+```
+
+>Note: Just as with the main GToTree program, we could provide any combination of NCBI accessions, GenBank, fasta, or amino acid files here, though we're just using accessions now. 
+
+And now we're ready to run the search:
+
+```
+GToTree-pfam-search -a accessions.txt -p targets.txt
+```
+
+This downloads and concatenates the needed PFam HMMs, then downloads each genome and searches them for the targets. The main outputs include: 1) a table with each genome, how many total genes it had, and how many hits there were to each target; and 2) fasta files holding the amino acid sequences of each hit for each target. 
+
+>Note: Currently this is not yet parallelizable (so it takes ~50 minutes with this many genomes), nor can it be run at the same time as the main GToTree program. But I'll work on adding those soon. 
+
+## Making mapping file for GToTree
+Now for this example we just need a mapping file so we can append some identifier to the labels of genomes that possess the gene we care about (or whatever characteristic you want to visualize). The GToTree mapping file can hold 3 columns: 1) the genome ID you want to change; 2) what you want to change it to if you want to replace it completely; and/or 3) what you want to append to the label. Here we want to keep the starting label, but just append something to it. So our mapping file will hold the assembly ID in column 1, nothing in column 2, and "FliT" in column 3. 
+
+One way we can make this mapping file is with the bash one-liner below, working with the file we just created with `GToTree-pfam-search`:
+
+```
+tail -n +2 pfam_search_output/All_genomes_Pfam_target_counts.tsv | awk -F $'\t' ' $5 > 0 { print $1 } ' | sed 's/$/  /' | tr " " "\t" | sed 's/$/FliT/' > mapping_file.tsv
+```
+
+>Note: If you're new to bash, I recommend getting to know it better if you're going to be getting into bioinformatics. A good place to start is [here](https://astrobiomike.github.io/bash/) 😊 For a quick breakdown of what's going on here: the `tail` is skipping the first line as the file has a header; the `awk` command is printing out the assembly ID (first column) of any row where the 5th column (holding counts of our FliT gene) is greater than 0; the first `sed` command is adding two blank spaces to the end of the assembly IDs we just pulled out, this is so that we can turn them into tab characters with the `tr` command, as that's the format needed for our mapping file (`sed` does not play well with tab characters, so this is just a workaround); then the final `sed` command adds the "FilT" text to the 3rd column. Isn't bash glorious??
+
+## Running GToTree
+Now we're all set to run GToTree, note the specification of the `-t` flag to swap in lineage information:
+
+```
+GToTree -a accessions.txt -H Universal -m mapping_file.tsv -j 4 -t -o FliT_bacterial_tree
+```
+
+>Note: I used the Universal SCG-set with just 15 targets to save time (this builds in about 50 minutes on a standard laptop). But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set with has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
+
+## Visualizing and editing the tree
+Great, now we have our tree. The way I got it to look like the picture above involved two more programs: coloring the branches blue and the removing all labels in [Dendroscope](http://dendroscope.org/); and then putting the on finishing touches (groupings and major taxa names) in a figure-editing program.  
+
+Here I'll lay out the exact steps I took in Dendroscope (v.3.5.10) to color all the appropriate branches blue and remove all labels: 1) clicked the "draw tree or network as radial phylogram" in the top toolbar; 2) clicked the binoculars icon in the same toolbar to open the "Find" window; 3) typed in "FilT" (the label we appended for those with hits to it) and clicked "All" to select all of them; 4) pulled down the "Select" menu, then in the "Advanced Selection" side-menu I chose "Select Induced Network" - which selects all the branches connecting our genomes that hold our gene of interest; 5) then pulled down the "Edit" menu and selected "Format" at the bottom; 6) with the "Line color" box already selected at the right, I chose a blue color in the middle, then exited that formatting window; 7) selected all by pulling down the "Select" menu and choosing "Select All" (or shortcut keys `cmd + a` or `ctrl + a`); 8) re-opened the "Format" window from the "Edit menu, unchecked "Show labels" to remove all labels, then de-select all from the "Select" menu, or with shortcut keys `cmd + shift + a` or ` ctrl + shift + a`. 
+
+Then I exported the tree from Dendroscope and added the lines grouping major taxa and their names in a figure-editing program :) – I use [Affinity Designer](https://affinity.serif.com/en-us/designer/), which has a one-time purchase fee of $50, but [Inkscape](https://inkscape.org/) is a free and open-source alternative.  
+
+And that's how we end up with this:
+<FIGURE>
+Again, here we just used some flagellar protein for as example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately. And although I've added the 'GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
+
 # Using the alignment and partitions file with another program
 Some tree-building programs allow for the incorporation of mixed models – meaning they will treat each gene differently rather than all the same. GToTree generates a partitions file that is compatible with most of these. If you wanted to do this, you might want to run GToTree in alignment-only mode (by adding the `-N` flag when running), and then take the alignment and partitions file into a stellar program like [iqtree](http://www.iqtree.org/) – which has [excellent documentation here](http://www.iqtree.org/doc/Home#documentation). While [iqtree](http://www.iqtree.org/) is installed with GToTree by default, running it within GToTree is doing things in a very standard, generic way. As discussed on the [Things to Consider page](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics), you have to sacrifice some level of control as you broaden out to an entire workflow. So GToTree gives you the alignment and partitions file so if you'd like you can take them into something like [iqtree](http://www.iqtree.org/) and take advantage of all their functionality. If you're looking specifically for their information on mixed-model analysis, a good place to start is their [advanced documentation here](http://www.iqtree.org/doc/Advanced-Tutorial#partitioned-analysis-for-multi-gene-alignments).
 
