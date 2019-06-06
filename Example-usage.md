@@ -136,7 +136,7 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, etc. GToTree includes a program for another way to do this using hidden Markov Model (HMM) searches performed with [HMMER3](http://hmmer.org/) and HMM profiles available from [Pfam](https://pfam.xfam.org/). It's in a program called `GToTree-pfam-search`. Here we will use that to search for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in all complete bacterial genomes available from NCBI’s RefSeq. After identifying the presence or absence of the gene(s) we care about, then the only required inputs for GToTree are: 1) a list of the NCBI accessions searched; and 2) a tab-separated mapping file that allows us to append something to the label of each genome in which the gene of interest was identified (this makes them easily searchable and colorable on the final tree).
 
 ## Getting accessions
-The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND "complete genome"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example. When performed on 5-June-2019, this returned 1,648 genomes.  
+The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example above. When performed on 3-June-2019, this returned 5,550 genomes.  
 
 ## Searching for genes of interest
 For this example I just picked the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). 
@@ -159,16 +159,16 @@ head accessions.txt
 ```
 
 ```
+GCF_000765805.2
+GCF_000763135.2
+GCF_000762875.2
+GCF_000765745.2
+GCF_000765905.2
 GCF_002075285.3
+GCF_000158095.2
 GCF_000974685.2
 GCF_001687475.2
-GCF_000008865.2
-GCF_001704615.2
-GCF_002209165.2
-GCF_002209185.2
-GCF_002208825.2
-GCF_002208805.2
-GCF_001735765.2
+GCF_000953855.2
 ```
 
 >Note: Just as with the main GToTree program, we could provide any combination of NCBI accessions, GenBank, fasta, or amino acid files here, though we're just using accessions now. 
@@ -195,13 +195,13 @@ tail -n +2 pfam_search_output/All_genomes_Pfam_target_counts.tsv | awk -F $'\t' 
 >Note: If you're new to bash, I recommend getting to know it better if you're going to be getting into bioinformatics. A good place to start is [here](https://astrobiomike.github.io/bash/) 😊 For a quick breakdown of what's going on here: the `tail` is skipping the first line as the file has a header; the `awk` command is printing out the assembly ID (first column) of any row where the 5th column (holding counts of our FliT gene) is greater than 0; the first `sed` command is adding two blank spaces to the end of the assembly IDs we just pulled out, this is so that we can turn them into tab characters with the `tr` command, as that's the format needed for our mapping file (`sed` does not play well with tab characters, so this is just a workaround); then the final `sed` command adds the "FilT" text to the 3rd column. Isn't bash glorious??
 
 ## Running GToTree
-Now we're all set to run GToTree, note the specification of the `-t` flag to swap in lineage information:
+Now we're all set to run GToTree (note the inclusion of the `-t` flag to add lineage information, without this, our tree would just have accessions on it and no lineage information):
 
 ```
 GToTree -a accessions.txt -H Universal -m mapping_file.tsv -j 4 -t -o FliT_bacterial_tree
 ```
 
->Note: I used the Universal SCG-set with just 15 targets to save time (this builds in about 50 minutes on a standard laptop). But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set with has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
+>Note: I used the Universal SCG-set with just 15 targets to save time just for this example. But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set with has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
 
 ## Visualizing and editing the tree
 Great, now we have our tree. The way I got it to look like the picture above involved two more programs: coloring the branches blue and the removing all labels in [Dendroscope](http://dendroscope.org/); and then putting the on finishing touches (groupings and major taxa names) in a figure-editing program.  
