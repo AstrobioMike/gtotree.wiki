@@ -1,8 +1,13 @@
 ---
 
-This page demonstrates two examples from start-to-finish. The data files, run log, and results for all examples are packaged with GToTree in the noted sub-directories. 
+This page demonstrates a few examples from start-to-finish. The data files, run log, and results for most examples (except the large gene/presence visualization one) are packaged with GToTree.
 
 ---
+
+# Examples
+
+1. [*Alteromonas example*](example-usage#alteromonas-example) – have a newly recovered genome of interest and want to identify its nearest relatives and 
+
 
 # *Alteromonas* example
 The code and files for this example are in the `GToTree/example_run/` sub-directory.
@@ -104,6 +109,8 @@ If we go to the [Interactive Tree of Life upload page](https://itol.embl.de/uplo
 And taking a closer look, based on these 172 gammaproteobacterial SCGs it is most closely related to reference strain Te101:
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-alteromonas-pruned-tree.png">
+
+Beyond taxonomy and knowing the most similar reference genome available, having some idea of this layout can help guide further decisions. For instance, if comparative genomics were the goal, it would help to know at the start that the species **A. macleodii** and **A. mediterranea** are much more closely related to each other than either are to **A. stellipolaris** or **A. naphthalenivorans**. Or if the goal is pursuing pangenomics with an analysis and visualization program like [anvi’o](http://merenlab.org/2016/11/08/pangenomics-v2/), knowing the evolutionary landscape like this can also help in choosing which reference genomes to include. 
 
 ---
 ---
