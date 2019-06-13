@@ -108,29 +108,6 @@ And taking a closer look, based on these 172 gammaproteobacterial SCGs it is mos
 ---
 ---
 
-# ToL Example
-The code and files for this example are in the `GToTree/ToL_example/` sub-directory.
-
-Run log:
-
-```
-# getting accessions for all refseq, complete, representative genomes (search originally performed on 20-Dec-2018)
-esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
-
-# running GToTree:
-time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al -t -j 4 -o ToL -G 0.4
-```
-> **NOTE:** This took about 60 minutes on my late 2013 MacBook Pro.
-
-Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading it into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
-
-<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
-
-The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
-
----
----
-
 # Visualization of gene presence/absence across the bacterial domain
 
 <p align="center">
@@ -220,6 +197,29 @@ And that's how we end up with this:
 </p>
 
 >**NOTE:** If the characteristic you'd like to visualize does not come from PFams, GToTree has a helper script to create the iToL mapping file following a typical GToTree run. `GToTree-gen-iToL-map` takes as input the `All_genomes_summary_info.tsv` output file from a standard run that creates a phylogenomic tree, and a single-column file of the genomes that have the characteristic to be colored. 
+
+---
+---
+
+# ToL Example
+The code and files for this example are in the `GToTree/ToL_example/` sub-directory.
+
+Run log:
+
+```
+# getting accessions for all refseq, complete, representative genomes (search originally performed on 20-Dec-2018)
+esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
+
+# running GToTree:
+time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al -t -j 4 -o ToL -G 0.4
+```
+> **NOTE:** This took about 60 minutes on my late 2013 MacBook Pro.
+
+Taking the output tree file "ToL_aligned_SCGs_mod_names.tre" from that and loading it into a tree viewer/editor such as the web-hosted [Interactive Tree of Life](https://itol.embl.de/upload.cgi) gives us this view:  
+
+<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/ToL_iToL_image.png">  
+
+The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editing trees. I also use [Dendroscope](http://dendroscope.org/) pretty regularly. 
 
 ---
 ---
