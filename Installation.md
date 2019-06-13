@@ -39,7 +39,7 @@ It should print out where the GToTree default HMMs directory is located, and lis
 
 GToTree comes packaged with full example datafiles and outputs in the `example_run/` and the `ToL_example/` sub-directories as presented [here](example-usage), and you can run a quick test by changing into the `test_data/` sub-directory and running the following:
 
-```
+```bash
 cd test_data/
 
 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt \
