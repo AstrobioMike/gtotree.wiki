@@ -42,7 +42,9 @@ GToTree comes packaged with full example datafiles and outputs in the `example_r
 ```
 cd test_data/
 
-GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -A amino_acid_files.txt -H Bacteria -m genome_to_id_map.tsv -t -j 4 -o GToTree_test
+GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt \
+        -A amino_acid_files.txt -H Universal -m genome_to_id_map.tsv \
+        -p pfam_targets.txt -t -j 4 -o GToTree_test
 ```
 
 For which the end of the standard output should look like this:
@@ -95,7 +97,8 @@ And if you took that output tree file "GToTree_test.tre" and threw it into a tre
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
-Not a particularly pretty or interesting test tree ¯\\_(ツ)_/¯  
+Where the blue branches go to those genomes in which the FliT protein involved in flagellar biosynthesis was detected (searched for by it's PFam, [PF05400.13](http://pfam.xfam.org/family/FliT), being specified in the "pfam_targets.txt" input file). 
+
 You can clean out the results from the test run by running:
 
 ```
