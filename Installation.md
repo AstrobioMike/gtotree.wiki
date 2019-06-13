@@ -158,7 +158,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-                 GToTree v1.3.1 (github.com/AstrobioMike/GToTree)
+               GToTree v1.4.2 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -203,6 +203,12 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   A comma-separated list of the taxonomic ranks you'd like added to
                   the labels if using TaxonKit (-t flag specified). E.g., all would be
                   "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
+
+        - [-p <file>] single-column file of additiona PFam targets to search for.
+                  Table of hit counts, fasta of hit sequences, and files compatible
+                  with the iToL web-based tree-viewer will be generated for each
+                  target. See visualization of gene presence/absence example at
+                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
 
         - [-N] default: false
                   No tree. Generate alignment only.
