@@ -16,14 +16,14 @@ If you had conda already, be sure the version is at least **`4.5.10`**. Things m
 Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.1.tar.gz -o GToTree-v1.4.1.tar.gz
-tar -xzvf GToTree-v1.4.1.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.2.tar.gz -o GToTree-v1.4.2.tar.gz
+tar -xzvf GToTree-v1.4.2.tar.gz
 ```
 
 Change into the new GToTree directory and run this shell script to set up the conda environment:
 
 ```
-cd GToTree-1.4.1/
+cd GToTree-1.4.2/
 . ./conda-setup.sh
 ```
 
@@ -52,39 +52,35 @@ For which the end of the standard output should look like this:
 ####                                 Done!!                                  ####
 #################################################################################
 
-  Overall, 9 genomes of the input 11 were retained (see notes below).
+  Overall, 12 genomes of the input 14 were retained (see notes below).
 
     Tree written to:
-        GToTree_test/Aligned_SCGs_mod_names.tre
+        GToTree_test/GToTree_test.tre
 
-    Full alignment written to:
-        GToTree_test/Aligned_SCGs.faa
-
-    Alignment with altered headers written to:
+    Alignment written to:
         GToTree_test/Aligned_SCGs_mod_names.faa
 
-    Partitions (for downstream use with mixed-model treeing) written to:
-        GToTree_test/Partitions.txt
-
     Summary file with comp./redund. estimates written to:
-        GToTree_test/All_genomes_summary_info.tsv
+        GToTree_test/Genomes_summary_info.tsv
 
     Summary table with hits per target gene per genome written to:
-        GToTree_test/All_genomes_SCG_hit_counts.tsv
+        GToTree_test/SCG_hit_counts.tsv
 
+    Files for additional PFam searches written to:
+        GToTree_test/additional_pfam_search_results/
+
+    Partitions (for downstream use with mixed-model treeing) written to:
+        GToTree_test/run_files/Partitions.txt
+
+________________________________________________________________________________
 
   Notes:
 
     1 accession(s) not successfully found at NCBI.
-        Reported in "GToTree_test/NCBI_accessions_not_found.txt".
-
     1 genome(s) removed due to having too few hits to the targeted SCGs.
-        Reported in "GToTree_test/Genomes_removed_for_too_few_hits.tsv".
-
     1 genbank file(s) had no identified coding sequences.
-        Reported in "GToTree_test/Genbank_files_with_no_CDSs.txt",
-        but processed as though submitted in fasta format.
 
+        Reported in "GToTree_test/run_files/".
 ________________________________________________________________________________
 
     Log file written to:
@@ -95,7 +91,7 @@ ________________________________________________________________________________
 
                                          Total process runtime: 0 hours and 2 minutes.
 ```
-And if you took that output tree file "Aligned_SCGs_mod_names.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), it would look something like this:
+And if you took that output tree file "GToTree_test.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "additional_pfam_search_results/PF05400.13-iToL.txt" file, it would look something like this:
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
@@ -126,8 +122,8 @@ Then remove the directory holding your current version of GToTree, then follow t
 Download and unpack/decompress GToTree wherever you'd like it to live on your system:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.1.tar.gz -o GToTree-v1.4.1.tar.gz
-tar -xzvf GToTree-v1.4.1.tar.gz
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.2.tar.gz -o GToTree-v1.4.2.tar.gz
+tar -xzvf GToTree-v1.4.2.tar.gz
 ```
 
 ### Add the bin to your PATH
@@ -135,7 +131,7 @@ Now we need to add the "bin" directory to our PATH (see [here](https://astrobiom
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
 ```
-cd GToTree-1.4.1/bin # make sure you are in this bin directory
+cd GToTree-1.4.2/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
