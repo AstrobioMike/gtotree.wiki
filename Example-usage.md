@@ -178,7 +178,7 @@ GToTree -a accessions.txt -H Universal -p pfam-targets.txt -t -j 50 -o FliT_bact
 ## Visualizing the tree
 When that finishes, among other things, our output `FliT_bacterial_tree/` directory holds our final tree, `FliT_bacterial_tree.tre`, and a subdirectory holding information about our additional PFam targets called `additional_pfam_search_results/` that contains our FliT iToL-compatible file for coloring those branches on the tree 😊 
 
-To get the figure pictured at the start of this example, we just need to drag-and-drop the `FliT_bacterial_tree.tre` file onto the [Interactive Tree of Life upload page](https://itol.embl.de/upload.cgi), and then after that loads we can drag-and-drop our `additional_pfam_search_results/PF05400.13-iToL.txt` file over the page to color the branches. Then I clicked "Unrooted" and Labels "Off". That gets us to this point:
+To get the figure pictured at the start of this example, we just need to drag-and-drop the `FliT_bacterial_tree.tre` file onto the [Interactive Tree of Life upload page](https://itol.embl.de/upload.cgi), and then after that loads we can drag-and-drop our `additional_pfam_search_results/PF05400.13-iToL.txt` file over the page to color the branches. Then I clicked "Unrooted", Labels "Off", and set the color of the regular branches to gray. That gets us to this point:
 
 <p align="center">
   <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution_iToL.png">
