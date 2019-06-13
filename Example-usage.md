@@ -136,33 +136,29 @@ The [iToL](https://itol.embl.de/) is a pretty stellar program for viewing/editin
 <p align="center">
   <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
   <br>
-  <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
+  <b>Distribution of flagellar protein FliT across 5,500 bacterial genomes.</b>
   <br>
 </p>
 
 ## The setup
-Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, etc. GToTree includes a program for another way to do this using hidden Markov Model (HMM) searches performed with [HMMER3](http://hmmer.org/) and HMM profiles available from [Pfam](https://pfam.xfam.org/). It's in a program called `GToTree-pfam-search`. Here we will use that to search for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in all complete bacterial genomes available from NCBI’s RefSeq. After identifying the presence or absence of the gene(s) we care about, then the only required inputs for GToTree are: 1) a list of the NCBI accessions searched; and 2) a tab-separated mapping file that allows us to append something to the label of each genome in which the gene of interest was identified (this makes them easily searchable and colorable on the final tree).
+Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, or searching for genes of interest based on hidden Markov Models (HMMs) with [HMMER3](http://hmmer.org/). GToTree already uses these to find single-copy genes, but now supports the added functionality of searching for any additional target [PFam](https://pfam.xfam.org/) accessions. While downloading all genomes to find single-copy genes for building the tree, if provided a file of additional PFam targets, GToTree will also search for these in each genome and: 1) pull out and store the hit sequences; 2) generate a count table of hits per genome; and 3) generate an [Interactive Tree of Life](https://itol.embl.de/)-compatible file for each target so all can be easily visualized at their [upload site](https://itol.embl.de/upload.cgi)! 
 
->Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the full process I use to visualize the distribution of things across a domain. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example of the `GToTree-pfam-search` program, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there. The data files for this example are stored [here](https://doi.org/10.6084/m9.figshare.8239763).
+Here we will demonstrate this searching for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in 5,550 bacterial genomes pulled from NCBI’s RefSeq. 
+
+>Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the process. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there. The data files for this example are stored [here](https://doi.org/10.6084/m9.figshare.8239763).
 
 ## Getting accessions
-The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes) – and can be retrieved entirely from the command also as demonstrated above in the same example above. When performed on 3-June-2019, this returned 5,550 genomes.  
+The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes). These can also be retrieved entirely from the command also as demonstrated above in the same example. When performed on 3-June-2019, this returned 5,550 genomes.  
 
-## Searching for genes of interest
-For this example I just picked the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). 
-
-Now are target PFam accessions are stored in a file, here called "targets.txt", e.g.:
+## Specifying additional target PFams
+For this example we're just looking for the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). Here's just throwing them into a file:
 
 ```
-head targets.txt
+echo "PF00238.19\nPF05400.13" > pfam_targets.txt
 ```
 
-```
-PF00238.19
-PF05400.13
-```
-
-And our assembly accessions stored in "accessions.txt", e.g.:
+## Running GToTree
+With our NCBI assembly accessions stored in the file "accessions.txt":
 
 ```
 head accessions.txt
@@ -181,64 +177,49 @@ GCF_001687475.2
 GCF_000953855.2
 ```
 
->Note: Just as with the main GToTree program, we could provide any combination of NCBI accessions, GenBank, fasta, or amino acid files here, though we're just using accessions now. 
+>Note: As when running GToTree without additional PFam targets, we could provide any combination of NCBI accessions, GenBank, fasta, or amino acid files here, though we're just using accessions now. 
 
-And now we're ready to run the search:
-
-```
-GToTree-pfam-search -a accessions.txt -p targets.txt
-```
-
-This downloads and concatenates the needed PFam HMMs, then downloads each genome and searches them for the targets. The main outputs include: 1) a table with each genome, how many total genes it had, and how many hits there were to each target; and 2) fasta files holding the amino acid sequences of each hit for each target. 
-
->Note: Currently this is not yet parallelizable (so it takes ~50 minutes with this many genomes), nor can it be run at the same time as the main GToTree program. But I'll work on adding those soon. 
-
-## Making mapping file for GToTree
-Now for this example we just need a mapping file so we can append some identifier to the labels of genomes that possess the gene we care about (or whatever characteristic you want to visualize). The GToTree mapping file can hold 3 columns: 1) the genome ID you want to change; 2) what you want to change it to if you want to replace it completely; and/or 3) what you want to append to the label. Here we want to keep the starting label, but just append something to it. So our mapping file will hold the assembly ID in column 1, nothing in column 2, and "FliT" in column 3. 
-
-One way we can make this mapping file is with the bash one-liner below, working with the file we just created with `GToTree-pfam-search`:
+And our additional target PFam accessions stored in a file, here called "pfam-targets.txt":
 
 ```
-tail -n +2 pfam_search_output/All_genomes_Pfam_target_counts.tsv | awk -F $'\t' ' $5 > 0 { print $1 } ' | sed 's/$/  /' | tr " " "\t" | sed 's/$/FliT/' > mapping_file.tsv
+head targets.txt
 ```
 
->Note: If you're new to bash, I recommend getting to know it better if you're going to be getting into bioinformatics. A good place to start is [here](https://astrobiomike.github.io/bash/) 😊 For a quick breakdown of what's going on here: the `tail` is skipping the first line as the file has a header; the `awk` command is printing out the assembly ID (first column) of any row where the 5th column (holding counts of our FliT gene) is greater than 0; the first `sed` command is adding two blank spaces to the end of the assembly IDs we just pulled out, this is so that we can turn them into tab characters with the `tr` command, as that's the format needed for our mapping file (`sed` does not play well with tab characters, so this is just a workaround); then the final `sed` command adds the "FilT" text to the 3rd column. Isn't bash glorious??
+```
+PF00238.19
+PF05400.13
+```
 
-## Running GToTree
-Now we're all set to run GToTree (note the inclusion of the `-t` flag to add lineage information, without this, our tree would just have accessions on it and no lineage information):
+We're all set to run GToTree:
 
 ```
-GToTree -a accessions.txt -H Universal -m mapping_file.tsv -j 4 -t -o FliT_bacterial_tree
+GToTree -a accessions.txt -H Universal -p pfam-targets.txt -t -j 50 -o FliT_bacterial_tree
 ```
 
 >Note: I used the Universal SCG-set with just 15 targets to save time just for this example. But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set with has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
 
-## Visualizing and editing the tree
-Great, now we have our tree. The way I got it to look like the picture above involved two more programs: coloring the branches blue and the removing all labels in [Dendroscope](http://dendroscope.org/); and then putting the on finishing touches (groupings and major taxa names) in a figure-editing program.  
+## Visualizing the tree
+When that finishes, among other things, our output `FliT_bacterial_tree/` directory holds our final tree, `FliT_bacterial_tree.tre`, and a subdirectory holding information about our additional PFam targets called `additional_pfam_search_results/` that contains our FliT iToL-compatible file for coloring those branches on the tree 😊 
 
-Here I'll lay out the exact steps I took in Dendroscope (v.3.5.10) to color all the appropriate branches blue and remove all labels: 
+To get the figure pictured at the start of this example, we just need to drag-and-drop the `FliT_bacterial_tree.tre` file onto the [Interactive Tree of Life upload page](https://itol.embl.de/upload.cgi), and then after that loads we can drag-and-drop our `additional_pfam_search_results/PF05400.13-iToL.txt` file over the page to color the branches. Then I clicked "Unrooted" and Labels "Off". That gets us to this point:
 
-1. clicked the "draw tree or network as radial phylogram" in the top toolbar
-2. clicked the binoculars icon in the same toolbar to open the "Find" window
-3. typed in "FilT" (the label we appended for those with hits to it) and clicked "All" to select all of them
-4. pulled down the "Select" menu, then in the "Advanced Selection" side-menu I chose "Select Induced Network" - which selects all the branches connecting our genomes that hold our gene of interest
-5. then pulled down the "Edit" menu and selected "Format" at the bottom
-6. with the "Line color" box already selected at the right, I chose a blue color in the middle, then exited that formatting window
-7. selected all by pulling down the "Select" menu and choosing "Select All" (or shortcut keys `cmd + a` or `ctrl + a`)
-8. re-opened the "Format" window from the "Edit menu, unchecked "Show labels" to remove all labels, then de-select all from the "Select" menu, or with shortcut keys `cmd + shift + a` or ` ctrl + shift + a`
+<p align="center">
+  <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution_iToL.png">
+  <br>
+</p>
 
-Then I exported the tree from Dendroscope and added the lines grouping major taxa and their names in a figure-editing program :) – I use [Affinity Designer](https://affinity.serif.com/en-us/designer/), which has a one-time purchase fee of $50, but [Inkscape](https://inkscape.org/) is a free and open-source alternative.  
-
+Then I exported the tree from iToL and added the lines grouping major taxa and their names in a figure-editing program 😊 – I use [Affinity Designer](https://affinity.serif.com/en-us/designer/), which has a one-time purchase fee of $50, but [Inkscape](https://inkscape.org/) is a free and open-source alternative.
+ 
 And that's how we end up with this:
 
 <p align="center">
   <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
   <br>
-  <b>Distribution of flagellar protein FliT across the bacterial domain.</b>
+  <b>Distribution of flagellar protein FliT across 5,550 bacterial genomes.</b>
   <br>
 </p>
 
-Again, here we just used some flagellar protein for an example, but it can be done with any sort of binary characteristic of genomes in a similar fashion, just by making the mapping file appropriately (and there are ways to do this with the [Interactive Tree of Life](https://itol.embl.de/) website that I'll add soon). And although I've added the `GToTree-pfam-search` program to GToTree, that's only one way to go about it. The trait(s) of interest can come from anything 😊
+>**NOTE:** If the characteristic you'd like to visualize does not come from PFams, GToTree has a helper script to create the iToL mapping file following a typical GToTree run. `GToTree-gen-iToL-map` takes as input the `All_genomes_summary_info.tsv` output file from a standard run that creates a phylogenomic tree, and a single-column file of the genomes that have the characteristic to be colored. 
 
 ---
 ---
