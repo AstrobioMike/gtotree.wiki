@@ -113,8 +113,6 @@ And taking a closer look, based on these 172 gammaproteobacterial SCGs it is mos
 <p align="center">
   <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
   <br>
-  <b>Distribution of flagellar protein FliT across 5,500 bacterial genomes.</b>
-  <br>
 </p>
 
 ## The setup
@@ -191,9 +189,6 @@ And that's how we end up with this:
 
 <p align="center">
   <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
-  <br>
-  <b>Distribution of flagellar protein FliT across 5,550 bacterial genomes.</b>
-  <br>
 </p>
 
 >**NOTE:** If the characteristic you'd like to visualize does not come from PFams, GToTree has a helper script to create the iToL mapping file following a typical GToTree run. `GToTree-gen-iToL-map` takes as input the `All_genomes_summary_info.tsv` output file from a standard run that creates a phylogenomic tree, and a single-column file of the genomes that have the characteristic to be colored. 
