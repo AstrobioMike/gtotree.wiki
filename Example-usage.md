@@ -173,7 +173,7 @@ We're all set to run GToTree:
 GToTree -a accessions.txt -H Universal -p pfam-targets.txt -t -j 50 -o FliT_bacterial_tree
 ```
 
->Note: I used the Universal SCG-set with just 15 targets to save time just for this example. But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set with has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
+>Note: I used the Universal SCG-set with just 15 targets to save time just for this example. But in general, it's best to use the SCG-set that is most specific to the breadth of organisms you are treeing, and here that would be the Bacteria SCG-set which has 74 targets. You can see all available SGC-sets that come with GToTree by running `gtt-hmms`. 
 
 ## Visualizing the tree
 When that finishes, among other things, our output `FliT_bacterial_tree/` directory holds our final tree, `FliT_bacterial_tree.tre`, and a subdirectory holding information about our additional PFam targets called `additional_pfam_search_results/` that contains our FliT iToL-compatible file for coloring those branches on the tree 😊 
