@@ -129,10 +129,10 @@ Depending on the scope of the question being pursued, it can sometimes be useful
 
 Here we will demonstrate this searching for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in 5,550 bacterial genomes pulled from NCBI’s RefSeq. 
 
->Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following allowing executing the code, it shows the process. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example, you can in the "test_data" directory that comes with GToTree as shown in the "test_pfam_search_run_log.txt" file there. The data files for this example are stored [here](https://doi.org/10.6084/m9.figshare.8239763).
+>Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following along executing the code, it shows the process. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example, you can in the "test_data" directory that comes with GToTree. The data files for this example are stored [here on figshare](https://figshare.com/articles/GTotree_gene_presence_absence_across_bacteria_example/8275073).
 
 ## Getting accessions
-The included accessions from NCBI's RefSeq were attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes). These can also be retrieved entirely from the command also as demonstrated above in the same example. When performed on 3-June-2019, this returned 5,550 genomes.  
+The accessions from NCBI's RefSeq could be attained with the following search string on NCBI's website `"bacteria"[filter] AND "latest refseq"[filter] AND ("reference genome"[filter] OR "representative genome"[filter])`, as shown above in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#genomes). These can also be retrieved entirely from the command also as demonstrated above in the same example, and as done in the log file stored with the data and results for this example [here](https://figshare.com/articles/GTotree_gene_presence_absence_across_bacteria_example/8275073). When performed on 3-June-2019, this returned 5,550 genomes.  
 
 ## Specifying additional target PFams
 For this example we're just looking for the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). Here's just throwing them into a file:
@@ -200,7 +200,7 @@ And that's how we end up with this:
   <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.pdf" target="_blank"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/FliT_bacterial_distribution.png"></a>
 </p>
 
->**NOTE:** If the characteristic you'd like to visualize does not come from PFams, GToTree has a helper script to create the iToL mapping file following a typical GToTree run. `GToTree-gen-iToL-map` takes as input the `All_genomes_summary_info.tsv` output file from a standard run that creates a phylogenomic tree, and a single-column file of the genomes that have the characteristic to be colored. 
+>**NOTE:** If the characteristic you'd like to visualize does not come from PFams, GToTree has a helper script to create the iToL mapping file following a typical GToTree run. `GToTree-gen-iToL-map` takes as input the `All_genomes_summary_info.tsv` output file from a standard run, and a single-column file of the genomes that have the characteristic to be colored. 
 
 ---
 ---
