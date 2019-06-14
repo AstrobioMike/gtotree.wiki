@@ -138,7 +138,7 @@ The accessions from NCBI's RefSeq could be attained with the following search st
 For this example we're just looking for the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). Here's just throwing them into a file:
 
 ```
-echo "PF00238.19\nPF05400.13" > pfam_targets.txt
+echo "PF00238.19\nPF05400.13" > pfam-targets.txt
 ```
 
 ## Running GToTree
