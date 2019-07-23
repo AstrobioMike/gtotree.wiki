@@ -15,8 +15,6 @@
 
 [GToTree](https://github.com/AstrobioMike/GToTree) is a user-friendly workflow for phylogenomics intended to give more researchers the capability to create phylogenomic trees. The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).
 
-<a href="https://doi.org/10.1093/bioinformatics/btz188" target="_blank">Mike</a>
-
 **For an overview of what this is all about, see the ["What is GToTree?" page](what-is-gtotree%3F)**. Or, to see some practical ways GToTree can be helpful, scan through the [Example usage page](example-usage).
 
 ---
