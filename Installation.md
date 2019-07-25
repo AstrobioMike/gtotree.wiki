@@ -8,43 +8,25 @@ To get conda up and running (which is very quick), you can follow the instructio
 If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
 
 ---
->**NOTE:**
-If you had conda already, be sure the version is at least **`4.5.10`**. Things may fail if it is earlier than that. You can check which version of conda you have with **`conda --version`**, and if you need to update it you can do so with **`conda update conda`**. 
 
----
-<a id="download"></a>
-Once conda is installed or up-to-date (be sure to open a new terminal window), you can download and unpack/decompress GToTree wherever you'd like it to live on your system as follows:
+The following line will create a gtotree environment and install GToTree:
 
 ```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.3.tar.gz -o GToTree-v1.4.3.tar.gz
-tar -xzvf GToTree-v1.4.3.tar.gz
-```
-
-Change into the new GToTree directory and run this shell script to set up the conda environment:
-
-```
-cd GToTree-1.4.3/
-. ./conda-setup.sh
+conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree
 ```
 
 ### DONE!
 
-Now if you run:
+Now you can enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree` (or possibly `source` instead of `conda` depending on your setup. If you enter the environment and run the following:
 
 ```
 gtt-hmms
 ```
 
-It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu.
-
-GToTree comes packaged with full example datafiles and outputs in the `example_run/` and the `ToL_example/` sub-directories as presented [here](example-usage), and you can run a quick test by changing into the `test_data/` sub-directory and running the following:
+It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 2 minutes like so:
 
 ```
-cd test_data/
-
-GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt \
-        -A amino_acid_files.txt -H Universal -m genome_to_id_map.tsv \
-        -p pfam_targets.txt -t -j 4 -o GToTree_test
+gtt-test.sh
 ```
 
 For which the end of the standard output should look like this:
@@ -105,20 +87,9 @@ You can clean out the results from the test run by running:
 gtt-clean-after-test.sh
 ```
 
----
-
-> **NOTE:** You can exit the conda environment with **`source deactivate`**. And you can re-enter it whenever you want to use GToTree with **`source activate gtotree`**.
+GToTree comes packaged with full example datafiles and outputs as outline on the [example-usage page](example-usage) in directories where conda installed it on your system. You can access these while in the "gtotree" conda environment under the `$EXAMPLE_DATA_DIR` variable. E.g. `echo $EXAMPLE_DATA_DIR` or cd `$EXAMPLE_DATA_DIR`.
 
 ---
-
-## Updating to a newer version
-If you installed an earlier version of GToTree following the above conda steps, and would like to update, run the following:
-
-```
-conda env remove --name gtotree --yes
-```
-
-Then remove the directory holding your current version of GToTree, then follow the above instructions again, starting with [downloading](https://github.com/AstrobioMike/GToTree/wiki/Installation#download) the latest version.
 
 ## Installation without conda
 
