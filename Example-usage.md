@@ -166,7 +166,7 @@ GCF_000953855.2
 And our additional target PFam accessions stored in a file, here called "pfam-targets.txt":
 
 ```
-head targets.txt
+head pfam-targets.txt
 ```
 
 ```
