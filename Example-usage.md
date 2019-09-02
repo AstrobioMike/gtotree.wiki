@@ -215,7 +215,7 @@ Run log:
 esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
 
 # running GToTree:
-time GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al -t -j 4 -o ToL -G 0.4
+GToTree -a GToTree_ToL_accessions -H Universal_Hug_et_al -t -j 4 -o ToL -G 0.4
 ```
 > **NOTE:** This took about 60 minutes on my late 2013 MacBook Pro.
 
