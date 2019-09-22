@@ -187,7 +187,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.4.5 (github.com/AstrobioMike/GToTree)
+               GToTree v1.4.7 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
