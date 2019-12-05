@@ -9,7 +9,12 @@ GToTree also comes packaged with [15 single-copy gene sets](https://github.com/A
 
 ---
 
-**See the [conda quickstart](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart) installation page to have things up and running in just one step!**
+**See the [conda quickstart](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart) installation page to have things up and running in just a single step!**
+
+```
+conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree
+```
+
 
 ---
 
