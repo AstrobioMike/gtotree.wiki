@@ -5,7 +5,7 @@ Genome-level evolutionary inference (i.e. phylogenomics) is becoming an increasi
 2. its automation of required between-tool tasks such as filtering hits by gene-length, filtering out genomes with too few hits to the target genes, aligning and trimming all targets individually before concatenating together, and swapping genome labels for something more useful (i.e. lineage info at desired levels rather than just accessions, and/or appending identifiers of characteristics you care about) so we can more easily navigate and explore the final alignment and tree
 3. its scalability – **GToTree can turn 200 genomes into a tree in 5 minutes on a standard laptop, making iterating and changing phylogenomic trees a cinch :)** 
 
-GToTree also comes packaged with [14 newly generated single-copy gene sets](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) suitable for phylogenomic analysis of different major taxa.
+GToTree also comes packaged with [15 single-copy gene sets](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) suitable for phylogenomic analysis of different major taxa.
 
 ---
 
