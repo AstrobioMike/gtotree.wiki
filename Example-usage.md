@@ -235,7 +235,7 @@ Here is an example of one way you might do this with [iqtree](http://www.iqtree.
 
 ```
 iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa \
-       -spp Alteromonas_example/Partitions.txt \
+       -spp Alteromonas_example/run_files/Partitions.txt \
        -m MFP -bb 1000 -nt 4 -pre iqtree_out
 ```
 
