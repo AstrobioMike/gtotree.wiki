@@ -17,7 +17,7 @@ conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree
 
 ### DONE!
 
-Now you can enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree` (or possibly `source` instead of `conda` depending on your setup. If you enter the environment and run the following:
+Now you can enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree` (or possibly `source` instead of `conda` depending on your setup). If you enter the environment and run the following:
 
 ```
 gtt-hmms
