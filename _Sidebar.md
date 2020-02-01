@@ -14,6 +14,7 @@
   * [**Outputs**](user-guide#outputs)
   * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
   * [**Options set for programs run**](user-guide#options-set-for-programs-run)
+  * [**Genome completeness and redundancy estimations**](user-guide#genome-completeness-and-redundancy-estimations)
 * [**SCG-sets**](SCG-sets)
   * [**Code**](SCG-sets#code)
 * [**Things to consider**](things-to-consider)
