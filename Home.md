@@ -44,6 +44,7 @@ conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree
   * [**Outputs**](user-guide#outputs)
   * [**Optional arguments and parameters**](user-guide#optional-arguments-and-parameters)
   * [**Options set for programs run**](user-guide#options-set-for-programs-run)
+  * [**Genome completeness and redundancy estimations**](user-guide#genome-completeness-and-redundancy-estimations)
 * [**Single-copy gene-sets**](scg-sets)
   * [**Code**](scg-sets#code)
 * [**Things to consider**](things-to-consider)
