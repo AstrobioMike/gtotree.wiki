@@ -32,7 +32,7 @@ Here is the general gist of how the new sets were generated, with exact code to 
 
 3) The 8,924 filtered-Pfams were searched against all coding sequences with `hmmsearch` (default settings except for specifying the `--cut_ga` flag to utilize the gathering thresholds stored in the curated Pfam models, and the number of hits to each Pfam were recorded for each genome.
 
-4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon. The Bacterial_and_Archaeal SCG-set includes the PFams that were present in both of their individual sets.
+4) SCG-sets were generated for 1) bacteria, 2) archaea, 3) all phyla with at least 100 genomes, and 4) all proteobacterial classes with at least 100 genomes. For each major taxon (described below), only Pfams with exactly 1 hit in at least 90% of all genomes within that taxon were selected to make up the SCG-set for that taxon.
 
 ## Code
 **Here are presented all of the steps taken to filter the Pfams of release 32.0 and generate the bacterial gene-set.**
