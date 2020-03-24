@@ -188,7 +188,7 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.4.7 (github.com/AstrobioMike/GToTree)
+               GToTree v1.4.12 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -208,8 +208,8 @@ If you run `GToTree` with no arguments you can see the help menu:
 
       2)  [-H <file>] location of the uncompressed HMM file being used, or just the
                       HMM name if you've set the environment variable 'GToTree_HMM_dir'
-                      to the appropriate location (run 'gtt-hmms' by itself to view
-                      the available gene-sets)
+                      to the appropriate location or installed via conda (run 'gtt-hmms'
+                      by itself to view the available gene-sets)
 
     Optional arguments include:
 
@@ -234,7 +234,7 @@ If you run `GToTree` with no arguments you can see the help menu:
                   the labels if using TaxonKit (-t flag specified). E.g., all would be
                   "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
 
-        - [-p <file>] single-column file of additiona PFam targets to search for.
+        - [-p <file>] single-column file of additional PFam targets to search for.
                   Table of hit counts, fasta of hit sequences, and files compatible
                   with the iToL web-based tree-viewer will be generated for each
                   target. See visualization of gene presence/absence example at
@@ -248,19 +248,19 @@ If you run `GToTree` with no arguments you can see the help menu:
                   "FastTree" and "IQ-TREE". As of now, these run with default settings
                   only (and IQ-TREE includes "-mset WAG,LG". To run either with more
                   specific options (and there is a lot of room for variation here), you
-                  can use the output alignment file from GToTree as input.
+                  can use the output alignment file from GToTree as input in them.
 
         - [-c <float>] default: 0.2
                   A float between 0-1 specifying the range about the median of
                   sequences to be retained. For example, if the median length of a
                   set of sequences is 100 AAs, those seqs longer than 120 or shorter
                   than 80 will be filtered out before alignment of that gene set
-
+                  with the default 0.2 setting.
         - [-G <float>] default: 0.5
                   A float between 0-1 specifying the minimum fraction of hits a
                   genome must have of the SCG-set. For example, if there are 100
                   target genes in the HMM profile, and Genome X only has hits to 49
-                  of them, it will be removed from analysis.
+                  of them, it will be removed from analysis with default value 0.5.
 
         - [-n <int> ] default: 2
                   The number of cpus you'd like to use during the HMM search.
