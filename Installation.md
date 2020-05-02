@@ -12,12 +12,18 @@ If you'd like to do things in a non-conda fashion, the dependencies are listed a
 The following line will create a gtotree environment and install GToTree:
 
 ```
-conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree
+conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree python=3.7 
 ```
 
 ### DONE!
 
-Now you can enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree` (or possibly `source` instead of `conda` depending on your setup). If you enter the environment and run the following:
+>**NOTE:** Very kindly, [@JoeVineis](https://twitter.com/JoeVineis) has noted that he had trouble installing GToTree with just the above command. But things did workout when breaking apart the environment build and the installation. So if you run into any snags with the one-line install above, maybe try this way :)  
+>
+> `conda create -y -n gtotree python=3.7`  
+> `conda activate gtotree`  
+> `conda install -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree`
+
+Now you should be able to enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree`. If you enter the environment and run the following:
 
 ```
 gtt-hmms
