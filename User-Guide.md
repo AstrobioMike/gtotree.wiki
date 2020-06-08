@@ -185,6 +185,13 @@ Provide the **`-d`** flag with no arguments if you'd like to keep the temporary 
 
 ---
 
+### Use http instead of ftp
+* **[-P ] default: false**
+
+Provide the **`-P`** flag with no arguments if your system can't utilize ftp, and GToTree will use http to try to download any needed files. 
+
+---
+
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
