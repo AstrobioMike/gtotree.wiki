@@ -6,7 +6,7 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 
 # Examples
 
-1. [***Alteromonas example***](example-usage#alteromonas-example) – have a newly recovered genome of interest and want to identify its nearest relatives and view where it sits in the evolutionary landscape of other available references 
+1. [***Alteromonas example***](example-usage#alteromonas-example) – here we have a newly recovered genome of interest and we want to see where it sits in evolutionary landscape of its nearest relative references 
 2. [**Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain) – it can sometimes be useful to visualize the identification of a gene or trait across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution
 3. [**Tree of Life example**](example-usage#tol-example) – code for 3-domain tree demonstrated in [original paper](https://doi.org/10.1093/bioinformatics/btz188)
 4. [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program) – allowing for more functionality provided by dedicated tree-building programs, specifically mixed-model tree-building 
@@ -17,7 +17,7 @@ The code and files for this example are in the `GToTree/example_run/` sub-direct
 ## The setup
 During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work on this is presented in this paper ([https://www.nature.com/articles/ismej201749](https://www.nature.com/articles/ismej201749)). 
 
-**Here we are going to use GToTree to place this "new" *Alteromonas* MAG into a phylogenomic tree of all the *Alteromonas* genomes available in NCBI's RefSeq database.**
+**Here we are going to use GToTree to generate a de novo phylogenomic tree with this "new" *Alteromonas* MAG and all of the *Alteromonas* genomes available in NCBI's RefSeq database.**
 
 ## Generating inputs
 ### Genomes
