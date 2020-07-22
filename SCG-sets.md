@@ -1,6 +1,6 @@
-There are 15 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 14 of these are newly created as described below that span multiple major taxonomic ranks, and one set is included that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
+There are 15 single copy gene (SCG)-set HMMs included with GToTree spanning multiple taxonomic ranks. 14 of these are newly created as described below, and one set is included that covers all 3 domains (from [Hug et al. 2016](https://www.nature.com/articles/nmicrobiol201648)).
 
-If you followed the [conda quick-start installation instructions](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](https://github.com/AstrobioMike/GToTree/wiki/installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself.
+We can view which HMM files are available by running **`gtt-hmms`** by itself.
 
 Here are the currently available HMM-sets:
 
