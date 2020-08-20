@@ -316,7 +316,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 
 # Genome completeness and redundancy estimations
 
-Estimated **genome completeness** is calculated as the number of target HMM genes identified divided by the total number of target HMM genes searched (* 100 to make it a percentage). So, if 100 single-copy genes (SCGs) were searched, and 95 were found, the estimated completeness would be 95%. 
+Estimated **genome completeness** is calculated as the number of unique target genes identified divided by the total number of target genes searched (* 100 to make it a percentage). So, if 100 single-copy genes (SCGs) were searched, and 95 of those were found at least 1, the estimated completeness would be 95%. 
 
 Estimated **genome redundancy** is calculated as the number of copies greater than 1 that were identified for all target genes divided by the total number of target HMM genes searched (* 100 to make it a percentage). So, if 100 SCGs were searched, and 1 gene was detected in 2 copies, that would be 1 copy over the target: 1 / 100 * 100 = 1% estimated redundancy. If 1 gene was detected in 11 copies, that would be 10 over the target: 10 / 100 * 100 = 10% estimated redundancy. This would come out to the same estimate if 10 individual genes were detected in 2 copies each. This would still be 10 over the target: 10 / 100 * 100 = 10% estimated redundancy. 
 
