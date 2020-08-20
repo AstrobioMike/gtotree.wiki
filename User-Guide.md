@@ -21,7 +21,7 @@ This page serves as the general user guide for GToTree, which may be helpful if 
 ---
 
 # Required Inputs
-The minimum required inputs to GToTree are specifying the genomes you want to incorporate (provided via any combination of NCBI Accessions, GenBank files, and/or fasta files) and specifying which single-copy gene-set to use. 
+The minimum required inputs to GToTree are specifying the genomes you want to incorporate (provided via any combination of NCBI Accessions, GenBank files, and/or nucleotide or amino-acid fasta files) and specifying which single-copy gene-set to use. 
 
 ## Input Genomes
 Input genomes can be specified as any combination of NCBI assembly accessions, GenBank files, and/or fasta files.
@@ -34,12 +34,16 @@ You can specify which NCBI-archived genomes you'd like to incorporate by providi
 * An example input accessions file can be found in the GToTree sub-directory here: `GToTree/test_data/ncbi_accessions.txt`.
 
 ### GenBank files
-To specify which GenBank files to include, you need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) to each of the GenBank files you'd like incorporated. This is passed to the **`-g`** argument. 
+To specify which GenBank files to include, you need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/unix/basics#absolute-vs-relative-path)) to each of the GenBank files you'd like incorporated. This is passed to the **`-g`** argument. 
 * An example file can be found in the GToTree sub-directory here: `GToTree/test_data/genbank_files.txt`.
 
 ### Fasta files
-Fasta files are provided similarly to the GenBank files, but passed to the **`-f`** argument. You need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/bash/basics#absolute-vs-relative-path)) to each of the fasta files you'd like incorporated. 
+Nucleotide fasta files are provided similarly to the GenBank files, but passed to the **`-f`** argument. You need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/unix/basics#absolute-vs-relative-path)) to each of the fasta files you'd like incorporated. 
 * An example file can be found in the GToTree sub-directory here: `GToTree/test_data/fasta_files.txt`.
+
+### Amino-acid files
+Amino-acid files can be provided similarly to nucleotide fasta files, but passed to the **`-A`** argument. You need to provide a single-column file that holds the file names (or [paths](https://astrobiomike.github.io/unix/basics#absolute-vs-relative-path)) to each of the amino-acid fasta files you'd like incorporated. 
+* An example file can be found in the GToTree sub-directory here: `GToTree/test_data/amino_acid_files.txt`.
 
 ## Specifying which single-copy gene-set to use
 GToTree also needs to know which SCG-set to use – passed with the **`-H`** flag. There are 14 provided with the program that are stored in the `hmm_sets` sub-directory (discussed in some more detail [here](https://github.com/AstrobioMike/GToTree/wiki/scg-sets)). If you followed the [conda quick-start installation instructions](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart), or set up the appropriate environment variable yourself as detailed [here](https://github.com/AstrobioMike/GToTree/wiki/installation#add-path-to-included-hmm-files), you can view which HMM files are available by running **`gtt-hmms`** by itself (and you don't need to specify the full path to the HMM file, just the name as printed by `gtt-hmms`, e.g. `-H Bacterial.hmm`).
@@ -66,7 +70,7 @@ Each GToTree run creates an output directory to hold all of the output files. Th
   * A partitions file compatible with treeing programs capable of using different models for each gene. See, for example, [iqtree's info here](http://www.iqtree.org/doc/Advanced-Tutorial).
 
 #### Genomes summary info
-* **All_genomes_summary_info.tsv**
+* **Genomes_summary_info.tsv**
   * A tab-delimited table of summary information for each genome including the following columns:  
 
 |Column|Name|Contents|
@@ -74,19 +78,19 @@ Each GToTree run creates an output directory to hold all of the output files. Th
 | 1 | assembly_id | the input assembly ID (either the accession or base file name depending on input source) |
 | 2 | label | the label assigned to the genome in the output tree file |
 | 3 | taxid | the NCBI taxid if genome was provided by NCBI accession or GenBank with taxid information |
-| 4 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
-| 5 | perc_comp | estimated percent completion based on the target HMMs |
-| 6 | perc_redund | estimated percent redundancy based on the target HMMs |
-| 7 | in_final_tree | Yes or No, did this genome end up in the final tree |
-| 8 | num_genes_contributed_to_alignmend | the total number of genes from this genome that contributed to the final alignment |
-| 9-15 | lineage info | domain, phylum, class, order, family, genus, specific_name (if taxid info available and [TaxonKit](https://bioinf.shenwei.me/taxonkit/) was specified) 
+| 4 | num_SCG_hits | number of gene hits to the target HMMs |
+| 5 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
+| 6 | perc_comp | estimated percent completion based on the target HMMs |
+| 7 | perc_redund | estimated percent redundancy based on the target HMMs |
+| 8 | num_SCG_hits_after_len_filt | number of gene hits to the target HMMs following length filtering |
+| 9 | in_final_tree | Yes or No, did this genome end up in the final tree |
 
 #### SCG-hit counts per genome
 * **All_genomes_SCG_hit_counts.tsv**
   * A tab-delimited file where the first column holds each genome ID, and the rest of the columns hold counts for how many hits there were to each target gene for each genome. 
 
 ### Report output files
-Report files will only be written if they are needed. For instance if a genome is dropped from analysis due to having too few hits to the target genes, the file "Genomes_removed_for_too_few_hits.tsv" will be created. But if no genomes were removed for this reason, the file will not be generated. So you should not expect to find all of these files after any particular run. 
+Report files will only be written if they are needed. For instance if a genome is dropped from analysis due to having too few hits to the target genes, the file "Genomes_removed_for_too_few_hits.tsv" will be created. But if no genomes were removed for this reason, the file will not be generated. So you should not expect to find all of these files after any particular run. These will be included in the output sub-directory `run_files/`.
 
 **Redundant_input_accessions.txt**
   * If there were duplicate accessions in the input NCBI accessions file, they will be reported here. 
@@ -129,10 +133,17 @@ Either or both of these can be done by providing a mapping file to the **`-m`** 
 
 ---
 
-### Specify to add lineage info to genome labels
+### Specify to add NCBI lineage info to genome labels
 * **[-t ] default: false**
 
 By setting the **`-t`** flag, GToTree will: get strain information if it is available for those provided by NCBI accession; get the NCBI taxids for any genomes that possess them (either from the NCBI accessions provided or if they are present in any GenBank files provided) and use TaxonKit to convert them into lineage information; and add this information to the genome labels – making the output tree much more useful than just a collection of odd identifiers. Which specific taxonomic ranks get added can be specified with the **`-L`** argument.
+
+---
+
+### Specify to add [GTDB](https://gtdb.ecogenomic.org/) lineage info to genome labels
+* **[-x ] default: false**
+
+By setting the **`-x`** flag, GToTree will add GTDB taxonomy information to the labels that appear in the final alignment and in the tree. Which specific taxonomic ranks get added can be specified with the **`-L`** argument. If the **`-x`** flag and the **`-t`** flag are both specified, GTDB lineage info will take precedence over NCBI lineage info when possible, and if a given accession isn't present in GTDB, the NCBI lineage info will be used.
 
 ---
 
@@ -195,7 +206,7 @@ Provide the **`-P`** flag with no arguments if your system can't utilize ftp, an
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.4.12 (github.com/AstrobioMike/GToTree)
+               GToTree v1.5.01 (github.com/AstrobioMike/GToTree)
 
 
  --------------------------------  HELP INFO  ---------------------------------
@@ -235,6 +246,13 @@ If you run `GToTree` with no arguments you can see the help menu:
         - [-t ] default: false
                   Provide this flag with no arguments if you'd like to add lineage
                   info to the sequence headers for any genomes with NCBI taxids.
+
+        - [-x ] default: false
+                  Provide this flag with no arguments if you'd like to add GTDB lineage
+                  info to the sequence headers for any genomes represented in GTDB.
+                  Can be utilized with '-t' flag also, in that case GToTree will use
+                  GTDB lineage info where possible, and use NCBI lineage info if accession
+                  isn't represented in GTDB.
 
         - [-L <str>] default: Domain,Phylum,Class,Species,Strain
                   A comma-separated list of the taxonomic ranks you'd like added to
@@ -287,6 +305,10 @@ If you run `GToTree` with no arguments you can see the help menu:
         - [-d ] default: false
                   Provide this flag with no arguments if you'd like to keep the
                   temporary directory. (mostly useful for debugging)
+
+        - [-P ] default: false
+                  Provide this flag with no arguments if your system can't use ftp,
+                  and you'd like to try using http.
 
     Example usage:
 
