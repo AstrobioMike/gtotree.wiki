@@ -25,7 +25,7 @@ The inputs will be: 1) the fasta file of our "new" MAG; 2) a list of accessions 
 
 **1)** We can download the MAG fasta file from NCBI and decompress it like such:
 
-```
+```bash
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCA/002/271/865/GCA_002271865.1_ASM227186v1/GCA_002271865.1_ASM227186v1_genomic.fna.gz | gunzip - > GCA_002271865.1.fa
 ```
 
@@ -38,7 +38,7 @@ Clicking create file will download these as "assembly_result.txt". Here we are u
 
 In our case here, we can take just the RefSeq accessions with the following:
 
-```
+```bash
 tail -n +2 assembly_result.txt | cut -f 3 > alteromonas_refseq_accessions.txt
 ```
 
@@ -51,7 +51,7 @@ If you're unfamiliar with this line of code, and want to get to know working at 
 
 **3)** And to have an outgroup to root the tree with, and to incorporate a GenBank file which GToTree can handle as input as well, we'll take an alphaproteobacterium:
 
-```
+```bash
 curl ftp://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/011/365/GCF_000011365.1_ASM1136v1/GCF_000011365.1_ASM1136v1_genomic.gbff.gz | gunzip - > GCF_000011365.1.gbff
 ```
 ### Mapping file for labeling specific genomes
@@ -59,7 +59,7 @@ Often it is helpful to have specific labels for specific genomes in a tree. In t
 
 To do that we just need to provide a 2-column, tab-delimited file that has the initial genome ID in the first column (this will be either the NCBI accession or the file name (depending on how the genome was provided). Here's how ours looks in this case:
 
-```
+```bash
 cat genome_to_id_map.tsv
 ```
 ```
@@ -74,7 +74,7 @@ GCF_000011365.1.gbff	GCF_000011365.1_Alpha_Outgroup
 ## Running GToTree
 The accessions file can be provided as-is, but to tell GToTree which fasta and genbank files to work on, we need to put their names (or [paths](https://astrobiomike.github.io/unix/getting-started#the-unix-file-system-structure)) into files. In the case here, this will get the job done:
 
-```
+```bash
 ls *.fa > fasta_files.txt
 ls *.gbff > genbank_files.txt
 ```
@@ -85,7 +85,7 @@ We can check which [single-copy gene HMM profiles](https://github.com/AstrobioMi
 
 > **Note:** If you're not familiar with seeing things like the codeblock just below, you can ignore the backslashes (`\`) in here. They are only there to ["escape"](https://en.wikipedia.org/wiki/Backslash) the return characters so this can all be seen at once (instead of one long line you'd have to scroll), and so it can be copy-and-pasted if wanted 😊
 
-```
+```bash
 GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt \
         -f fasta_files.txt -H Gammaproteobacteria \
         -t -L Species,Strain -m genome_to_id_map.tsv -j 4 \
@@ -145,14 +145,14 @@ When performed on 3-June-2019, this returned 5,550 genomes.
 ## Specifying additional target PFams
 For this example we're just looking for the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). Here's just throwing them into a file:
 
-```
+```bash
 echo "PF00238.19\nPF05400.13" > pfam-targets.txt
 ```
 
 ## Running GToTree
 With our NCBI assembly accessions stored in the file "accessions.txt":
 
-```
+```bash
 head accessions.txt
 ```
 
@@ -173,7 +173,7 @@ GCF_000953855.2
 
 And our additional target PFam accessions stored in a file, here called "pfam-targets.txt":
 
-```
+```bash
 head pfam-targets.txt
 ```
 
@@ -184,7 +184,7 @@ PF05400.13
 
 We're all set to run GToTree:
 
-```
+```bash
 GToTree -a accessions.txt -H Universal -p pfam-targets.txt -t -j 50 -o FliT_bacterial_tree
 ```
 
@@ -218,7 +218,7 @@ The code and files for this example are in the `GToTree/ToL_example/` sub-direct
 
 Run log:
 
-```
+```bash
 # getting accessions for all refseq, complete, representative genomes (search originally performed on 20-Dec-2018)
 esearch -query '"latest refseq"[filter] AND "complete genome"[filter] AND "representative genome"[filter] AND all[filter] NOT anomalous[filter]' -db assembly | esummary | xtract -pattern DocumentSummary -def "NA" -element AssemblyAccession > GToTree_ToL_accessions
 
@@ -241,7 +241,7 @@ Some tree-building programs allow for the incorporation of mixed models – mean
 
 Here is an example of one way you might do this with [iqtree](http://www.iqtree.org/) using the alignment and partitions outputs from the [*Alteromonas* example above](https://github.com/AstrobioMike/GToTree/wiki/example-usage#alteromonas-example). 
 
-```
+```bash
 iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa \
        -spp Alteromonas_example/run_files/Partitions.txt \
        -m MFP -bb 1000 -nt 4 -pre iqtree_out
