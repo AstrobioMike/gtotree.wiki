@@ -7,9 +7,10 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 # Examples
 
 1. [***Alteromonas example***](example-usage#alteromonas-example) – here we have a newly recovered genome of interest and we want to see where it sits in evolutionary landscape of its nearest relative references 
-2. [**Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain) – it can sometimes be useful to visualize the identification of a gene or trait across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution
-3. [**Tree of Life example**](example-usage#tol-example) – code for 3-domain tree demonstrated in [original paper](https://doi.org/10.1093/bioinformatics/btz188)
-4. [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program) – allowing for more functionality provided by dedicated tree-building programs, specifically mixed-model tree-building 
+2. [**Using GToTree with the Genome Taxonomy Database (GTDB)**]() – coming soon, but the helper program is available as of v1.5.10 `gtt-get-accessions-from-GTDB` 🙂
+3. [**Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain) – it can sometimes be useful to visualize the identification of a gene or trait across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution
+4. [**Tree of Life example**](example-usage#tol-example) – code for 3-domain tree demonstrated in [original paper](https://doi.org/10.1093/bioinformatics/btz188)
+5. [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program) – allowing for more functionality provided by dedicated tree-building programs, specifically mixed-model tree-building 
 
 # *Alteromonas* example
 The code and files for this example are in the `GToTree/example_run/` sub-directory.
