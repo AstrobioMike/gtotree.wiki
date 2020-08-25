@@ -77,13 +77,16 @@ Each GToTree run creates an output directory to hold all of the output files. Th
 |:-----:|:---:|---|
 | 1 | assembly_id | the input assembly ID (either the accession or base file name depending on input source) |
 | 2 | label | the label assigned to the genome in the output tree file |
-| 3 | taxid | the NCBI taxid if genome was provided by NCBI accession or GenBank with taxid information |
-| 4 | num_SCG_hits | number of gene hits to the target HMMs |
-| 5 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
-| 6 | perc_comp | estimated percent completion based on the target HMMs |
-| 7 | perc_redund | estimated percent redundancy based on the target HMMs |
-| 8 | num_SCG_hits_after_len_filt | number of gene hits to the target HMMs following length filtering |
-| 9 | in_final_tree | Yes or No, did this genome end up in the final tree |
+| 3 | label_source | where the label came from |
+| 4 | taxid | the NCBI taxid if genome was provided by NCBI accession or GenBank with taxid information |
+| 5 | num_SCG_hits | number of gene hits to the target HMMs |
+| 6 | uniq_SCG_hits | number of unique gene hits to the target HMMs |
+| 7 | perc_comp | estimated percent completion based on the target HMMs |
+| 8 | perc_redund | estimated percent redundancy based on the target HMMs |
+| 9 | num_SCG_hits_after_len_filt | number of gene hits to the target HMMs following length filtering |
+| 10 | in_final_tree | Yes or No, did this genome end up in the final tree |
+
+> Depending on if taxonomy info is added or not, there may be additional columns with taxonomic info.
 
 #### SCG-hit counts per genome
 * **All_genomes_SCG_hit_counts.tsv**
@@ -141,16 +144,16 @@ By setting the **`-t`** flag, GToTree will: get strain information if it is avai
 ---
 
 ### Specify to add [GTDB](https://gtdb.ecogenomic.org/) lineage info to genome labels
-* **[-x ] default: false**
+* **[-D ] default: false**
 
-By setting the **`-x`** flag, GToTree will add GTDB taxonomy information to the labels that appear in the final alignment and in the tree. Which specific taxonomic ranks get added can be specified with the **`-L`** argument. If the **`-x`** flag and the **`-t`** flag are both specified, GTDB lineage info will take precedence over NCBI lineage info when possible, and if a given accession isn't present in GTDB, the NCBI lineage info will be used.
+By setting the **`-D`** flag, GToTree will add GTDB taxonomy information to the labels that appear in the final alignment and in the tree. Which specific taxonomic ranks get added can be specified with the **`-L`** argument. If the **`-D`** flag and the **`-t`** flag are both specified, GTDB taxonomy info will take precedence over NCBI taxonomy info when possible, and if a given accession isn't present in GTDB, the NCBI lineage info will be used (and "_NCBI" will be appended to it).
 
 ---
 
 ### Specify which taxonomic ranks to add to genome labels
 * **[-L <str>] default: Domain,Phylum,Class,Species,Strain**
 
-Provide the **`-t`** flag with no arguments in order to add lineage info to the genome labels. By default this will add Domain, Phylum, Class, Species, and strain info, where available. This may be suitable when making a tree across multiple domains, but may be unnecessarily cumbersome when just making a tree of one genus, for instance like shown here in the [Alteromonas example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#running-gtotree). You can specify which ranks you'd like added to the labels with the **`-L`** argument as a comma-separated list. For instance, to add all would look like this: `-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain`.
+Provide the **`-t`** flag with no arguments in order to add lineage info to the genome labels. By default this will add Domain, Phylum, Class, Species, and strain info, where available. This may be suitable when making a tree across multiple domains, but may be unnecessarily cumbersome when just making a tree of one genus, for instance like shown here in the [*Alteromonas* example](https://github.com/AstrobioMike/GToTree/wiki/example-usage#running-gtotree). You can specify which ranks you'd like added to the labels with the **`-L`** argument as a comma-separated list. For instance, to add all would look like this: `-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain`.
 
 ---
 
@@ -206,16 +209,18 @@ Provide the **`-P`** flag with no arguments if your system can't utilize ftp, an
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-               GToTree v1.5.01 (github.com/AstrobioMike/GToTree)
+                                  GToTree v1.5.22
+                         (github.com/AstrobioMike/GToTree)
 
 
- --------------------------------  HELP INFO  ---------------------------------
+ ----------------------------------  HELP INFO  ----------------------------------
 
   This program takes input genomes from various sources and ultimately produces
   a phylogenomic tree. You can find detailed usage information at:
                                   github.com/AstrobioMike/GToTree/wiki
 
-    Required inputs include:
+
+ -------------------------------  REQUIRED INPUTS  -------------------------------
 
       1) Input genomes in one or any combination of the following formats:
         - [-a <file>] single-column file of NCBI assembly accessions
@@ -229,10 +234,17 @@ If you run `GToTree` with no arguments you can see the help menu:
                       to the appropriate location or installed via conda (run 'gtt-hmms'
                       by itself to view the available gene-sets)
 
-    Optional arguments include:
+
+ -------------------------------  OPTIONAL INPUTS  -------------------------------
+
+
+      Output directory specification:
 
         - [-o <str>] default: GToTree_output
                   Specify the desired output directory.
+
+
+      User-specified modification of genome labels:
 
         - [-m <file>] specify desired genome labels
                   A two- or three-column tab-delimited file where column 1 holds either
@@ -243,37 +255,35 @@ If you run `GToTree` with no arguments you can see the help menu:
                   on some characteristic). Columns 2 or 3 can be empty, and the file does
                   not need to include all input genomes.
 
-        - [-t ] default: false
-                  Provide this flag with no arguments if you'd like to add lineage
-                  info to the sequence headers for any genomes with NCBI taxids.
 
-        - [-x ] default: false
-                  Provide this flag with no arguments if you'd like to add GTDB lineage
-                  info to the sequence headers for any genomes represented in GTDB.
-                  Can be utilized with '-t' flag also, in that case GToTree will use
-                  GTDB lineage info where possible, and use NCBI lineage info if accession
-                  isn't represented in GTDB.
+      Options for adding taxonomy information:
+
+        - [-t ] default: false
+                  Provide this flag with no arguments if you'd like to add NCBI taxonomy
+                  info to the sequence headers for any genomes with NCBI taxids. This will
+                  will largely be effective for input genomes provided as NCBI accessions
+                  (provided to the `-a` argument), but any input GenBank files will also
+                  be searched for an NCBI taxid. See `-L` argument for specifying desired
+                  ranks.
+
+        - [-D ] default: false
+                  Provide this flag with no arguments if you'd like to add taxonomy from the
+                  Genome Taxonomy Database (GTDB; gtdb.ecogenomic.org). This will only be
+                  effective for input genomes provided as NCBI accessions (provided to the
+                  `-a` argument). This can be used in combination with the `-t` flag, in
+                  which case any input accessions not represented in the GTDB will have NCBI
+                  taxonomic infomation added (with '_NCBI' appended). See `-L` argument for
+                  specifying desired ranks, and see helper script `gtt-get-accessions-from-GTDB`
+                  for help getting input accessions based on GTDB taxonomy searches.
 
         - [-L <str>] default: Domain,Phylum,Class,Species,Strain
                   A comma-separated list of the taxonomic ranks you'd like added to
-                  the labels if using TaxonKit (-t flag specified). E.g., all would be
-                  "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
+                  the labels if adding taxonomic information. E.g., all would be
+                  "-L Domain,Phylum,Class,Order,Family,Genus,Species". Note that
+                  strain-level information is available through NCBI, but not GTDB.
 
-        - [-p <file>] single-column file of additional PFam targets to search for.
-                  Table of hit counts, fasta of hit sequences, and files compatible
-                  with the iToL web-based tree-viewer will be generated for each
-                  target. See visualization of gene presence/absence example at
-                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
 
-        - [-N] default: false
-                  No tree. Generate alignment only.
-
-        - [-T <str>] default: FastTree
-                  Which program to use for tree generation. Currently supported are
-                  "FastTree" and "IQ-TREE". As of now, these run with default settings
-                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
-                  specific options (and there is a lot of room for variation here), you
-                  can use the output alignment file from GToTree as input in them.
+      Filtering settings:
 
         - [-c <float>] default: 0.2
                   A float between 0-1 specifying the range about the median of
@@ -281,18 +291,12 @@ If you run `GToTree` with no arguments you can see the help menu:
                   set of sequences is 100 AAs, those seqs longer than 120 or shorter
                   than 80 will be filtered out before alignment of that gene set
                   with the default 0.2 setting.
+
         - [-G <float>] default: 0.5
                   A float between 0-1 specifying the minimum fraction of hits a
                   genome must have of the SCG-set. For example, if there are 100
                   target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis with default value 0.5.
-
-        - [-n <int> ] default: 2
-                  The number of cpus you'd like to use during the HMM search.
-
-        - [-j <int> ] default: 1
-                  The number of jobs you'd like to run in parallel during steps
-                  that are parallelizable.
 
         - [-B ] default: false
                   Provide this flag with no arguments if you'd like to run GToTree
@@ -302,20 +306,61 @@ If you run `GToTree` with no arguments you can see the help menu:
                   GToTree will use the best hit. See here for more discussion:
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
-        - [-d ] default: false
-                  Provide this flag with no arguments if you'd like to keep the
-                  temporary directory. (mostly useful for debugging)
 
+      Additional PFam searching:
+
+        - [-p <file>] single-column file of additional PFam targets to search for.
+                  Table of hit counts, fasta of hit sequences, and files compatible
+                  with the iToL web-based tree-viewer will be generated for each
+                  target. See visualization of gene presence/absence example at
+                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
+
+
+      General run settings:
+
+        - [-N ] default: false
+                  No tree. Generate alignment only.
+
+        - [-T <str>] default: FastTree
+                  Which program to use for tree generation. Currently supported are
+                  "FastTree" and "IQ-TREE". As of now, these run with default settings
+                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
+                  specific options (and there is a lot of room for variation here), you
+                  can use the output alignment file from GToTree (and partitions file if
+                  wanted for mixed-model specification) as input into a dedicated treeing
+                  program.
+
+        - [-n <int> ] default: 2
+                  The number of cpus you'd like to use during the HMM search. (Given
+                  these are individual small searches on single genomes, 2 is probably
+                  always sufficient.)
+
+        - [-j <int> ] default: 1
+                  The number of jobs you'd like to run in parallel during steps
+                  that are parallelizable. This includes things like downloading input
+                  accession genomes and running parallel alignments, but not the tree step.
+                  Note that I've occassionally noticed NCBI not being happy with over ~50
+                  downloads being attempted concurrently. So if using a `-j` setting around
+                  there or higher, and GToTree is saying a lot of input accessions were not
+                  successfully downloaded, consider trying with fewer.
         - [-P ] default: false
                   Provide this flag with no arguments if your system can't use ftp,
                   and you'd like to try using http.
 
-    Example usage:
+        - [-d ] default: false
+                  Provide this flag with no arguments if you'd like to keep the
+                  temporary directory. (Mostly useful for debugging.)
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -t -j 4
+
+ --------------------------------  EXAMPLE USAGE  --------------------------------
+
+	GToTree -a ncbi_accessions.txt -f fasta_files.txt -H Bacteria -D -j 4
 ```
 
 # Options set for programs run
+> **NOTE**  
+> In order to give conda more freedom in managing its environments, specific versions have been removed from the conda installation. If you installed with conda, and want to know the specific versions, you can check in the environment with `conda list`. 
+
 ## prodigal v2.6.3
 [Prodigal](https://github.com/hyattpd/Prodigal) is run with default settings other than setting the `-c` flag, which means only include complete genes.
 
