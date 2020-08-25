@@ -1,18 +1,16 @@
 [GToTree](https://github.com/AstrobioMike/GToTree/wiki) runs in a Unix-like command-line environment. It is tested most extensively in the *bash* shell, but is written to be as [POSIX](https://en.wikipedia.org/wiki/POSIX)-compliant as possible in hopes to run smoothly on as many unix variants as possible. 
 
 ## Conda quickstart!
-If you don't already have the glorious package manager [conda](https://conda.io/docs/), I **highly** recommend you get it. This really isn't the venue to go into why it's helpful, plus [this article](https://medium.freecodecamp.org/why-you-need-python-environments-and-how-to-manage-them-with-conda-85f155f4353c) covers things pretty nicely if you want to read up on it. 
+If you don't already have the glorious package manager [conda](https://conda.io/docs/), I **highly** recommend you get it. This really isn't the venue to go into why it's so helpful, but it really is, I promise 🙂 
 
-To get conda up and running (which is very quick), you can follow the instructions to install miniconda (a light-weight version) for your appropriate system starting from [here](https://conda.io/en/latest/miniconda.html). I recommend going with a python 3.X version, though it won't matter for GToTree if you want a 2.X python. And more than likely you want a 64-bit version.
-
-If you'd like to do things in a non-conda fashion, the dependencies are listed and linked below, but if you're not really comfortable with doing stuff at the command line yet, then conda is **definitely** the way to go and is worth installing :)
+To get conda up and running (which is very quick), you can follow the instructions to install miniconda (a light-weight version) for your appropriate system starting from [here](https://conda.io/en/latest/miniconda.html). You will want a python 3.X version, and more than likely a 64-bit version. And if you'd like to learn more about conda sometime, I have [an introduction page here](https://astrobiomike.github.io/unix/conda-intro) 🙂 
 
 ---
 
-The following line will create a gtotree environment and install GToTree:
+The following line will create a gtotree conda environment and install GToTree:
 
 ```
-conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree python=3.7 
+conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
 ```
 
 ### DONE!
@@ -29,7 +27,7 @@ Now you should be able to enter and exit the environment with `conda activate gt
 gtt-hmms
 ```
 
-It should print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 2 minutes like so:
+It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 2 minutes like so:
 
 ```
 gtt-test.sh
@@ -50,7 +48,7 @@ For which the end of the standard output should look like this:
     Alignment written to:
         GToTree_test/Aligned_SCGs_mod_names.faa
 
-    Summary file with comp./redund. estimates written to:
+    Main genomes summary table with comp./redund. estimates written to:
         GToTree_test/Genomes_summary_info.tsv
 
     Summary table with hits per target gene per genome written to:
@@ -62,16 +60,17 @@ For which the end of the standard output should look like this:
     Partitions (for downstream use with mixed-model treeing) written to:
         GToTree_test/run_files/Partitions.txt
 
-________________________________________________________________________________
+ _______________________________________________________________________________
 
   Notes:
 
-    1 accession(s) not successfully found at NCBI.
-    1 genome(s) removed due to having too few hits to the targeted SCGs.
-    1 genbank file(s) had no identified coding sequences.
+        1 accession(s) not successfully found at NCBI.
+        1 genome(s) removed due to having too few hits to the targeted SCGs.
 
-        Reported in "GToTree_test/run_files/".
-________________________________________________________________________________
+    Reported along with additional informative run files in:
+        GToTree_test/run_files/
+
+ _______________________________________________________________________________
 
     Log file written to:
         GToTree_test/gtotree-runlog.txt
@@ -79,9 +78,11 @@ ________________________________________________________________________________
     Programs used and their citations have been written to:
         GToTree_test/citations.txt
 
-                                         Total process runtime: 0 hours and 2 minutes.
+
+                                         Total process runtime: 0 hours and 1 minutes.
 ```
-And if you took that output tree file "GToTree_test.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "additional_pfam_search_results/PF05400.13-iToL.txt" file, it would look something like this:
+
+And if you took that output tree file "GToTree_test.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "additional_pfam_search_results/PF05400.13-iToL.txt" file, it would look something like this (though with some different labels now, as I haven't updated this image):
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
@@ -135,16 +136,18 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-               GToTree v1.4.12 (github.com/AstrobioMike/GToTree)
+                                  GToTree v1.5.22
+                         (github.com/AstrobioMike/GToTree)
 
 
- --------------------------------  HELP INFO  ---------------------------------
+ ----------------------------------  HELP INFO  ----------------------------------
 
   This program takes input genomes from various sources and ultimately produces
   a phylogenomic tree. You can find detailed usage information at:
                                   github.com/AstrobioMike/GToTree/wiki
 
-    Required inputs include:
+
+ -------------------------------  REQUIRED INPUTS  -------------------------------
 
       1) Input genomes in one or any combination of the following formats:
         - [-a <file>] single-column file of NCBI assembly accessions
@@ -158,10 +161,17 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                       to the appropriate location or installed via conda (run 'gtt-hmms'
                       by itself to view the available gene-sets)
 
-    Optional arguments include:
+
+ -------------------------------  OPTIONAL INPUTS  -------------------------------
+
+
+      Output directory specification:
 
         - [-o <str>] default: GToTree_output
                   Specify the desired output directory.
+
+
+      User-specified modification of genome labels:
 
         - [-m <file>] specify desired genome labels
                   A two- or three-column tab-delimited file where column 1 holds either
@@ -172,30 +182,35 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   on some characteristic). Columns 2 or 3 can be empty, and the file does
                   not need to include all input genomes.
 
+
+      Options for adding taxonomy information:
+
         - [-t ] default: false
-                  Provide this flag with no arguments if you'd like to add lineage
-                  info to the sequence headers for any genomes with NCBI taxids.
+                  Provide this flag with no arguments if you'd like to add NCBI taxonomy
+                  info to the sequence headers for any genomes with NCBI taxids. This will
+                  will largely be effective for input genomes provided as NCBI accessions
+                  (provided to the `-a` argument), but any input GenBank files will also
+                  be searched for an NCBI taxid. See `-L` argument for specifying desired
+                  ranks.
+
+        - [-D ] default: false
+                  Provide this flag with no arguments if you'd like to add taxonomy from the
+                  Genome Taxonomy Database (GTDB; gtdb.ecogenomic.org). This will only be
+                  effective for input genomes provided as NCBI accessions (provided to the
+                  `-a` argument). This can be used in combination with the `-t` flag, in
+                  which case any input accessions not represented in the GTDB will have NCBI
+                  taxonomic infomation added (with '_NCBI' appended). See `-L` argument for
+                  specifying desired ranks, and see helper script `gtt-get-accessions-from-GTDB`
+                  for help getting input accessions based on GTDB taxonomy searches.
 
         - [-L <str>] default: Domain,Phylum,Class,Species,Strain
                   A comma-separated list of the taxonomic ranks you'd like added to
-                  the labels if using TaxonKit (-t flag specified). E.g., all would be
-                  "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain"
+                  the labels if adding taxonomic information. E.g., all would be
+                  "-L Domain,Phylum,Class,Order,Family,Genus,Species". Note that
+                  strain-level information is available through NCBI, but not GTDB.
 
-        - [-p <file>] single-column file of additional PFam targets to search for.
-                  Table of hit counts, fasta of hit sequences, and files compatible
-                  with the iToL web-based tree-viewer will be generated for each
-                  target. See visualization of gene presence/absence example at
-                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
 
-        - [-N] default: false
-                  No tree. Generate alignment only.
-
-        - [-T <str>] default: FastTree
-                  Which program to use for tree generation. Currently supported are
-                  "FastTree" and "IQ-TREE". As of now, these run with default settings
-                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
-                  specific options (and there is a lot of room for variation here), you
-                  can use the output alignment file from GToTree as input in them.
+      Filtering settings:
 
         - [-c <float>] default: 0.2
                   A float between 0-1 specifying the range about the median of
@@ -203,18 +218,12 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   set of sequences is 100 AAs, those seqs longer than 120 or shorter
                   than 80 will be filtered out before alignment of that gene set
                   with the default 0.2 setting.
+
         - [-G <float>] default: 0.5
                   A float between 0-1 specifying the minimum fraction of hits a
                   genome must have of the SCG-set. For example, if there are 100
                   target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis with default value 0.5.
-
-        - [-n <int> ] default: 2
-                  The number of cpus you'd like to use during the HMM search.
-
-        - [-j <int> ] default: 1
-                  The number of jobs you'd like to run in parallel during steps
-                  that are parallelizable.
 
         - [-B ] default: false
                   Provide this flag with no arguments if you'd like to run GToTree
@@ -224,13 +233,55 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   GToTree will use the best hit. See here for more discussion:
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
+
+      Additional PFam searching:
+
+        - [-p <file>] single-column file of additional PFam targets to search for.
+                  Table of hit counts, fasta of hit sequences, and files compatible
+                  with the iToL web-based tree-viewer will be generated for each
+                  target. See visualization of gene presence/absence example at
+                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
+
+
+      General run settings:
+
+        - [-N ] default: false
+                  No tree. Generate alignment only.
+
+        - [-T <str>] default: FastTree
+                  Which program to use for tree generation. Currently supported are
+                  "FastTree" and "IQ-TREE". As of now, these run with default settings
+                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
+                  specific options (and there is a lot of room for variation here), you
+                  can use the output alignment file from GToTree (and partitions file if
+                  wanted for mixed-model specification) as input into a dedicated treeing
+                  program.
+
+        - [-n <int> ] default: 2
+                  The number of cpus you'd like to use during the HMM search. (Given
+                  these are individual small searches on single genomes, 2 is probably
+                  always sufficient.)
+
+        - [-j <int> ] default: 1
+                  The number of jobs you'd like to run in parallel during steps
+                  that are parallelizable. This includes things like downloading input
+                  accession genomes and running parallel alignments, but not the tree step.
+                  Note that I've occassionally noticed NCBI not being happy with over ~50
+                  downloads being attempted concurrently. So if using a `-j` setting around
+                  there or higher, and GToTree is saying a lot of input accessions were not
+                  successfully downloaded, consider trying with fewer.
+        - [-P ] default: false
+                  Provide this flag with no arguments if your system can't use ftp,
+                  and you'd like to try using http.
+
         - [-d ] default: false
                   Provide this flag with no arguments if you'd like to keep the
-                  temporary directory. (mostly useful for debugging)
+                  temporary directory. (Mostly useful for debugging.)
 
-    Example usage:
 
-	 GToTree -a ncbi_accessions.txt -g genbank_files.txt -f fasta_files.txt -H Bacteria -t -j 4
+ --------------------------------  EXAMPLE USAGE  --------------------------------
+
+	GToTree -a ncbi_accessions.txt -f fasta_files.txt -H Bacteria -D -j 4
 ```
 
 ## Installing dependencies without conda
