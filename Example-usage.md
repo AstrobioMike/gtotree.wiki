@@ -9,14 +9,14 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 1. [***Alteromonas example***](example-usage#alteromonas-example) – here we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape with its closest known relatives 
 2. [**Using GToTree with the Genome Taxonomy Database (GTDB)**]() – coming soon, but GTDB taxonomy info can be added by providing the `-D` flag, and a helper program is available as of v1.5.10 for searching the GTDB by taxonomy to grab input accessions for GToTree (see `gtt-get-accessions-from-GTDB -h`) 🙂
 3. [**Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain) – it can sometimes be useful to visualize the presence/absence of a gene or trait across a clade of interest or entire domain, as this may reveal interesting patterns about its evolutionary distribution
-4. [**Tree of Life example**](example-usage#tol-example) – code for 3-domain tree demonstrated in [original paper](https://doi.org/10.1093/bioinformatics/btz188)
+4. [**Tree of Life example**](example-usage#tol-example) – code for generating the 3-domain tree demonstrated in the [original GToTree paper](https://doi.org/10.1093/bioinformatics/btz188)
 5. [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program) – allowing for more functionality provided by dedicated tree-building programs, specifically mixed-model tree-building 
 
 # *Alteromonas* example
 The code and files for this example are in the `GToTree/example_run/` sub-directory.
 
 ## The setup
-During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work on this is presented in this paper ([https://www.nature.com/articles/ismej201749](https://www.nature.com/articles/ismej201749)). 
+During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work on this is presented in [this paper](https://www.nature.com/articles/ismej201749). 
 
 **Here we are going to use GToTree to generate a de novo phylogenomic tree with this "new" *Alteromonas* MAG and all of the *Alteromonas* genomes available in NCBI's RefSeq database.**
 
