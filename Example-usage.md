@@ -13,7 +13,7 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 5. [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program) – allowing for more functionality provided by dedicated tree-building programs, specifically mixed-model tree-building 
 
 # *Alteromonas* example
-The code and files for this example are in the `GToTree/example_run/` sub-directory.
+The code and files for this example are in the `GToTree/example_run/` sub-directory, but can also be just followed along with below.
 
 ## The setup
 During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present to some extent across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – work on this is presented in [this paper](https://www.nature.com/articles/ismej201749). 
