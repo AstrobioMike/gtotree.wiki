@@ -22,7 +22,7 @@
 **See the [conda quickstart](https://github.com/AstrobioMike/GToTree/wiki/installation#conda-quickstart) installation page to have things up and running in just a single step!**
 
 ```
-conda create -y -n gtotree -c conda-forge -c bioconda -c astrobiomike gtotree python=3.7
+conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
 ```
 
 ---
