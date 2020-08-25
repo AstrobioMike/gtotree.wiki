@@ -6,7 +6,7 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 
 # Examples
 
-1. [***Alteromonas example***](example-usage#alteromonas-example) – here we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape with its closest known relatives 
+1. [***Alteromonas* example**](example-usage#alteromonas-example) – here we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape with its closest known relatives 
 2. [**Using GToTree with the Genome Taxonomy Database (GTDB)**]() – coming soon, but GTDB taxonomy info can be added by providing the `-D` flag, and a helper program is available as of v1.5.10 for searching the GTDB by taxonomy to grab input accessions for GToTree (see `gtt-get-accessions-from-GTDB -h`) 🙂
 3. [**Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain) – it can sometimes be useful to visualize the presence/absence of a gene or trait across a clade of interest or entire domain, as this may reveal interesting patterns about its evolutionary distribution
 4. [**Tree of Life example**](example-usage#tol-example) – code for generating the 3-domain tree demonstrated in the [original GToTree paper](https://doi.org/10.1093/bioinformatics/btz188)
