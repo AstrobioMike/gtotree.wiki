@@ -9,7 +9,7 @@ To get conda up and running (which is very quick), you can follow the instructio
 
 The following line will create a gtotree conda environment and install GToTree:
 
-```
+```bash
 conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
 ```
 
@@ -23,13 +23,13 @@ conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomik
 
 Now you should be able to enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree`. If you enter the environment and run the following:
 
-```
+```bash
 gtt-hmms
 ```
 
 It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 2 minutes like so:
 
-```
+```bash
 gtt-test.sh
 ```
 
@@ -90,7 +90,7 @@ Where the blue branches go to those genomes in which the FliT protein involved i
 
 You can clean out the results from the test run by running:
 
-```
+```bash
 gtt-clean-after-test.sh
 ```
 
@@ -100,33 +100,33 @@ GToTree comes packaged with full example datafiles and outputs as outline on the
 
 ## Installation without conda
 
-Download and unpack/decompress GToTree wherever you'd like it to live on your system:
+Again, the conda installation is highly recommended as it is more robust across different systems. But to try installing without conda, download and unpack/decompress GToTree wherever you'd like it to live on your system (be sure to change the versions below to the latest found [here](https://github.com/AstrobioMike/GToTree/releases/latest):
 
-```
-curl -L https://github.com/AstrobioMike/GToTree/archive/v1.4.12.tar.gz -o GToTree-v1.4.12.tar.gz
-tar -xzvf GToTree-v1.4.12.tar.gz
+```bash
+curl -L https://github.com/AstrobioMike/GToTree/archive/v1.5.22.tar.gz -o GToTree-v1.5.22.tar.gz
+tar -xzvf GToTree-v1.5.22.tar.gz
 ```
 
 ### Add the bin to your PATH
 Now we need to add the "bin" directory to our PATH (see [here](https://astrobiomike.github.io/bash/modifying_your_path) if you are unfamiliar with what the PATH is and you'd like to know more). 
 One way we can do this is change directories into the bin, and use `pwd` inside an `echo` command to put the full path into our PATH:
 
-```
-cd GToTree-1.4.12/bin # make sure you are in this bin directory
+```bash
+cd GToTree-1.5.22/bin # make sure you are in this bin directory
 echo "export PATH=\"$(pwd):\$PATH\"" >> ~/.bash_profile
 ```
 
 ### Add path to included HMM files
 If you'd like to more easily be able to use the included single-copy gene HMM profiles, you can also add a variable to your bash profile so that you don't need to provide the full path to them whenever you use them. If you change directories into the "hmm_sets" directory, this can be done in a similar way as above:
 
-```
+```bash
 cd ../hmm_sets/ # from where we were above
 echo "export GToTree_HMM_dir=\"$(pwd)/\"" >> ~/.bash_profile
 ```
 
 Last thing to do is `source` the ~/.bash_profile we just modified so those changes take effect in our current session:
 
-```
+```bash
 source ~/.bash_profile
 ```
 
@@ -288,7 +288,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 By **far**, the easiest way to get all the dependencies up and running is with [conda](https://conda.io/docs/) as done above. But if you don't want to use conda, here are links to installing all the dependencies (*be sure to install Easel along with HMMER3 as well if you are doing things the non-conda way*).
 
 ### Essential dependencies
-If you use GToTree, please cite these folks :) 
+If you use GToTree, please be sure to cite these folks – a `citations.txt` file including used programs is produced with each run to help 🙂
 
 - **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
 - **[HMMER3](http://hmmer.org/download.html)** v3.2.1 - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195) (be sure to install Easel along with HMMER3 as well, see more at the HMMER3 install page [here](http://hmmer.org/documentation.html))  
@@ -297,17 +297,19 @@ If you use GToTree, please cite these folks :)
 - **[FastTree](http://www.microbesonline.org/fasttree/)** v2.1.10 - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
 
 ### Optional dependencies depending on use
-If you use GToTree in a manner that uses these tools, please cite these folks :)  
+If you use GToTree in a manner that uses these tools, please cite these folks – a `citations.txt` file including used programs is produced with each run to help 🙂  
 
 - **[Prodigal](https://github.com/hyattpd/Prodigal)** v2.6.3 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2848648/)  
   - *if providing input genomes in fasta format, or GenBank format with no CDS annotations, or NCBI accessions to genomes with no gene calls*
   - *if providing input genomes as NCBI assembly accessions*
-- **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** v0.3.0 - citation: I'm not sure how to cite them yet
-  - *if changing genome labels based on lineage information for input genomes with associated NCBI taxids*
+- **[TaxonKit](https://bioinf.shenwei.me/taxonkit/)** v0.6.0 - [citation](https://www.biorxiv.org/content/10.1101/513523v1.full)  
+  - *if adding NCBI taxonomy information to input genomes*
+- **[Genome Taxonomy Database](https://www.nature.com/articles/s41587-020-0501-8)** Release R05-RS95 - [citation](https://www.biorxiv.org/content/10.1101/513523v1.full)  
+  - *if adding GTDB taxonomy information to input genomes*
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** v20161122 - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
-  - *if running in parallel (can make a big difference even on a laptop)*
+  - *if running things in parallel (specifically set with the `-j` argument)*
 - **[IQ-TREE](http://www.iqtree.org/)** v1.6.9 - [citation](https://academic.oup.com/mbe/article/32/1/268/2925592)
 
 ---
->**NOTE:** If doing a non-conda installation, you may need to also temporarily change your terminal's localization settings (particularly if you're not in the United States or Australia), as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
+>**NOTE:** If doing a non-conda installation, you may need to also temporarily change your terminal's localization settings if you're not in the United States or Australia, as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
 ---
