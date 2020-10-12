@@ -9,7 +9,7 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 ### [1. ***Alteromonas* example**](example-usage#alteromonas-example)
 - Here we imagine we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape alongside its closest known relatives.
 ### [2. **Using GToTree with the Genome Taxonomy Database (GTDB)**](example-usage#using-gtotree-with-the-genome-taxonomy-database-gtdb)
-- We can add [GTDB](https://gtdb.ecogenomic.org/) taxonomic info instead of NCBI taxonomic info by providing the `-D` flag as demonstrated with [this example](example-usage#using-gtotree-with-the-genome-taxonomy-database-gtdb).
+- We can add [GTDB](https://gtdb.ecogenomic.org/) taxonomic info instead of NCBI taxonomic info by providing the `-D` flag.
 - We can also search for the genomes we'd like to include in our phylogenomic tree based on GTDB taxonomy using the program `gtt-get-accessions-from-GTDB` as demonstrated with [this example](example-usage#using-gtotree-with-the-genome-taxonomy-database-gtdb).
 ### [3. **Visualization of gene presence/absence across the bacterial domain**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain)
 - It can sometimes be useful to visualize the presence/absence of a gene or trait across a clade of interest or entire domain, as this may reveal interesting patterns about its evolutionary distribution.
