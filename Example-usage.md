@@ -133,7 +133,7 @@ Beyond taxonomy and knowing the most similar reference genome available, having 
 There are two primary ways we can use the stellar [GTDB](https://gtdb.ecogenomic.org/) with GToTree (from v1.5+):
 
 1. We can add GTDB taxonomy instead of NCBI taxonomy if we'd like. This is done by adding the `-D` flag in the main GToTree call.
-2. We can do a search by GTDB taxonomy to gather the accessions of genomes we want to include in a GToTree run. This is handled with the program `gtt-get-accessions-from-GTDB`.
+2. We can do a search by GTDB taxonomy to gather the accessions of genomes we want to include in a GToTree run (or example of just downloading them if we want them for something other than GToTree can be found [here](https://github.com/AstrobioMike/GToTree/wiki/example-usage#random-notes-on-gtt-get-accessions-from-gtdb)). This is handled with the program `gtt-get-accessions-from-GTDB`.
 
 For example, say we have a few new **m**etagenome-**a**ssembled **g**enomes (MAGs) that we just classified with the wonderful [gtdb-tk](https://github.com/Ecogenomics/GTDBTk#gtdb-tk) program as part of the Nitrososphaerales order. If we'd now like to make a de novo phylogenomic tree with our new MAGs placed within the context of all the Nitrososphaerales in the [GTDB](https://gtdb.ecogenomic.org/), we can search the GTDB based on taxonomy using the `gtt-get-acessions-from-GTDB` program, for instance:
 
@@ -197,7 +197,7 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
     GTDB-Nitrososphaerales-order-GTDB-rep-metadata.tsv
 ```
 
-Then we are ready to provide those accessions to GToTree as usual to build a de novo tree with our new MAGs (if the [paths](https://astrobiomike.github.io/unix/getting-started#absolute-vs-relative-path) to our new MAGs were in "fasta-files.txt":
+Then we are ready to provide those accessions to GToTree as usual to build a de novo tree with our new MAGs (if the [paths](https://astrobiomike.github.io/unix/getting-started#absolute-vs-relative-path) to our new MAGs were in "fasta-files.txt"):
 
 ```bash
 GToTree -f fasta-files.txt -a GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -H Archaea -D -j 4
