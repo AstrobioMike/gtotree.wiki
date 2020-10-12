@@ -205,10 +205,10 @@ GToTree -f fasta-files.txt -a GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -H 
 
 Where the `-D` flag will also swap out the input accessions for their GTDB taxonomy on the final tree 😊
 
-## Random notes on `gtt-get-accessions-from-GTDB`
+### Random notes on `gtt-get-accessions-from-GTDB`
 For other usage info, see `gtt-get-accessions-from-GTDB -h`. Like if we wanted to download all genomes we could provide "all" to the `-t` target taxon argument. 
 
-And if we wanted to just download the genomes, rather than use them with GToTree, we could get the accessions as shown above, and then use `bit-dl-ncbi-assemblies` from my [bit](https://github.com/AstrobioMike/bioinf_tools#bioinformatics-tools-bit) package, e.g.:
+And if we wanted to just download the genomes, rather than use them with GToTree, we could get the accessions as shown above, and then use `bit-dl-ncbi-assemblies` from the [bit](https://github.com/AstrobioMike/bioinf_tools#bioinformatics-tools-bit) package, e.g.:
 
 ```bash
   # search GTDB based on taxonomy to get corresponding NCBI accessions
