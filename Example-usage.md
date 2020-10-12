@@ -135,8 +135,88 @@ There are two primary ways we can use the stellar [GTDB](https://gtdb.ecogenomic
 1. We can add GTDB taxonomy instead of NCBI taxonomy if we'd like. This is done by adding the `-D` flag in the main GToTree call.
 2. We can do a search by GTDB taxonomy to gather the accessions of genomes we want to include in a GToTree run. This is handled with the program `gtt-get-accessions-from-GTDB`.
 
-> **Examples coming soon!!**
+For example, say we have a few new **m**etagenome-**a**ssembled **g**enomes (MAGs) that we just classified with the wonderful [gtdb-tk](https://github.com/Ecogenomics/GTDBTk#gtdb-tk) program as part of the Nitrososphaerales order. If we'd now like to make a de novo phylogenomic tree with our new MAGs placed within the context of all the Nitrososphaerales in the [GTDB](https://gtdb.ecogenomic.org/), we can search the GTDB based on taxonomy using the `gtt-get-acessions-from-GTDB` program, for instance:
 
+This will report how many Nitrososphaerales there are in the [GTDB](https://gtdb.ecogenomic.org/):
+
+```bash
+gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts
+```
+
+*Output*
+```
+  Reading in the GTDB info table...
+    Using GTDB v95: Released July 17, 2020
+
+
+    The rank 'order' has 168 Nitrososphaerales entries.
+```
+
+Seems there are 168 in the database. We can see how many are [GTDB representative genomes](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters) (useful for covering diversity without having many closely related genomes, similar to [NCBI RefSeq's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes)) by adding the `--GTDB-representatives-only` flag:
+
+```bash
+gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts --GTDB-representatives-only
+```
+
+*Output*
+```
+  Reading in the GTDB info table...
+    Using GTDB v95: Released July 17, 2020
+
+
+    The rank 'order' has 168 Nitrososphaerales entries.
+
+  In considering only GTDB representative genomes:
+
+    The rank 'order' has 100 Nitrososphaerales representative genome entries.
+```
+
+Which tells us there are 100. To download those accessions and a summary table of them, we can just remove the `--get-taxon-counts` flag:
+
+```bash
+gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
+```
+
+*Output*
+
+```
+  Reading in the GTDB info table...
+    Using GTDB v95: Released July 17, 2020
+
+
+    The rank 'order' has 168 Nitrososphaerales entries.
+
+  In considering only GTDB representative genomes:
+
+    The rank 'order' has 100 Nitrososphaerales representative genome entries.
+
+  The targeted NCBI accessions were written to:
+    GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt
+
+  A subset GTDB table of these targets was written to:
+    GTDB-Nitrososphaerales-order-GTDB-rep-metadata.tsv
+```
+
+Then we are ready to provide those accessions to GToTree as usual to build a de novo tree with our new MAGs (if the [paths](https://astrobiomike.github.io/unix/getting-started#absolute-vs-relative-path) to our new MAGs were in "fasta-files.txt":
+
+```bash
+GToTree -f fasta-files.txt -a GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -H Archaea -D -j 4
+```
+
+Where the `-D` flag will also swap out the input accessions for their GTDB taxonomy on the final tree 😊
+
+## Random notes on `gtt-get-accessions-from-GTDB`
+For other usage info, see `gtt-get-accessions-from-GTDB -h`. Like if we wanted to download all genomes we could provide "all" to the `-t` target taxon argument. 
+
+And if we wanted to just download the genomes, rather than use them with GToTree, we could get the accessions as shown above, and then use `bit-dl-ncbi-assemblies` from my [bit](https://github.com/AstrobioMike/bioinf_tools#bioinformatics-tools-bit) package, e.g.:
+
+```bash
+  # search GTDB based on taxonomy to get corresponding NCBI accessions
+gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
+
+  # download accessions in fasta format 
+bit-dl-ncbi-assemblies -w GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -f fasta -j 4
+```
 
 ---
 ---
