@@ -6,6 +6,7 @@
   * [**Installation without Conda**](installation#installation-without-conda)
 * [**Example usage**](example-usage)
   * [**Alteromonas example**](example-usage#alteromonas-example)
+  * [**Using GToTree with the Genome Taxonomy Database (GTDB)**](https://github.com/AstrobioMike/GToTree/wiki/example-usage#using-gtotree-with-the-genome-taxonomy-database-gtdb)
   * [**Visualization of gene-presence/absence across Bacteria**](example-usage#visualization-of-gene-presenceabsence-across-the-bacterial-domain)
   * [**Tree-of-Life example**](example-usage#tol-example)
   * [**Using the alignment and partitions file with another program**](example-usage#using-the-alignment-and-partitions-file-with-another-program)
