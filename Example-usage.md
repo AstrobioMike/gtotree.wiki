@@ -132,10 +132,10 @@ Beyond taxonomy and knowing the most similar reference genome available, having 
 # Using GToTree with the [Genome Taxonomy Database (GTDB)](https://gtdb.ecogenomic.org/)
 There are two primary ways we can use the stellar [GTDB](https://gtdb.ecogenomic.org/) with GToTree (from v1.5+):
 
-1. We can add GTDB taxonomy instead of NCBI taxonomy if we'd like. This is done by adding the `-D` flag in the main GToTree call.
-2. We can do a search by GTDB taxonomy to gather the accessions of genomes we want to include in a GToTree run (or example of just downloading them if we want them for something other than GToTree can be found [here](https://github.com/AstrobioMike/GToTree/wiki/example-usage#random-notes-on-gtt-get-accessions-from-gtdb)). This is handled with the program `gtt-get-accessions-from-GTDB`.
+1. We can add GTDB taxonomy to our tree labels instead of NCBI taxonomy if we'd like. This is done by adding the `-D` flag in the main GToTree call.
+2. We can do a search by GTDB taxonomy to gather the accessions of genomes we want to include in a GToTree run. This is handled with the program `gtt-get-accessions-from-GTDB`.
 
-For example, say we have a few new **m**etagenome-**a**ssembled **g**enomes (MAGs) that we just classified with the wonderful [gtdb-tk](https://github.com/Ecogenomics/GTDBTk#gtdb-tk) program as part of the Nitrososphaerales order. If we'd now like to make a de novo phylogenomic tree with our new MAGs placed within the context of all the Nitrososphaerales in the [GTDB](https://gtdb.ecogenomic.org/), we can search the GTDB based on taxonomy using the `gtt-get-acessions-from-GTDB` program, for instance:
+**For example**, say we have a few new **m**etagenome-**a**ssembled **g**enomes (MAGs) that we just classified with the wonderful [gtdb-tk](https://github.com/Ecogenomics/GTDBTk#gtdb-tk) program as part of the Nitrososphaerales order. If we'd now like to make a de novo phylogenomic tree with our new MAGs placed within the context of all the Nitrososphaerales in the [GTDB](https://gtdb.ecogenomic.org/), we can search the GTDB based on taxonomy using the `gtt-get-acessions-from-GTDB` program:
 
 This will report how many Nitrososphaerales there are in the [GTDB](https://gtdb.ecogenomic.org/):
 
@@ -152,7 +152,7 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts
     The rank 'order' has 168 Nitrososphaerales entries.
 ```
 
-Seems there are 168 in the database. We can see how many are [GTDB representative genomes](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters) (useful for covering diversity without having many closely related genomes, similar to [NCBI RefSeq's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes)) by adding the `--GTDB-representatives-only` flag:
+Seems there are 168 in the database. We can see how many are [GTDB representative genomes](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters) by adding the by adding the `--GTDB-representatives-only` flag:
 
 ```bash
 gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts --GTDB-representatives-only
@@ -171,7 +171,7 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts --GTDB-repr
     The rank 'order' has 100 Nitrososphaerales representative genome entries.
 ```
 
-Which tells us there are 100. To download those accessions and a summary table of them, we can just remove the `--get-taxon-counts` flag:
+Which tells us there are 100. (This is very useful for covering diversity without having many closely related genomes, similar to [NCBI RefSeq's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes)). To download those accessions and a summary table of them, we can just remove the `--get-taxon-counts` flag:
 
 ```bash
 gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
@@ -197,16 +197,16 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
     GTDB-Nitrososphaerales-order-GTDB-rep-metadata.tsv
 ```
 
-Then we are ready to provide those accessions to GToTree as usual to build a de novo tree with our new MAGs (if the [paths](https://astrobiomike.github.io/unix/getting-started#absolute-vs-relative-path) to our new MAGs were in "fasta-files.txt"):
+Then we are ready to provide those accessions to GToTree as usual to build a de novo tree with our new MAGs:
 
 ```bash
-GToTree -f fasta-files.txt -a GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -H Archaea -D -j 4
+GToTree -f our-MAG-fasta-files.txt -a GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -H Archaea -D -j 4
 ```
 
-Where the `-D` flag will also swap out the input accessions for their GTDB taxonomy on the final tree 😊
+Where the **`-D`** flag will also swap out the input accessions for their GTDB taxonomy on the final tree 😊
 
 ### Random notes on `gtt-get-accessions-from-GTDB`
-For other usage info, see `gtt-get-accessions-from-GTDB -h`. Like if we wanted to download all genomes we could provide "all" to the `-t` target taxon argument. 
+For other usage info, see `gtt-get-accessions-from-GTDB -h`. Like if we wanted to download all genomes, we could provide "all" to the `-t` target taxon argument. 
 
 And if we wanted to just download the genomes, rather than use them with GToTree, we could get the accessions as shown above, and then use `bit-dl-ncbi-assemblies` from the [bit](https://github.com/AstrobioMike/bioinf_tools#bioinformatics-tools-bit) package, e.g.:
 
