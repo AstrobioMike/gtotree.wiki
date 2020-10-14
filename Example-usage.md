@@ -152,7 +152,7 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts
     The rank 'order' has 168 Nitrososphaerales entries.
 ```
 
-Seems there are 168 in the database. We can see how many are [GTDB representative genomes](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters) by adding the by adding the `--GTDB-representatives-only` flag:
+Seems there are 168 in the database. And we can see how many there are that represent [GTDB species clusters](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters) by adding the `--GTDB-representatives-only` flag (very useful for covering diversity without having a ton of closely related genomes, similar to [NCBI RefSeq's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes)):
 
 ```bash
 gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts --GTDB-representatives-only
@@ -171,7 +171,7 @@ gtt-get-accessions-from-GTDB -t Nitrososphaerales --get-taxon-counts --GTDB-repr
     The rank 'order' has 100 Nitrososphaerales representative genome entries.
 ```
 
-Which tells us there are 100. (This is very useful for covering diversity without having many closely related genomes, similar to [NCBI RefSeq's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes)). To download those accessions and a summary table of them, we can just remove the `--get-taxon-counts` flag:
+Which tells us there are 100. To download those accessions and a summary table of them, we can just remove the `--get-taxon-counts` flag:
 
 ```bash
 gtt-get-accessions-from-GTDB -t Nitrososphaerales --GTDB-representatives-only
