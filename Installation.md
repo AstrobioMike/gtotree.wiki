@@ -308,7 +308,7 @@ If you use GToTree in a manner that uses these tools, please cite these folks â€
   - *if adding GTDB taxonomy information to input genomes*
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** v20161122 - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running things in parallel (specifically set with the `-j` argument)*
-- **[IQ-TREE](http://www.iqtree.org/)** v1.6.9 - [citation](https://academic.oup.com/mbe/article/32/1/268/2925592)
+- **[IQ-TREE](http://www.iqtree.org/)** v2.0.3 - [citation](https://academic.oup.com/mbe/article/37/5/1530/5721363)
 
 ---
 >**NOTE:** If doing a non-conda installation, you may need to also temporarily change your terminal's localization settings if you're not in the United States or Australia, as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
