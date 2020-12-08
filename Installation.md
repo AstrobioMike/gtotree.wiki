@@ -136,7 +136,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-                                  GToTree v1.5.22
+                                  GToTree v1.5.41
                          (github.com/AstrobioMike/GToTree)
 
 
@@ -270,6 +270,15 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   downloads being attempted concurrently. So if using a `-j` setting around
                   there or higher, and GToTree is saying a lot of input accessions were not
                   successfully downloaded, consider trying with fewer.
+
+        - [-X ] default: false
+                  If working with greater than 5,000 target genomes, GToTree will by default
+                  pass some options to 'muscle' to increase the speed of the alignments (see
+                  github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes
+                  for more details and the note just above there on using representative genomes).
+                  Anyway, provide this option with no arguments if you don't want to speed up
+                  the alignments.
+
         - [-P ] default: false
                   Provide this flag with no arguments if your system can't use ftp,
                   and you'd like to try using http.
