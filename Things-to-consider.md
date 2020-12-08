@@ -69,7 +69,7 @@ When working on a broad scale, using representative genomes like this can often 
 ---
 
 # Working with many genomes
-When working with many thousands of genomes, the time the individual gene alignments take can quickly become prohibitive. First, I'd suggest considering working with [representative genomes](#consider-using-representative-genomes) as discussed above, if we're not already. But if we are targeting greater than 5,000 genomes, GToTree by default pass some options to `muscle` to help speed up the alignments – these include `-diags1`, `-maxiters 2`, and `-sv` (as suggested [here](https://petrov.stanford.edu/software/src/muscle3.6/muscle3.6.html#_Toc113954759)). A message will pop up notifying you when the run starts, but if you'd like to keep the default `muscle` settings, pass the `-X` option with no arguments to the GToTree call.
+When working with many thousands of genomes, the time the individual gene alignments take can quickly become prohibitive. First, I'd suggest considering working with [representative genomes](#consider-using-representative-genomes) as discussed above, if we're not already. But if we are targeting greater than 5,000 genomes, GToTree by default pass some options to `muscle` to help speed up the alignments – these include `-diags`, `-maxiters 2`, and `-sv` (as suggested [here](https://petrov.stanford.edu/software/src/muscle3.6/muscle3.6.html#_Toc113954759)). A message will pop up notifying you when the run starts, but if you'd like to keep the default `muscle` settings, pass the `-X` option with no arguments to the GToTree call.
 
 ---
 
