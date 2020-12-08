@@ -368,7 +368,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 [Hmmsearch](http://hmmer.org/download.html) is run with default settings other than setting the `--cut_ga` flag, which uses the gathering score stored in the HMM profile being used for cutoff values.
 
 ## muscle v3.8.1551
-[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags` flag, which is faster when aligning similar sequences, and `-maxiters 4` ([many iterations can be impractical when doing thousands of long sequences](http://www.drive5.com/muscle/muscle.html#_Toc81224827)).
+[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags1` flag, which is faster when aligning similar sequences, and `-maxiters 4` (see [here](https://www.drive5.com/muscle/manual/diagonals.html) and [here](http://www.drive5.com/muscle/muscle.html#_Toc81224827) for more info).
 
 ## trimal v1.4.rev15
 [Trimal](http://trimal.cgenomics.org/downloads) is run with default settings other than setting the `-automated1` flag, which performs "a heuristic selection of the automatic method based on similarity statistics. (Optimized for Maximum Likelihood phylogenetic tree reconstruction)." 
