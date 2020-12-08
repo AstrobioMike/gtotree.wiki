@@ -209,7 +209,7 @@ Provide the **`-P`** flag with no arguments if your system can't utilize ftp, an
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-                                  GToTree v1.5.22
+                                  GToTree v1.5.41
                          (github.com/AstrobioMike/GToTree)
 
 
@@ -343,6 +343,15 @@ If you run `GToTree` with no arguments you can see the help menu:
                   downloads being attempted concurrently. So if using a `-j` setting around
                   there or higher, and GToTree is saying a lot of input accessions were not
                   successfully downloaded, consider trying with fewer.
+
+        - [-X ] default: false
+                  If working with greater than 5,000 target genomes, GToTree will by default
+                  pass some options to 'muscle' to increase the speed of the alignments (see
+                  github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes
+                  for more details and the note just above there on using representative genomes).
+                  Anyway, provide this option with no arguments if you don't want to speed up
+                  the alignments.
+
         - [-P ] default: false
                   Provide this flag with no arguments if your system can't use ftp,
                   and you'd like to try using http.
@@ -368,7 +377,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 [Hmmsearch](http://hmmer.org/download.html) is run with default settings other than setting the `--cut_ga` flag, which uses the gathering score stored in the HMM profile being used for cutoff values.
 
 ## muscle v3.8.1551
-[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags1` flag, which is faster when aligning similar sequences, and `-maxiters 4` (see [here](https://www.drive5.com/muscle/manual/diagonals.html) and [here](http://www.drive5.com/muscle/muscle.html#_Toc81224827) for more info).
+[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags1` flag, which is faster when aligning similar sequences, and `-maxiters 4` (see [here](https://www.drive5.com/muscle/manual/diagonals.html) and [here](http://www.drive5.com/muscle/muscle.html#_Toc81224827) for more info). When run with greater than 5,000 input genomes, `-diags`, `-maxiters 2`, and `-sv` are passed by default, can be overridden by adding `-X` to the GToTree call – see [here](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes) for more on this.
 
 ## trimal v1.4.rev15
 [Trimal](http://trimal.cgenomics.org/downloads) is run with default settings other than setting the `-automated1` flag, which performs "a heuristic selection of the automatic method based on similarity statistics. (Optimized for Maximum Likelihood phylogenetic tree reconstruction)." 
