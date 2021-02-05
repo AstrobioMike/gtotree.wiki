@@ -89,5 +89,5 @@ By default, if a given genome has more than one hit to a specific HMM profile (t
 ---
 
 # Are eukaryotic genomes appropriate for use with GToTree?
-If only using highly conserved ribosomal proteins, (like those in the Tree of Life example using the Hug et al. 2016 SCG-set), and/or if all genes are already identified (e.g. the input source is an NCBI accession with gene calls or a GenBank file with gene calls), then GToTree is suitable for working with Eukaryotes in addition to Bacteria and Archaea. If no gene-calls are available, then GToTree is likely not suitable for eukaryotic genomes as the only gene-caller currently implemented is prodigal.
+If only using highly conserved ribosomal proteins, (like those in the Tree of Life example using the Hug et al. 2016 SCG-set), and/or if all genes are already identified (e.g. the input source is an NCBI accession with gene calls or a GenBank file with gene calls), then GToTree is suitable for working with Eukaryotes in addition to Bacteria and Archaea. If no gene-calls are available, then GToTree is likely not suitable for eukaryotic genomes as the only gene-caller currently implemented is prodigal. Also keep in mind the estimated completion and redundancy metrics are probably less meaningful for Eukaryotes, so I wouldn't pay much attention to them.
 
