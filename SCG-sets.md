@@ -20,9 +20,9 @@ Here are the currently available HMM-sets:
 |Gammaproteobacteria|172|
 |Proteobacteria|119|
 |Tenericutes|99|
-|Universal (Hug et al.) |15|
+|Universal (Hug et al.) |16|
 
-More information on each is provided in the "hmm_sources_and_info.tsv" file found [here](https://github.com/AstrobioMike/GToTree/blob/master/hmm_sets/hmm_sources_and_info.tsv), and in the GToTree installed location.
+More information on each is provided in the "hmm_sources_and_info.tsv" file found [here](https://github.com/AstrobioMike/GToTree/blob/master/hmm_sets/hmm_sources_and_info.tsv), and in the GToTree installed location (can see by running `gtt-hmms`).
 
 Here is the general gist of how the new sets were generated, with exact code to generate the bacterial set presented below.
 
