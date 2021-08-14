@@ -232,7 +232,7 @@ bit-dl-ncbi-assemblies -w GTDB-Nitrososphaerales-order-GTDB-rep-accs.txt -f fast
 ## The setup
 Depending on the scope of the question being pursued, it can sometimes be useful to visualize a trait or characteristic across an entire domain or large clade, as this may reveal patterns about its evolutionary distribution. The presence or absence of a particular trait in a given genome can be acquired in any fashion – e.g., using annotations already available, using a program to identify a specific antibiotic resistance marker if that's your thing, or searching for genes of interest based on hidden Markov Models (HMMs) with [HMMER3](http://hmmer.org/). GToTree already uses these to find single-copy genes, but now supports the added functionality of searching for any additional target [PFam](https://pfam.xfam.org/) accessions. While downloading all genomes to find single-copy genes for building the tree, if provided a file of additional PFam targets, GToTree will also search for these in each genome and: 1) pull out and store the hit sequences; 2) generate a count table of hits per genome; and 3) generate an [Interactive Tree of Life](https://itol.embl.de/)-compatible file for each target so all can be easily visualized at their [upload site](https://itol.embl.de/upload.cgi)! 
 
-Here we will demonstrate this searching for the presence of flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)) in 5,550 bacterial genomes pulled from NCBI’s RefSeq. 
+Here we will demonstrate this searching for the presence of flagellar protein FliT ([PF05400](https://pfam.xfam.org/family/PF05400)) in 5,550 bacterial genomes pulled from NCBI’s RefSeq. 
 
 >Note: This is not a particularly quick example because it is done at a large scale, so while it may not be great for following along executing the code, it shows the process. Things can be done the same way on any smaller subset of organisms with any PFam targets (or with any other metric for a characteristic, as discussed below). If you'd like to run a quick example, you can in the "test_data" directory that comes with GToTree. The data, results, and log files for this example are stored [here on figshare](https://figshare.com/articles/GTotree_gene_presence_absence_across_bacteria_example/8275073).
 
@@ -246,11 +246,14 @@ esearch -query '"bacteria"[filter] AND "latest refseq"[filter] AND ("reference g
 When performed on 3-June-2019, this returned 5,550 genomes.  
 
 ## Specifying additional target PFams
-For this example we're just looking for the flagellar protein FliT ([PF05400.13](https://pfam.xfam.org/family/PF05400.13)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238.19](https://pfam.xfam.org/family/PF00238.19)). Here's just throwing them into a file:
+For this example we're just looking for the flagellar protein FliT ([PF05400](https://pfam.xfam.org/family/PF05400)), but we could search for as many as we'd like. So for good measure let's add another one to the list, a ribosomal protein ([PF00238](https://pfam.xfam.org/family/PF00238)). Here's just throwing them into a file:
 
 ```bash
-echo "PF00238.19\nPF05400.13" > pfam-targets.txt
+echo "PF00238\nPF05400" > pfam-targets.txt
 ```
+
+> **NOTE**  
+> The latest HMM model version will always be pulled from PFam.
 
 ## Running GToTree
 With our NCBI assembly accessions stored in the file "accessions.txt":
