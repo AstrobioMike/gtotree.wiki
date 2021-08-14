@@ -52,10 +52,11 @@ Presented below is an overview of the processing GToTree does. For practical way
 * perform automated trimming with [Trimal](http://trimal.cgenomics.org/)
 * concatenate all together into full alignment
   
-### Optionally add more informative headers - making things easily searchable in the resulting tree and alignment
-* this can be done in two ways (one or the other, or both together)
-  * use [TaxonKit](https://github.com/shenwei356/taxonkit) for those genomes that have taxids associated with them (whether from NCBI accessions or found in the provided GenBank files) to add lineage information to the genome labels
-  * a two- or three-column tab-delimited mapping file can be provided with either the NCBI accession or input file name in column 1 (depending on input source), and the desired genome label in column 2, and/or text to append to the label in column 3 (not all input genomes need to be provided)
+### Add taxonomic information
+* Add either NCBI or GTDB taxonomic information to the labels that will be displayed on the tree
+
+### Add additional information to the labels
+* a two- or three-column tab-delimited mapping file can be provided with either the NCBI accession or input file name in column 1 (depending on input source), and the desired genome label in column 2, and/or text to append to the label in column 3 (not all input genomes need to be provided)
 
 ### Tree  
 * tree with [FastTree](http://www.microbesonline.org/fasttree/) or [IQ-TREE](http://www.iqtree.org/)
