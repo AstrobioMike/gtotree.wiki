@@ -136,7 +136,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-                                  GToTree v1.5.41
+                                  GToTree v1.6.10
                          (github.com/AstrobioMike/GToTree)
 
 
@@ -248,14 +248,23 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
         - [-N ] default: false
                   No tree. Generate alignment only.
 
-        - [-T <str>] default: FastTree
+        - [-k ] default: false
+                  Keep individual protein alignment files.
+
+        - [-T <str>] default: FastTreeMP if available, FastTree if not
                   Which program to use for tree generation. Currently supported are
-                  "FastTree" and "IQ-TREE". As of now, these run with default settings
-                  only (and IQ-TREE includes "-mset WAG,LG". To run either with more
-                  specific options (and there is a lot of room for variation here), you
-                  can use the output alignment file from GToTree (and partitions file if
-                  wanted for mixed-model specification) as input into a dedicated treeing
-                  program.
+                  "FastTree", "FastTreeMP", and "IQ-TREE". As of now, these run
+                  with default settings only (and IQ-TREE includes "-mset WAG,LG"). To
+                  run either with more specific options (and there is a lot of room for
+                  variation here), you can use the output alignment file from GToTree (and
+                  partitions file if wanted for mixed-model specification) as input into
+                  a dedicated treeing program.
+                  Note on FastTreeMP (http://www.microbesonline.org/fasttree/#OpenMP). FastTreeMP
+                  parallelizes some steps of the treeing step. Currently, conda installs
+                  FastTreeMP with FastTree on linux systems, but not on Mac OSX systems.
+                  So if using the conda installation, you may not have FastTreeMP if on a Mac,
+                  in which case FastTree will be used instead – this will be reported when the
+                  program starts, and be in the log file.
 
         - [-n <int> ] default: 2
                   The number of cpus you'd like to use during the HMM search. (Given
@@ -265,7 +274,10 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
         - [-j <int> ] default: 1
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable. This includes things like downloading input
-                  accession genomes and running parallel alignments, but not the tree step.
+                  accession genomes and running parallel alignments, and portions of the
+                  tree step if using FastTree on a Linux system (e.g. see FastTree docs
+                  here: http://www.microbesonline.org/fasttree/#OpenMP).
+
                   Note that I've occassionally noticed NCBI not being happy with over ~50
                   downloads being attempted concurrently. So if using a `-j` setting around
                   there or higher, and GToTree is saying a lot of input accessions were not
@@ -282,6 +294,10 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
         - [-P ] default: false
                   Provide this flag with no arguments if your system can't use ftp,
                   and you'd like to try using http.
+
+        - [-F ] default: false
+                  Provide this flag with no arguments if you'd like to force
+                  overwriting the output directory if it exists.
 
         - [-d ] default: false
                   Provide this flag with no arguments if you'd like to keep the
