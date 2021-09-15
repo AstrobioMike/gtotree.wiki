@@ -98,6 +98,22 @@ GToTree comes packaged with full example datafiles and outputs as outline on the
 
 ---
 
+## Updating to a newer version
+If wanting to update to the latest GToTree version, it is best to remove the previous conda environment and install fresh. This can be done as follows:
+
+```bash
+# from outside the gtotree conda environment (assuming that's what it was named like the install above)
+conda env remove -n gtotree
+
+# then re-installing in a new environment same as above
+conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
+```
+
+Then the new environment can be activated with `conda activate gtotree`.
+
+---
+
+
 ## Installation without conda
 
 Again, the conda installation is highly recommended as it is more robust across different systems. But to try installing without conda, download and unpack/decompress GToTree wherever you'd like it to live on your system (be sure to change the versions below to the latest found [here](https://github.com/AstrobioMike/GToTree/releases/latest):
