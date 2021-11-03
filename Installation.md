@@ -331,6 +331,10 @@ By **far**, the easiest way to get all the dependencies up and running is with [
 ### Essential dependencies
 If you use GToTree, please be sure to cite these folks – a `citations.txt` file including used programs is produced with each run to help 🙂
 
+> **Note on versions**
+> The versions listed below were used specifically at one point in GToTree's history, and are left here as a reference if someone is trying to install without `conda`. But with the conda installation, it can sometimes be better to be more flexible with regard to versions. We can check specific versions in our conda installation manually, and/or the `citations.txt` file produced by a GToTree run will list the versions of programs used for that run.
+
+
 - **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
 - **[HMMER3](http://hmmer.org/download.html)** v3.2.1 - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195) (be sure to install Easel along with HMMER3 as well, see more at the HMMER3 install page [here](http://hmmer.org/documentation.html))  
 - **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v3.8.1551 - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
@@ -350,6 +354,10 @@ If you use GToTree in a manner that uses these tools, please cite these folks �
 - **[GNU Parallel](https://www.gnu.org/software/parallel/)** v20161122 - [citation info](https://www.gnu.org/software/parallel/parallel_design.html#Citation-notice)
   - *if running things in parallel (specifically set with the `-j` argument)*
 - **[IQ-TREE](http://www.iqtree.org/)** v2.0.3 - [citation](https://academic.oup.com/mbe/article/37/5/1530/5721363)
+
+> **Note on versions**
+> The versions listed above were used specifically at one point in GToTree's history, and are left here as a reference if someone is trying to install without `conda`. But with the conda installation, it can sometimes be better to be more flexible with regard to versions. We can check specific versions in our conda installation manually, and/or the `citations.txt` file produced by a GToTree run will list the versions of programs used for that run.
+
 
 ---
 >**NOTE:** If doing a non-conda installation, you may need to also temporarily change your terminal's localization settings if you're not in the United States or Australia, as GToTree expect things to be encoded a certain way. If you run **`locale`** in the terminal, you will get a list of these. If any do *not* say "en_US.UTF-8", then you can run these two commands to temporarily change them (for the current terminal session): **`export LC_ALL="en_US.UTF-8"`** and **`export LANG="en_US.UTF-8"`**. Now in this terminal window, GToTree will run appropriately. When you open a new terminal, your settings will be back to the way they were.
