@@ -122,7 +122,7 @@ GToTree -a alteromonas_refseq_accessions.txt -g genbank_files.txt \
 >  * **-o** – the output prefix for primary output files  
 
 ## Viewing/Editing the tree
-The output tree file "Alteromonas_aligned_SCGs_mod_names.tre" is in newick format and can be viewed/edited with any general tree program. A good one for large trees that I have installed on my laptop and use regularly is [Dendroscope](http://dendroscope.org/). And a good web-based one is the [Interactive Tree of Life](https://itol.embl.de/). 
+The output tree file "Alteromonas_example.tre" is in newick format and can be viewed/edited with any general tree program. A good one for large trees that I have installed on my laptop and use regularly is [Dendroscope](http://dendroscope.org/). And a good web-based one is the [Interactive Tree of Life](https://itol.embl.de/). 
 
 If we go to the [Interactive Tree of Life upload page](https://itol.embl.de/upload.cgi), we can upload the tree file we just created. After rooting at our alpha outgroup and coloring our "new" MAG blue, we can see it's among the *Alteromonas macleodii* references:
 
