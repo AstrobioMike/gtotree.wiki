@@ -22,7 +22,9 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 ---
 
 # *Alteromonas* example
-The code and files for this example are in the `GToTree/example_run/` sub-directory, but can also be just followed along with below.
+Here we imagine we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape alongside its closest known relatives. The code and files for this example are in the `GToTree/example_run/` sub-directory installed with the program, but can also be just followed along with below. (Though there will be some differences if doing it live, like more Alteromonas reference genomes.)
+
+**It takes about 6 minutes to put our new genome (provided as fasta) into a phylogenomic tree with Alteromonas references (provided as NCBI accessions).**
 
 ## The setup
 During my PhD I had the privilege of working on a really cool, nitrogen-fixing, marine cyanobacterium called *Trichodesmium*. This bug seems to only live in perpetual association with a consortium of other microorganisms – there are no pure (axenic) cultures of *Trichodesmium* by itself, it just doesn't seem to be happy without its buddies. One of the highly conserved organisms (here meaning consistently present across all *Trichodesmium* samples, but not in non-*Trichodesmium* "controls") that came out of this work was an *Alteromonas* **m**etagenome-**a**ssembled **g**enome (MAG) – some of that fun work is presented in [this paper here](https://www.nature.com/articles/ismej201749). 
