@@ -152,7 +152,7 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
 
 
 ```
-                                  GToTree v1.6.10
+                                  GToTree v1.6.20
                          (github.com/AstrobioMike/GToTree)
 
 
@@ -300,11 +300,11 @@ And now if you type `GToTree` with no arguments, you should see the help menu (b
                   successfully downloaded, consider trying with fewer.
 
         - [-X ] default: false
-                  If working with greater than 5,000 target genomes, GToTree will by default
-                  pass some options to 'muscle' to increase the speed of the alignments (see
+                  If working with greater than 1,000 target genomes, GToTree will by default
+                  use the 'super5' muscle alignment algorithm to increase the speed of the alignments (see
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes
                   for more details and the note just above there on using representative genomes).
-                  Anyway, provide this option with no arguments if you don't want to speed up
+                  Anyway, provide this flag with no arguments if you don't want to speed up
                   the alignments.
 
         - [-P ] default: false
@@ -337,7 +337,7 @@ If you use GToTree, please be sure to cite these folks – a `citations.txt` fi
 
 - **[Biopython](https://biopython.org/wiki/Download)** - [citation](https://academic.oup.com/bioinformatics/article/25/11/1422/330687)
 - **[HMMER3](http://hmmer.org/download.html)** v3.2.1 - citation: they note in the [user manual](http://eddylab.org/software/hmmer/Userguide.pdf) to cite the website, but there is also [this paper](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1002195) (be sure to install Easel along with HMMER3 as well, see more at the HMMER3 install page [here](http://hmmer.org/documentation.html))  
-- **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v3.8.1551 - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
+- **[Muscle](https://www.drive5.com/muscle/downloads.htm)** v5.1 - [citation](https://academic.oup.com/nar/article/32/5/1792/2380623)  
 - **[Trimal](http://trimal.cgenomics.org/downloads)** v1.4.1 - [citation](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2712344/)  
 - **[FastTree](http://www.microbesonline.org/fasttree/)** v2.1.10 - [citation](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0009490)  
 
