@@ -209,7 +209,7 @@ Provide the **`-P`** flag with no arguments if your system can't utilize ftp, an
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-                                  GToTree v1.6.10
+                                  GToTree v1.6.20
                          (github.com/AstrobioMike/GToTree)
 
 
@@ -357,11 +357,11 @@ If you run `GToTree` with no arguments you can see the help menu:
                   successfully downloaded, consider trying with fewer.
 
         - [-X ] default: false
-                  If working with greater than 5,000 target genomes, GToTree will by default
-                  pass some options to 'muscle' to increase the speed of the alignments (see
+                  If working with greater than 1,000 target genomes, GToTree will by default
+                  use the 'super5' muscle alignment algorithm to increase the speed of the alignments (see
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes
                   for more details and the note just above there on using representative genomes).
-                  Anyway, provide this option with no arguments if you don't want to speed up
+                  Anyway, provide this flag with no arguments if you don't want to speed up
                   the alignments.
 
         - [-P ] default: false
@@ -386,22 +386,22 @@ If you run `GToTree` with no arguments you can see the help menu:
 > **NOTE**  
 > In order to give conda more freedom in managing its environments, specific versions have been removed from the conda installation. If you installed with conda, and want to know the specific versions, you can check in the environment with `conda list`. 
 
-## prodigal v2.6.3
+## prodigal
 [Prodigal](https://github.com/hyattpd/Prodigal) is run with default settings other than setting the `-c` flag, which means only include complete genes.
 
-## hmmsearch v3.2.1
+## hmmsearch
 [Hmmsearch](http://hmmer.org/download.html) is run with default settings other than setting the `--cut_ga` flag, which uses the gathering score stored in the HMM profile being used for cutoff values.
 
-## muscle v3.8.1551
-[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings other than setting the `-diags1` flag, which is faster when aligning similar sequences, and `-maxiters 4` (see [here](https://www.drive5.com/muscle/manual/diagonals.html) and [here](http://www.drive5.com/muscle/muscle.html#_Toc81224827) for more info). When run with greater than 5,000 input genomes, `-diags`, `-maxiters 2`, and `-sv` are passed by default, can be overridden by adding `-X` to the GToTree call – see [here](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes) for more on this.
+## muscle
+[Muscle](https://www.drive5.com/muscle/downloads.htm) is run with default settings using the [`-align` PPP algorithm](https://drive5.com/muscle5/manual/ppp_algo.html) when working with fewer than 1,000 target genomes. When run with greater than 1,000 input genomes, the [`-super5` algorithm](https://drive5.com/muscle5/manual/super5_algo.html) is used. This can be overridden by adding `-X` to the GToTree call – see [here](https://github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes) for more on this.
 
-## trimal v1.4.rev15
+## trimal
 [Trimal](http://trimal.cgenomics.org/downloads) is run with default settings other than setting the `-automated1` flag, which performs "a heuristic selection of the automatic method based on similarity statistics. (Optimized for Maximum Likelihood phylogenetic tree reconstruction)." 
 
-## FastTree v2.1.10
+## FastTree
 [FastTree](http://www.microbesonline.org/fasttree/) is run with default settings.
 
-## iq-tree v1.6.9
+## iq-tree
 [IQ-TREE](http://www.iqtree.org/) is currently run with default settings other than `-nt`, `-bb 1000`, and `-mset WAG,LG`.
 
 ---
