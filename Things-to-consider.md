@@ -66,10 +66,22 @@ gtt-get-accessions-from-GTDB -t "Staphylococcaceae" --get-taxon-counts --GTDB-re
 
 When working on a broad scale, using representative genomes like this can often allow us to cover the diversity we want without getting bogged down with an intractable amount of highly closely related genomes 🙂
 
+If this isn't enough, you can also consider using the GToTree helper program `gtt-subset-GTDB-accessions` on the output table that was produced with `gtt-get-accessions-from-GTDB`. I often use it to get one representative genome of each Order when making a tree spanning an entire Domain, e.g.:
+
+```bash
+# searching GTDB for all representative archaea
+gtt-get-accessions-from-GTDB -t Archaea --GTDB-representatives-only
+
+# randomly choosing 1 representative per Order
+gtt-subset-GTDB-accessions -i GTDB-Archaea-domain-GTDB-rep-metadata.tsv --get-Order-representatives-only
+```
+
+The above cuts the number of reference genomes to include *drastically*, and one per Order is generally fine if showing where our new MAGs fit into a Domain-level tree in my experience.
+
 ---
 
 # Working with many genomes
-When working with many thousands of genomes, the time the individual gene alignments take can quickly become prohibitive. First, I'd suggest considering working with [representative genomes](#consider-using-representative-genomes) as discussed above, if we're not already. But if we are targeting greater than 5,000 genomes, GToTree by default pass some options to `muscle` to help speed up the alignments – these include `-diags`, `-maxiters 2`, and `-sv` (as suggested [here](https://petrov.stanford.edu/software/src/muscle3.6/muscle3.6.html#_Toc113954759)). A message will pop up notifying you when the run starts, but if you'd like to keep the default `muscle` settings, pass the `-X` option with no arguments to the GToTree call.
+When working with many thousands of genomes, the time the individual gene alignments take can quickly become prohibitive. First, I'd suggest considering working with [representative genomes](#consider-using-representative-genomes) as discussed above, if not doing so already. But if we are targeting greater than 1,000 genomes, GToTree by default will use the [super5](https://drive5.com/muscle5/manual/super5_algo.html) algorithm of muscle to help speed up the alignments. A message will pop up notifying you when the run starts, but if you'd like to use the regular [PPP](https://drive5.com/muscle5/manual/ppp_algo.html) muscle algorithm still despite having many sequences to align, then pass the `-X` option with no arguments to the GToTree call.
 
 ---
 
