@@ -27,7 +27,7 @@ Now you should be able to enter and exit the environment with `conda activate gt
 gtt-hmms
 ```
 
-It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 2 minutes like so:
+It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 3 minutes like so:
 
 ```bash
 gtt-test.sh
@@ -43,22 +43,22 @@ For which the end of the standard output should look like this:
   Overall, 12 genomes of the input 14 were retained (see notes below).
 
     Tree written to:
-        GToTree_test/GToTree_test.tre
+        GToTree-test-output/GToTree-test-output.tre
 
     Alignment written to:
-        GToTree_test/Aligned_SCGs_mod_names.faa
+        GToTree-test-output/Aligned_SCGs_mod_names.faa
 
-    Main genomes summary table with comp./redund. estimates written to:
-        GToTree_test/Genomes_summary_info.tsv
+    Main genomes summary table written to:
+        GToTree-test-output/Genomes_summary_info.tsv
 
     Summary table with hits per target gene per genome written to:
-        GToTree_test/SCG_hit_counts.tsv
+        GToTree-test-output/SCG_hit_counts.tsv
 
-    Files for additional PFam searches written to:
-        GToTree_test/additional_pfam_search_results/
+    Outputs from Pfam searching written to:
+        GToTree-test-output/Pfam_search_results/
 
-    Partitions (for downstream use with mixed-model treeing) written to:
-        GToTree_test/run_files/Partitions.txt
+    Partitions file (for downstream use with mixed-model treeing) written to:
+        GToTree-test-output/run_files/Partitions.txt
 
  _______________________________________________________________________________
 
@@ -66,35 +66,37 @@ For which the end of the standard output should look like this:
 
         1 accession(s) not successfully found at NCBI.
         1 genome(s) removed due to having too few hits to the targeted SCGs.
+        2 gene(s) either had no hits or only multiple hits in each genome.
 
     Reported along with additional informative run files in:
-        GToTree_test/run_files/
+        GToTree-test-output/run_files/
 
  _______________________________________________________________________________
 
     Log file written to:
-        GToTree_test/gtotree-runlog.txt
+        GToTree-test-output/gtotree-runlog.txt
+ _______________________________________________________________________________
 
     Programs used and their citations have been written to:
-        GToTree_test/citations.txt
+        GToTree-test-output/citations.txt
+
+ _______________________________________________________________________________
 
 
-                                         Total process runtime: 0 hours and 1 minutes.
+                                         Total process runtime: 0 hours and 3 minutes.
 ```
 
-And if you took that output tree file "GToTree_test.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "additional_pfam_search_results/PF05400.13-iToL.txt" file, it would look something like this (though with some different labels now, as I haven't updated this image):
+And if you took that output tree file "GToTree-test-output/GToTree-test-output.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "GToTree-test-output/Pfam_search_results/iToL_files/PF05400.*-iToL.txt" file, it would look something like this (though with some different labels now, as I haven't updated this image):
 
 <img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
 
-Where the blue branches go to those genomes in which the FliT protein involved in flagellar biosynthesis was detected (searched for by it's PFam, [PF05400.13](http://pfam.xfam.org/family/FliT), being specified in the "pfam_targets.txt" input file). 
+Where the blue branches go to those genomes in which the FliT protein involved in flagellar biosynthesis was detected (searched for by it's PFam, [PF05400](http://pfam.xfam.org/family/FliT), being specified in the "pfam_targets.txt" input file). 
 
-You can clean out the results from the test run by running:
+You can clean out the test data and results by running:
 
 ```bash
 gtt-clean-after-test.sh
 ```
-
-GToTree comes packaged with full example datafiles and outputs as outline on the [example-usage page](example-usage) in directories where conda installed it on your system. You can access these while in the "gtotree" conda environment under the `$EXAMPLE_DATA_DIR` variable. E.g. `echo $EXAMPLE_DATA_DIR` or cd `$EXAMPLE_DATA_DIR`.
 
 ---
 
