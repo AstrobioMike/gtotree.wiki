@@ -328,7 +328,7 @@ And that's how we end up with this:
 ---
 
 # ToL Example
-The code and files for this example are in the `GToTree/ToL_example/` sub-directory.
+The code and original files from when this example was first put together are available [here](https://figshare.com/articles/dataset/GToTree_ToL_example_data/19372322). It can be done solely following the code below, but things will be slightly different largely due to available genomes having changed.
 
 Run log:
 
