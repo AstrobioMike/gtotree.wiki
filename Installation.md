@@ -27,7 +27,10 @@ Now you should be able to enter and exit the environment with `conda activate gt
 gtt-hmms
 ```
 
-It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. You can run a test that takes about 3 minutes like so:
+It will print out where the GToTree default HMMs directory is located, and list the available HMMs there. And if you enter `GToTree` with no arguments, you should see the help menu. 
+
+## Test run
+You can run a test that takes about 3 minutes like so:
 
 ```bash
 gtt-test.sh
