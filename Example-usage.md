@@ -22,7 +22,7 @@ This page demonstrates a few examples from start-to-finish. The data files, run 
 ---
 
 # *Alteromonas* example
-Here we imagine we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape alongside its closest known relatives. The code and files for this example are in the `GToTree/example_run/` sub-directory installed with the program, but can also be just followed along with below. (Though there will be some differences if doing it live, like more Alteromonas reference genomes.)
+Here we imagine we have a newly recovered genome of interest and we want to see where it fits into its evolutionary landscape alongside its closest known relatives. The exact files for when this example was initially done are available [here](https://figshare.com/articles/dataset/GToTree_Alteromonas_example_run_data/19372313), but it can also be just followed along with below (though things will be slightly different due to more genomes available.
 
 **It takes about 6 minutes to put our new genome (provided as fasta) into a phylogenomic tree with Alteromonas references (provided as NCBI accessions).**
 
