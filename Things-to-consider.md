@@ -66,7 +66,8 @@ gtt-get-accessions-from-GTDB -t "Staphylococcaceae" --get-taxon-counts --GTDB-re
 
 When working on a broad scale, using representative genomes like this can often allow us to cover the diversity we want without getting bogged down with an intractable amount of highly closely related genomes 🙂
 
-If this isn't enough, you can also consider using the GToTree helper program `gtt-subset-GTDB-accessions` on the output table that was produced with `gtt-get-accessions-from-GTDB`. I often use it to get one representative genome of each Order when making a tree spanning an entire Domain, e.g.:
+## Subsetting the GTDB further
+If the above isn't enough, we can also consider using the GToTree helper program `gtt-subset-GTDB-accessions` on the output table that was produced with `gtt-get-accessions-from-GTDB`. I often use it to get one representative genome of each Order when making a tree spanning an entire Domain, e.g.:
 
 ```bash
 # searching GTDB for all representative archaea
