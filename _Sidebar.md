@@ -23,6 +23,7 @@
   * [When to use GToTree and when not](things-to-consider#when-to-use-gtotree-and-when-not)
     * [Is GToTree useful for assigning taxonomy?](things-to-consider#is-gtotree-useful-for-assigning-taxonomy)
   * [Consider using "representative" genomes](things-to-consider#consider-using-representative-genomes)
+    * [Subsetting the GTDB further](things-to-consider#subsetting-the-GTDB-further)
   * [Working with many genomes](things-to-consider#working-with-many-genomes)
   * [Filtering genes by length](things-to-consider#filtering-hits-by-gene-length)
   * [Filtering genomes by hits to targets](things-to-consider#filtering-genomes-by-fraction-of-hits-to-targets)
