@@ -137,7 +137,7 @@ Beyond taxonomy and knowing the most similar reference genome available, having 
 ---
 ---
 
-# Using GToTree with the [Genome Taxonomy Database (GTDB)](https://gtdb.ecogenomic.org/)
+# Using GToTree with the Genome Taxonomy Database (GTDB)
 There are two primary ways we can use the stellar [GTDB](https://gtdb.ecogenomic.org/) with GToTree (from v1.5+):
 
 1. We can add GTDB taxonomy to our tree labels instead of NCBI taxonomy if we'd like. This is done by adding the `-D` flag in the main GToTree call.
