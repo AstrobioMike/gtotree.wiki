@@ -121,7 +121,7 @@ Then the new environment can be activated with `conda activate gtotree`.
 
 ## Installation without conda
 
-Again, the conda installation is highly recommended as it is more robust across different systems. But to try installing without conda, download and unpack/decompress GToTree wherever you'd like it to live on your system (be sure to change the versions below to the latest found [here](https://github.com/AstrobioMike/GToTree/releases/latest):
+Again, the conda installation is **highly** recommended as it is more robust across different systems. But to try installing without conda, download and unpack/decompress GToTree wherever you'd like it to live on your system (be sure to change the versions below to the latest found [here](https://github.com/AstrobioMike/GToTree/releases/latest):
 
 ```bash
 curl -L https://github.com/AstrobioMike/GToTree/archive/v1.5.22.tar.gz -o GToTree-v1.5.22.tar.gz
