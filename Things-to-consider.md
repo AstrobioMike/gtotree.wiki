@@ -12,7 +12,7 @@ No, GToTree is not a tool for taxonomic assignment. For assigning taxonomy to ge
 ---
 
 # Consider using "representative" genomes
-It is not often that we want to cover a large breadth of diversity while **also** needing multiple very closely related genomes in our tree. If we are trying to cover a large breadth of diversity, it can be very helpful to use "representative" reference genomes – a slimmed set of manually and computationally derived genomes that are designed to capture the breadth of microbial diversity by choosing representatives in genomic lineage space. I regularly make use of both [NCBI's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes) and [GTDB's species representatives](https://gtdb.ecogenomic.org/faq#gtdb_species_clusters). 
+It is not often that we want to cover a large breadth of diversity while **also** needing multiple very closely related genomes in our tree. If we are trying to cover a large breadth of diversity, it can be very helpful to use "representative" reference genomes – a slimmed set of manually and computationally derived genomes that are designed to capture the breadth of microbial diversity by choosing representatives in genomic lineage space. I regularly make use of both [NCBI's representative genomes](https://www.ncbi.nlm.nih.gov/refseq/about/prokaryotes/#representative_genomes) and [GTDB's species representatives](https://gtdb.ecogenomic.org/faq#how-are-gtdb-species-clusters-formed). 
 
 For example, if we were to try to pull reference genomes to build a tree of the Staphylococcaceae family, at the time of putting this together this would be 15,871 genomes in NCBI's RefSeq: 
 
