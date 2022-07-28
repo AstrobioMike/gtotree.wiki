@@ -59,6 +59,7 @@ conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomik
   * [An important caveat on the idea of a workflow for phylogenomics](things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics)
   * [When to use GToTree and when not](things-to-consider#when-to-use-gtotree-and-when-not)
     * [Is GToTree useful for assigning taxonomy?](things-to-consider#is-gtotree-useful-for-assigning-taxonomy)
+    * [Should GToTree be used for estimating genome/MAG/bin completeness?](things-to-consider#should-gtotree-be-used-for-estimating-genomemagbin-quality)
   * [Consider using "representative" genomes](things-to-consider#consider-using-representative-genomes)
   * [Working with many genomes](things-to-consider#working-with-many-genomes)
   * [Filtering genes by length](things-to-consider#filtering-hits-by-gene-length)
