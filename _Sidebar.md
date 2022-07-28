@@ -23,6 +23,7 @@
   * [An important caveat on the idea of a workflow for phylogenomics](things-to-consider#an-important-caveat-on-the-idea-of-a-workflow-for-phylogenomics)
   * [When to use GToTree and when not](things-to-consider#when-to-use-gtotree-and-when-not)
     * [Is GToTree useful for assigning taxonomy?](things-to-consider#is-gtotree-useful-for-assigning-taxonomy)
+    * [Should GToTree be used for estimating genome/MAG/bin completeness?](things-to-consider#should-gtotree-be-used-for-estimating-genomemagbin-quality)
   * [Consider using "representative" genomes](things-to-consider#consider-using-representative-genomes)
     * [Subsetting the GTDB further](things-to-consider#subsetting-the-GTDB-further)
   * [Working with many genomes](things-to-consider#working-with-many-genomes)
