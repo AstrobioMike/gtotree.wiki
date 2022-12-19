@@ -10,7 +10,7 @@ To get conda up and running (which is very quick), you can follow the instructio
 The following line will create a gtotree conda environment and install GToTree:
 
 ```bash
-conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
+conda create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
 
 ### DONE!
@@ -19,7 +19,7 @@ conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomik
 >
 > `conda create -y -n gtotree python=3.7`  
 > `conda activate gtotree`  
-> `conda install -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree`
+> `conda install -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree`
 
 Now you should be able to enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree`. If you enter the environment and run the following:
 
@@ -111,7 +111,7 @@ If wanting to update to the latest GToTree version, it is best to remove the pre
 conda env remove -n gtotree
 
 # then re-installing in a new environment same as above
-conda create -y -n gtotree -c conda-forge -c bioconda -c defaults -c astrobiomike gtotree
+conda create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
 
 Then the new environment can be activated with `conda activate gtotree`.
