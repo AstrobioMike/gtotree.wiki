@@ -89,9 +89,9 @@ For which the end of the standard output should look like this:
                                          Total process runtime: 0 hours and 3 minutes.
 ```
 
-And if you took that output tree file "GToTree-test-output/GToTree-test-output.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "GToTree-test-output/Pfam_search_results/iToL_files/PF05400.*-iToL.txt" file, it would look something like this (though with some different labels now, as I haven't updated this image):
+And if you took that output tree file "GToTree-test-output/GToTree-test-output.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "GToTree-test-output/Pfam_search_results/iToL_files/PF05400.*-iToL.txt" file, it would look something like this:
 
-<img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/test_data_tree.png">  
+<img src="https://user-images.githubusercontent.com/13923308/234143585-31437a74-a3c8-4570-8410-cafce2caeff1.png">  
 
 Where the blue branches go to those genomes in which the FliT protein involved in flagellar biosynthesis was detected (searched for by it's PFam, [PF05400](http://pfam.xfam.org/family/FliT), being specified in the "pfam_targets.txt" input file). 
 
