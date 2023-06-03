@@ -10,6 +10,7 @@ To get conda up and running (which is very quick), you can follow the instructio
 The following line will create a gtotree conda environment and install GToTree:
 
 ```bash
+# installing mamba if needed first (for faster conda installs)
 conda install -n base -c conda-forge mamba
 mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
@@ -112,6 +113,7 @@ If wanting to update to the latest GToTree version, it is best to remove the pre
 conda env remove -n gtotree
 
 # then re-installing in a new environment same as above
+# installing mamba if needed first (for faster conda installs)
 conda install -n base -c conda-forge mamba
 mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
