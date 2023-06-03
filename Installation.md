@@ -10,7 +10,8 @@ To get conda up and running (which is very quick), you can follow the instructio
 The following line will create a gtotree conda environment and install GToTree:
 
 ```bash
-conda create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
+conda install -n base -c conda-forge mamba
+mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
 
 ### DONE!
