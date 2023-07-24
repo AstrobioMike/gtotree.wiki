@@ -19,7 +19,7 @@ mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c default
 
 >**NOTE:** Very kindly, [@JoeVineis](https://twitter.com/JoeVineis) has noted that he had trouble installing GToTree with just the above command. But things did workout when breaking apart the environment build and the installation. So if you run into any snags with the one-line install above, maybe try this way :)  
 >
-> `conda create -y -n gtotree python=3.7`  
+> `conda create -y -n gtotree python=3.9`  
 > `conda activate gtotree`  
 > `conda install -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree`
 
