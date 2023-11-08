@@ -15,7 +15,7 @@ conda install -n base -c conda-forge mamba
 mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c defaults gtotree
 ```
 
-### DONE!
+**DONE!**
 
 Now you should be able to enter and exit the environment with `conda activate gtotree` and `conda deactivate gtotree`. If you enter the environment and run the following:
 
