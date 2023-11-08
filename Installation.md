@@ -82,7 +82,7 @@ For which the end of the standard output should look like this:
  _______________________________________________________________________________
 
 
-                                         Total process runtime: 0 hours and 3 minutes.
+                                         Total process runtime: 0 hours and 2 minutes.
 ```
 
 And if you took that output tree file "GToTree-test-output/GToTree-test-output.tre" and threw it into a tree viewer, such as uploading it to the [Interactive Tree of Life site](https://itol.embl.de/upload.cgi), rooting it at the included archaeal sequence, and dragging and dropping in the "GToTree-test-output/Pfam_search_results/iToL_files/PF05400.*-iToL.txt" file, it would look something like this:
