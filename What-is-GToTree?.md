@@ -1,3 +1,7 @@
+<p align="center">
+<a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
+</p>
+
 >**The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).**
 
 Phylogenomics is the practice of trying to infer evolutionary relationships at something closer to the genome-level than individual-gene trees (see [this page here](https://astrobiomike.github.io/genomics/phylogenomics#concepts) if wanting a little more on this; or [this video](https://merenlab.org/2020/06/27/seminar-series-on-microbial-omics/#august-12-2020) for a bit on phylogenetics vs phylogenomics). It is becoming an increasingly essential step in many biologists’ work. 
@@ -23,12 +27,7 @@ mamba create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda -c default
 ---
 
 ## Overview
-Presented below is an overview of the processing GToTree does. For practical ways GToTree can be helpful, check out the [Example-usage page](https://github.com/AstrobioMike/GToTree/wiki/example-usage). And for detailed information on using GToTree, see the [User guide](https://github.com/AstrobioMike/GToTree/wiki/user-guide).
-
-<p align="center">
-<a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
-</p>
-
+Presented above is an overview image of the processing GToTree does, with more details below. For practical ways GToTree can be helpful, check out the [Example-usage page](https://github.com/AstrobioMike/GToTree/wiki/example-usage). And for detailed information on using GToTree, see the [User guide](https://github.com/AstrobioMike/GToTree/wiki/user-guide).
 
 ### Input files - any combination of fasta files (nucleotide or amino acid), GenBank files, and/or NCBI assembly accessions
 * **fasta files** - will identify coding sequences (CDSs) with [prodigal](https://github.com/hyattpd/Prodigal) if nucleotide
