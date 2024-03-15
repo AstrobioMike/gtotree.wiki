@@ -2,8 +2,6 @@
 <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
 </p>
 
->**The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).**
-
 Phylogenomics is the practice of trying to infer evolutionary relationships at something closer to the genome-level than individual-gene trees (see [this page here](https://astrobiomike.github.io/genomics/phylogenomics#concepts) if wanting a little more on this; or [this video](https://merenlab.org/2020/06/27/seminar-series-on-microbial-omics/#august-12-2020) for a bit on phylogenetics vs phylogenomics). It is becoming an increasingly essential step in many biologists’ work. 
 
 [GToTree](https://github.com/AstrobioMike/GToTree/wiki) is a program that aims to give more researchers the capability to generate phylogenomic trees to help guide their work. At its heart it just takes in genomes and outputs an alignment and phylogenomic tree based on the specified [single-copy gene set](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets). But I think a part of its value comes from: 
@@ -12,6 +10,8 @@ Phylogenomics is the practice of trying to infer evolutionary relationships at s
 3. its scalability – **GToTree can turn 200 genomes into a tree in 5 minutes on a standard laptop, making iterating phylogenomic trees a cinch :)** 
 
 GToTree also comes packaged with [15 single-copy gene sets](https://github.com/AstrobioMike/GToTree/wiki/SCG-sets) suitable for phylogenomic analysis of different major taxa.
+
+> **The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188).**
 
 ---
 
