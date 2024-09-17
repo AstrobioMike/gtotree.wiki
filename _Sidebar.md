@@ -29,4 +29,5 @@
   * [Working with many genomes](things-to-consider#working-with-many-genomes)
   * [Filtering genes by length](things-to-consider#filtering-hits-by-gene-length)
   * [Filtering genomes by hits to targets](things-to-consider#filtering-genomes-by-fraction-of-hits-to-targets)
+  * [Best-hit mode](things-to-consider#best-hit-mode)
   * [Eukaryotes with GToTree?](things-to-consider#are-eukaryotic-genomes-appropriate-for-use-with-gtotree)
