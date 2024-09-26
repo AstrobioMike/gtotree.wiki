@@ -36,6 +36,9 @@ Here is the general gist of how the new sets were generated, with exact code to 
 
 ## Code
 **Here are presented all of the steps taken to filter the Pfams of release 32.0 and generate the bacterial gene-set.**
+
+> Note that there is a helper program packaged with GToTree now that enables doing this with the latest PFams and any input group of target organisms, `gtt-gen-SCG-HMMs`. 
+
 ### Downloading and filtering Pfams
 ```
 ###### This log holds the command-line steps take to generate the Pfam list that was used to search all genomes. ######
