@@ -58,7 +58,7 @@ gunzip Pfam-A.hmm.gz
 wget ftp://ftp.ebi.ac.uk/pub/databases/Pfam/releases/Pfam32.0/database_files/pfamA.txt.gz
 gunzip pfamA.txt.gz
 
-# cutting down to just pfam ID and coverage
+# cutting down to just pfam ID and coverage (in later versions column 36 became column 34
 cut -f 1,36 pfamA.txt > All_pfam_avg_covs.tsv
 
 # filtering to keep only those with greater than 50% coverage
@@ -87,7 +87,7 @@ curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/ma
 
 curl -O https://raw.githubusercontent.com/AstrobioMike/AstrobioMike.github.io/master/misc/random_scripts/pfam_counting.py
 ```
-Note that one of those also needs a script that's available from [my toolset here](https://github.com/AstrobioMike/bit#bioinformatics-tools-bit) (`bit-rename-fasta-headers`). Sorry :( this is just here for reproducibility's sake, not for mass use (I don't have something up for that yet). The bit toolset [can be installed with conda](https://github.com/AstrobioMike/bioinf_tools#conda-install), or you can grab just the script from [here](https://raw.githubusercontent.com/AstrobioMike/bit/master/bit/bit-rename-fasta-headers) and it should work fine if you have biopython installed.
+Note that one of those also needs a script that's available from [my toolset here](https://github.com/AstrobioMike/bit#bioinformatics-tools-bit) (`bit-rename-fasta-headers`). Sorry :( this is just here for reproducibility's/posterity's sake, not for mass use (now the way to do this would be with `gtt-gen-SCG-HMMs`). The bit toolset [can be installed with conda](https://github.com/AstrobioMike/bioinf_tools#conda-install), or you can grab just the script from [here](https://raw.githubusercontent.com/AstrobioMike/bit/master/bit/bit-rename-fasta-headers) and it should work fine if you have biopython installed.
 
 ```
 ## downloading bacterial genome info with E-Direct (this returned 11,405 with this search on 09-DEC-2018) ##
