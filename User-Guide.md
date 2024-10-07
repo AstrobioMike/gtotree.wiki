@@ -207,21 +207,29 @@ Provide the **`-P`** flag with no arguments if your system can't utilize ftp, an
 
 ---
 
+### Generate nucleotide alignment and tree
+* **[-z ] default: false**
+
+Provide the **`-z`** flag with no arguments if you'd like to make the alignment and tree based on nucleotide sequences instead of amino-acids (which can provide greater resolution on closely related input genomes). Note this mode can only accept NCBI accessions (passed to `-a`) and genome fasta files (passed to `-f`) as input sources (since we can't confidently reverse-translate amino-acid seqs). GToTree still finds the target genes based on amino-acid HMM searches. 
+
+---
+
 If you run `GToTree` with no arguments you can see the help menu:
 
 ```
-                                  GToTree v1.6.20
+
+                                  GToTree v1.8.8
                          (github.com/AstrobioMike/GToTree)
 
 
- ----------------------------------  HELP INFO  ----------------------------------
+ ----------------------------------  HELP INFO  ---------------------------------- 
 
   This program takes input genomes from various sources and ultimately produces
   a phylogenomic tree. You can find detailed usage information at:
                                   github.com/AstrobioMike/GToTree/wiki
 
 
- -------------------------------  REQUIRED INPUTS  -------------------------------
+ -------------------------------  REQUIRED INPUTS  ------------------------------- 
 
       1) Input genomes in one or any combination of the following formats:
         - [-a <file>] single-column file of NCBI assembly accessions
@@ -230,13 +238,13 @@ If you run `GToTree` with no arguments you can see the help menu:
         - [-A <file>] single-column file with the paths to each amino acid file,
                       each file should hold the coding sequences for just one genome
 
-      2)  [-H <file>] location of the uncompressed HMM file being used, or just the
-                      HMM name if you've set the environment variable 'GToTree_HMM_dir'
-                      to the appropriate location or installed via conda (run 'gtt-hmms'
-                      by itself to view the available gene-sets)
+      2)  [-H <file>] location of the uncompressed target SCGs HMM file
+                      being used, or just the HMM name if the 'GToTree_HMM_dir' env variable
+                      is set to the appropriate location (which is done by conda install), run
+                      'gtt-hmms' by itself to view the available gene-sets)
 
 
- -------------------------------  OPTIONAL INPUTS  -------------------------------
+ -------------------------------  OPTIONAL INPUTS  ------------------------------- 
 
 
       Output directory specification:
@@ -247,7 +255,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 
       User-specified modification of genome labels:
 
-        - [-m <file>] specify desired genome labels
+        - [-m <file>] mapping file specifying desired genome labels
                   A two- or three-column tab-delimited file where column 1 holds either
                   the file name or NCBI accession of the genome to name (depending
                   on the input source), column 2 holds the desired new genome label,
@@ -259,7 +267,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 
       Options for adding taxonomy information:
 
-        - [-t ] default: false
+        - [-t ] add NCBI taxonomy; default: false
                   Provide this flag with no arguments if you'd like to add NCBI taxonomy
                   info to the sequence headers for any genomes with NCBI taxids. This will
                   will largely be effective for input genomes provided as NCBI accessions
@@ -267,7 +275,7 @@ If you run `GToTree` with no arguments you can see the help menu:
                   be searched for an NCBI taxid. See `-L` argument for specifying desired
                   ranks.
 
-        - [-D ] default: false
+        - [-D ] add GTDB taxonomy; default: false
                   Provide this flag with no arguments if you'd like to add taxonomy from the
                   Genome Taxonomy Database (GTDB; gtdb.ecogenomic.org). This will only be
                   effective for input genomes provided as NCBI accessions (provided to the
@@ -277,29 +285,29 @@ If you run `GToTree` with no arguments you can see the help menu:
                   specifying desired ranks, and see helper script `gtt-get-accessions-from-GTDB`
                   for help getting input accessions based on GTDB taxonomy searches.
 
-        - [-L <str>] default: Domain,Phylum,Class,Species,Strain
+        - [-L <str>] specify wanted lineage ranks; default: Domain,Phylum,Class,Species,Strain
                   A comma-separated list of the taxonomic ranks you'd like added to
                   the labels if adding taxonomic information. E.g., all would be
-                  "-L Domain,Phylum,Class,Order,Family,Genus,Species". Note that
+                  "-L Domain,Phylum,Class,Order,Family,Genus,Species,Strain". Note that
                   strain-level information is available through NCBI, but not GTDB.
 
 
       Filtering settings:
 
-        - [-c <float>] default: 0.2
+        - [-c <float>] sequence length cutoff; default: 0.2
                   A float between 0-1 specifying the range about the median of
                   sequences to be retained. For example, if the median length of a
                   set of sequences is 100 AAs, those seqs longer than 120 or shorter
                   than 80 will be filtered out before alignment of that gene set
                   with the default 0.2 setting.
 
-        - [-G <float>] default: 0.5
+        - [-G <float>] genome hits cutoff; default: 0.5
                   A float between 0-1 specifying the minimum fraction of hits a
                   genome must have of the SCG-set. For example, if there are 100
                   target genes in the HMM profile, and Genome X only has hits to 49
                   of them, it will be removed from analysis with default value 0.5.
 
-        - [-B ] default: false
+        - [-B ] best-hit mode; default: false
                   Provide this flag with no arguments if you'd like to run GToTree
                   in "best-hit" mode. By default, if a SCG has more than one hit
                   in a given genome, GToTree won't include a sequence for that target
@@ -308,10 +316,19 @@ If you run `GToTree` with no arguments you can see the help menu:
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider
 
 
-      Additional PFam searching:
+      KO searching:
 
-        - [-p <file>] single-column file of additional PFam targets to search for.
-                  Table of hit counts, fasta of hit sequences, and files compatible
+        - [-K <file>] single-column file of KO targets to search each genome for
+                  Table of hit counts, fastas of hit sequences, and files compatible
+                  with the iToL web-based tree-viewer will be generated for each
+                  target. See visualization of gene presence/absence example at
+                  github.com/AstrobioMike/GToTree/wiki/example-usage for example.
+
+
+      Pfam searching:
+
+        - [-p <file>] single-column file of Pfam targets to search each genome for
+                  Table of hit counts, fastas of hit sequences, and files compatible
                   with the iToL web-based tree-viewer will be generated for each
                   target. See visualization of gene presence/absence example at
                   github.com/AstrobioMike/GToTree/wiki/example-usage for example.
@@ -319,33 +336,45 @@ If you run `GToTree` with no arguments you can see the help menu:
 
       General run settings:
 
-        - [-N ] default: false
+        - [-z ] nucleotide mode; default: false
+                  Make alignment and/or tree with nucleotide sequences instead of amino-acid
+                  sequences. Note this mode can only accept NCBI accessions (passed to `-a`)
+                  and genome fasta files (passed to `-f` as input sources. (GToTree still
+                  finds target genes based on amino-acid HMM searches.)
+
+        - [-N ] do not make a tree; default: false
                   No tree. Generate alignment only.
 
-        - [-k ] default: false
-                  Keep individual protein alignment files.
+        - [-k ] keep individual target gene alignments; default: false
+                  Keep individual alignment files.
 
-        - [-T <str>] default: FastTreeMP if available, FastTree if not
+        - [-T <str>] tree program to use; default: FastTreeMP if available, FastTree if not
                   Which program to use for tree generation. Currently supported are
-                  "FastTree", "FastTreeMP", and "IQ-TREE". As of now, these run
-                  with default settings only (and IQ-TREE includes "-mset WAG,LG"). To
+                  "FastTree", "FastTreeMP", and "IQ-TREE". As of now, these run with
+                  default settings only (and IQ-TREE includes "-m MFP" and "-B 1000"). To
                   run either with more specific options (and there is a lot of room for
                   variation here), you can use the output alignment file from GToTree (and
-                  partitions file if wanted for mixed-model specification) as input into
+                  the partitions file if wanted for mixed-model specification) as input into
                   a dedicated treeing program.
                   Note on FastTreeMP (http://www.microbesonline.org/fasttree/#OpenMP). FastTreeMP
                   parallelizes some steps of the treeing step. Currently, conda installs
                   FastTreeMP with FastTree on linux systems, but not on Mac OSX systems.
                   So if using the conda installation, you may not have FastTreeMP if on a Mac,
-                  in which case FastTree will be used instead – this will be reported when the
+                  in which case FastTree will be used instead - this will be reported when the
                   program starts, and be in the log file.
 
-        - [-n <int> ] default: 2
+        - [-n <int> ] num cpus; default: 2
                   The number of cpus you'd like to use during the HMM search. (Given
                   these are individual small searches on single genomes, 2 is probably
-                  always sufficient.)
+                  always sufficient. Keep in mind this will be multiplied by the number of jobs
+                  running concurrently if also modifying the `-j` parameter.)
 
-        - [-j <int> ] default: 1
+        - [-M <int> ] num muscle threads; default: 5
+                  The number of threads muscle will use during alignment. (Keep in mind
+                  this will be multiplied by the number of jobs running concurrently
+                  if also modifying the `-j` parameter.)
+
+        - [-j ] num jobs; default: 1
                   The number of jobs you'd like to run in parallel during steps
                   that are parallelizable. This includes things like downloading input
                   accession genomes and running parallel alignments, and portions of the
@@ -357,7 +386,7 @@ If you run `GToTree` with no arguments you can see the help menu:
                   there or higher, and GToTree is saying a lot of input accessions were not
                   successfully downloaded, consider trying with fewer.
 
-        - [-X ] default: false
+        - [-X ] override super5 alignment; default: false
                   If working with greater than 1,000 target genomes, GToTree will by default
                   use the 'super5' muscle alignment algorithm to increase the speed of the alignments (see
                   github.com/AstrobioMike/GToTree/wiki/things-to-consider#working-with-many-genomes
@@ -365,22 +394,23 @@ If you run `GToTree` with no arguments you can see the help menu:
                   Anyway, provide this flag with no arguments if you don't want to speed up
                   the alignments.
 
-        - [-P ] default: false
+        - [-P ] use http instead of ftp; default: false
                   Provide this flag with no arguments if your system can't use ftp,
                   and you'd like to try using http.
 
-        - [-F ] default: false
+        - [-F ] force overwrite; default: false
                   Provide this flag with no arguments if you'd like to force
                   overwriting the output directory if it exists.
 
-        - [-d ] default: false
+        - [-d ] debug mode; default: false
                   Provide this flag with no arguments if you'd like to keep the
                   temporary directory. (Mostly useful for debugging.)
 
 
- --------------------------------  EXAMPLE USAGE  --------------------------------
+ --------------------------------  EXAMPLE USAGE  -------------------------------- 
 
-	GToTree -a ncbi_accessions.txt -f fasta_files.txt -H Bacteria -D -j 4
+        GToTree -a ncbi_accessions.txt -f fasta_files.txt -H Bacteria -D -j 4
+
 ```
 
 # Options set for programs run
@@ -400,7 +430,7 @@ If you run `GToTree` with no arguments you can see the help menu:
 [Trimal](http://trimal.cgenomics.org/downloads) is run with default settings other than setting the `-automated1` flag, which performs "a heuristic selection of the automatic method based on similarity statistics. (Optimized for Maximum Likelihood phylogenetic tree reconstruction)." 
 
 ## FastTree
-[FastTree](http://www.microbesonline.org/fasttree/) is run with default settings.
+[FastTree](http://www.microbesonline.org/fasttree/) and FastTreeMP are run with default settings for amino-acid alignments, and with the flags `-nt` and `-gtr` for nucleotide alignments.
 
 ## iq-tree
 [IQ-TREE](http://www.iqtree.org/) is currently run with default settings other than `-nt`, `-bb 1000`, and `-mset WAG,LG`.
