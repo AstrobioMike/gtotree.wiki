@@ -332,7 +332,7 @@ By **far**, the easiest way to get all the dependencies up and running is with [
 ### Essential dependencies
 If you use GToTree, please be sure to cite these folks – a `citations.txt` file including used programs is produced with each run to help 🙂
 
-> **Note on versions**
+> **Note on versions**  
 > The versions listed below were used specifically at one point in GToTree's history, and are left here as a reference if someone is trying to install without `conda`. But with the conda installation, it can sometimes be better to be more flexible with regard to versions. We can check specific versions in our conda installation manually, and/or the `citations.txt` file produced by a GToTree run will list the versions of programs used for that run.
 
 
