@@ -96,7 +96,7 @@ The default setting for this value (set with **`-c`**) is 0.2. This value will f
 ---
 
 # Filtering genomes by fraction of hits to targets
-The default setting for this value (set with **`-G`**) is set to 0.5, meaning that if you are searching for 100 genes, genomes with hits to less than 50 will be dropped from the analysis. This seems to me to be reasonable when creating a tree than spans a lot of diversity, like all 3 domains, but you may want to increase this threshold when working with a more closely related set of organisms.
+The default for this value (set with **`-G`**) is set to 0.5, meaning that if you are searching for 100 target genes, genomes with hits to fewer than 50 will be dropped from the analysis. This seems to me to be reasonable in most cases. But if you are seeing a lot of genomes dropped due to this filter, you could consider lowering it. 
 
 ---
 
