@@ -364,9 +364,11 @@ iqtree -s Alteromonas_example/Aligned_SCGs_mod_names.faa \
 > **Code Breakdown:**
 >  * **-s** – the alignment file we got from GToTree  
 >  * **-spp** – the partitions file we got from GToTree  
->  * **-m** – telling iqtree which model-finder settings to use  
+>    * note that sometimes the txt-formatted partitions file [won't work with iqtree](https://github.com/AstrobioMike/GToTree/issues/108), but you can use the nex-formatted file that is produced in the same location  
+>  * **-m** – telling iqtree to use model finder plus to select the model  
 >  * **-bb** – number of ["ultrafast" bootstraps](http://www.iqtree.org/doc/Tutorial#assessing-branch-supports-with-ultrafast-bootstrap-approximation) we want  
 >  * **-nt** – number of threads we want to use  
 >  * **-pre** – the prefix of the output files generated  
+
 
 
