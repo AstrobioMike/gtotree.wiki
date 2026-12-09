@@ -21,6 +21,11 @@
 
 # Welcome to the GToTree wiki!
 
+---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
+
 [GToTree](https://github.com/AstrobioMike/GToTree) is a user-friendly workflow for phylogenomics intended to give more researchers the capability to create phylogenomic trees and to make the process of iterating phylogenomic trees much easier. The open-access Bioinformatics Journal publication is available [here](https://doi.org/10.1093/bioinformatics/btz188). GToTree can be installed and run on a Mac or Linux machine, as well as on Windows within a Windows Subsystem for Linux environment 👍 
 
 **For an overview of what this is all about, see the ["What is GToTree?" page](what-is-gtotree%3F)**. Or, to see some practical ways GToTree can be helpful, scan through the [Example usage page](example-usage).
