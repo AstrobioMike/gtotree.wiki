@@ -1,3 +1,9 @@
+---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
+
+
 # An important caveat on the idea of a “workflow for phylogenomics”
 Phylogenetics is an incredibly complicated and well-researched field, and things become even more complicated when working with many concatenated genes as is the case with phylogenomics. GToTree is meant to be a relatively high-throughput, user-friendly, and reproducible workflow, something I believe is useful due to the high volumes of sequencing data and genomes we are often working with these days. But anything designed this way needs to inherently sacrifice something in terms of flexibility, options, precision, etc. It is important that users new to this arena understand that many things impact the outcome of a phylogenetic/genomic analysis, particularly including the alignment algorithm used, and the model and program used for tree construction. Currently, GToTree employs only one alignment tool, and two options for tree construction. Users can also take the concatenated alignment output by GToTree (and the [partitions](example-usage#using-the-alignment-and-partitions-file-with-another-program) file if they'd like) and use that with many other tree construction tools. But please keep in mind that phylogenetic analysis is complicated, and no one program or tool is an "absolute answer" or the "truth" – another way to think of this is with the old adage "all models are wrong".
 
