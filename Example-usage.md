@@ -1,4 +1,10 @@
 ---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
+
+
+---
 
 This page demonstrates a few examples from start-to-finish. The data files, run log, and results for most examples (except the large gene/presence visualization one) are packaged with GToTree.
 
