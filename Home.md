@@ -40,6 +40,12 @@ conda create -y -n gtotree -c astrobiomike -c conda-forge -c bioconda gtotree
 
 ---
 
+---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
+
+
 # Wiki contents
 
 * [**What is GToTree?**](what-is-gtotree%3F)
