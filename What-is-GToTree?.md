@@ -1,6 +1,17 @@
+---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
+
+
 <p align="center">
 <a href="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-ToL_tree.pdf"><img src="https://github.com/AstrobioMike/AstrobioMike.github.io/blob/master/images/GToTree-Overview-main.png"></a>
 </p>
+
+---
+> **NOTICE!!**  
+> This is the documentation for GToTree v1, left here for archive purposes. GToTree v2 is now documented at [astrobiomike.org/gtotree](https://astrobiomike.org/gtotree).
+---
 
 Phylogenomics is the practice of trying to infer evolutionary relationships at something closer to the genome-level than individual-gene trees (see [this page here](https://astrobiomike.github.io/genomics/phylogenomics#concepts) if wanting a little more on this; or [this video](https://merenlab.org/2020/06/27/seminar-series-on-microbial-omics/#august-12-2020) for a bit on phylogenetics vs phylogenomics). It is becoming an increasingly essential step in many biologists’ work. 
 
